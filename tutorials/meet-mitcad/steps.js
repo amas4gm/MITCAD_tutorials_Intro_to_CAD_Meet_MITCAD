@@ -32,11 +32,27 @@ task("base-plane", "Choose the XY plane", "Click the XY origin plane. Look for t
 command("rectangle", "Choose 2-Point Rectangle", "Select 2-Point Rectangle in the sketch tools.", "MITCAD is waiting for the first of two opposite corners.", "sketch.rectangle");
 task("corner", "Anchor the first corner", "Click where the sketch axes cross. Wait for the origin snap before clicking.",
   "The first corner is tied to the origin. It will stay there when you change the dimensions.", {view:true}, {point:"origin"});
-task("width", "Set the width", "Move diagonally away from the origin to show a rectangle preview. Type 30 in Width and leave the value there.",
-  "The horizontal side now has a driving dimension of thirty millimeters.", {field:"width"}, {field:"width",value:"30 mm"});
-task("height", "Set the height", "Focus Height with Tab or click its value box. Type 30 and leave the value there.",
-  "Equal width and height give the rectangle four equal sides.", {field:"height"}, {field:"height",value:"30 mm"}, {keys:["Tab"]});
-check("place-square", "Place the square", "Press Enter in the sketch to accept the dimensions. Select Check square below.",
+task("opposite-corner", "Place the opposite corner", "Click in empty space above and to the right of the origin. Make the rectangle visibly wider than it is tall. An approximate size is fine.",
+  "Four connected lines enclose a flat region. You’ll set its exact size with dimensions.", {view:true}, {point:["grid","free"]}, {test:"rectangle"});
+task("end-rectangle", "Put down the Rectangle tool", "With the sketch focused, press Esc once. The four lines should stay on screen.",
+  "The rectangle stays in the sketch. You can now select an individual side.", {view:true}, null, {keys:["Esc"],button:"Rectangle tool ended"});
+task("width-edge", "Select the horizontal side", "Click the middle of the top horizontal line, away from its corners. Look for the line running parallel to the X axis.",
+  "The selected horizontal line spans the width of the rectangle.", {view:"sketch_curve"}, {pick:"sketch_curve"});
+command("width-tool", "Start a dimension for the width", "With the top line selected, choose Sketch Dimension from the sketch toolbar.",
+  "A dimension follows the pointer. Its arrows show which length you are measuring.", "sketch.dimension");
+task("width-label", "Place the width label", "Click in empty space just above the middle of the top line. A box opens where you clicked.",
+  "The box contains the current length of the horizontal side. You can replace that length with an exact measurement.", {view:true}, null, {button:"I see the width box"});
+check("width", "Give the rectangle a 30 mm width", "In the width box, replace the current value with 30 mm and press Enter.",
+  "The horizontal side now has a driving dimension of thirty millimeters.", {view:true}, "width", {keys:["Enter"],button:"Check width"});
+task("end-width", "Put down the Dimension tool", "With the sketch focused, press Esc once to end Sketch Dimension.",
+  "The width is recorded. You can now select a different side to set the height.", {view:true}, null, {keys:["Esc"],button:"Dimension tool ended"});
+task("height-edge", "Select the vertical side", "Click the middle of the right vertical line, away from its corners. Look for the line running parallel to the Y axis.",
+  "The selected vertical line spans the height of the rectangle.", {view:"sketch_curve"}, {pick:"sketch_curve"});
+command("height-tool", "Start a dimension for the height", "With the right line selected, choose Sketch Dimension again.",
+  "The arrows now measure the vertical side.", "sketch.dimension");
+task("height-label", "Place the height label", "Click in empty space just to the right of the middle of the vertical line. Its value box opens there.",
+  "This box controls the height. The width you set earlier stays at thirty millimeters.", {view:true}, null, {button:"I see the height box"});
+check("height", "Give the rectangle a 30 mm height", "In the height box, replace the current value with 30 mm and press Enter.",
   "Both dimensions are thirty millimeters and the sketch has zero degrees of freedom. Its size and position are fully defined.", {view:true}, "square", {keys:["Enter"],button:"Check square"});
 task("finish-square", "Finish the sketch", "Click Finish Sketch.", "The four lines enclose a profile. That filled region is what you will extrude.", {command:"sketch.finish"}, {mode:"idle"});
 

@@ -16,7 +16,9 @@ Choose **Sources → Update** if the source was already installed. Start **Intro
 
 The introduction explains CAD before the workspace tour. Learners choose the mouse or touchpad they are using. MITCAD supplies the active shortcuts and gestures for that device. The lesson shows keycaps and native overlay hints on supported targets. A gesture missing from the current configuration can be skipped. The workspace tour accommodates layouts without a workspace selector.
 
-A successful step starts its completion audio, leaves the result visible for three seconds, then moves the lesson to the center for an explanation. Continue returns to the next task. Sound can be muted throughout. Modeling instructions sit on the left and the Browser exercise moves to the right.
+Each task plays its instruction when it opens. A successful step starts its spoken explanation, leaves the result visible for three seconds, then moves the lesson to the center for review. Replay repeats the current instruction or explanation. Sound can be muted throughout. Modeling instructions sit on the left and the Browser exercise moves to the right.
+
+Learners anchor one corner of a rough rectangle at the origin, then use Sketch Dimension on its horizontal and vertical edges to set each side to 30 mm. The sketch must be fully constrained before extrusion.
 
 The lesson reads sketches, features and bodies in its own design. It checks the two dimensions, the square area, zero degrees of freedom, the supporting side face, the circle diameter, the extrusion settings and the final solid volume. The learner confirms visual observations and intermediate menu choices. The CAD engine checks the committed result before the lesson credits the feature.
 
@@ -24,6 +26,18 @@ Restart this section opens an empty practice copy for the base exercise or a ver
 
 ## Distribution review
 
+### Windows author preview
+
+MITCAD 0.78's native UI test driver can open a contributor's own work-in-progress course on Windows. Use a separate temporary settings, tutorials, library cache and browser profile for that session. Set its tutorial source to the local Git repository containing the revision under test. The driver opens the tutorial card, waits for the page to report a live bridge and ends its script with `stay` so the author can complete the lesson by hand.
+
+For that process, the upstream harness sets `MITCAD_TEST_INPUT` to its driver script and `MITCAD_TEST_UNSANDBOXED_TUTORIALS=1` to allow the reviewed test source. These are developer test settings. Keep them scoped to the test process and use a fresh snapshot when testing an edit. [MITCAD browser component and test policy](https://github.com/mitcad/Mitcad/blob/v0.78.0/docs/development.md#the-web-browser-component) · [Upstream tutorial UI test](https://github.com/mitcad/Mitcad/blob/v0.78.0/tools/ui-tutorials-test.py)
+
+### Upstream submission
+
 The manifest retains the original review license identifier. Confirm the distribution license for text and media before an upstream contribution. Review the full lesson in the native Linux tutorial pane with both devices and both window layouts. Check a wrong plane, an off-origin corner, a wrongly sized field, an incomplete cut, held input during review, audio, and resuming an interrupted sketch.
 
 [MITCAD tutorial authoring guide](https://github.com/mitcad/Mitcad/blob/v0.78.0/docs/tutorials.md) · [AMAS4GM reference courses](https://github.com/amas4gm/amas4gm-courses)
+
+### Editing the narration
+
+Recordings are Ogg Vorbis. The lesson supplies a typed audio data URL to MITCAD's embedded browser because direct local media files can fail to start on Windows. From the repository root, run `node tools/lesson-audio.mjs unpack recordings` to extract the original Ogg files. Instructions are in `recordings/audio/tasks`, explanations are in `recordings/audio`, and the introduction is `recordings/welcome.ogg`. After replacing a clip, run `node tools/lesson-audio.mjs pack recordings` to rebuild the eight offline audio files.

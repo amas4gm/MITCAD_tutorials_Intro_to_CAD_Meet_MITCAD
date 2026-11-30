@@ -7,7 +7,11 @@ const indexOf = id => steps.findIndex(step => step.id === id);
 const stageStart = index => index < indexOf("browser") ? 0 : indexOf("browser");
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 let index = 0, revision = 0, device, phase = "welcome", hintTimer, demo, busyHint = false;
-let pendingStep, nativeCompletion, skippedReason, soundContext, speech;
+let pendingStep, nativeCompletion, skippedReason, soundContext;
+const speech = el("narration");
+const recording = name => "data:audio/ogg;base64," + window.lessonRecordings[name];
+el("welcome-audio").src = recording("welcome.ogg");
+let clip = "", playbackRequest = 0;
 let restarting = false;
 const recovery = document.createElement("button");
 recovery.className = "secondary";
@@ -20,7 +24,38 @@ function panel(name) {
 }
 function status(text) { el("status").textContent = text; }
 function clearHints() { clearTimeout(hintTimer); demo = null; }
-function stopSpeech() { if (speech) { speech.pause(); speech = null; } }
+function stopSpeech() {
+  ++playbackRequest;
+  speech.pause();
+  clip = "";
+  el("playback").hidden = true;
+  el("audio-status").textContent = "";
+}
+function playNarration() {
+  if (!clip || !el("sound").checked) return;
+  const request = ++playbackRequest;
+  if (speech.error) speech.load();
+  if (speech.readyState >= 1 && speech.currentTime > 0) speech.currentTime = 0;
+  el("audio-status").textContent = "";
+  speech.play().then(() => {
+    if (request === playbackRequest) console.log("mitcad:tutorial:audio playing " + clip);
+  }).catch(error => {
+    if (request !== playbackRequest) return;
+    el("audio-status").textContent = "Audio could not start. Press Replay to try again.";
+    console.log("mitcad:tutorial:audio failed " + clip + " " + error.name + " " + (speech.error?.message || error.message));
+  });
+}
+function narrate(step, review) {
+  stopSpeech();
+  if (skippedReason) return;
+  clip = "audio/" + (review ? "" : "tasks/") + step.id + ".ogg";
+  speech.src = recording(clip);
+  speech.load();
+  el("replay").textContent = review ? "Replay explanation" : "Replay instruction";
+  el("playback").hidden = !el("sound").checked;
+  playNarration();
+}
+el("replay").onclick = playNarration;
 function playCue(correct) {
   if (!el("sound").checked || !soundContext || soundContext.state !== "running") return;
   const notes = correct ? [523,659] : [220];
@@ -33,12 +68,6 @@ function playCue(correct) {
     tone.connect(gain).connect(soundContext.destination);
     tone.start(start); tone.stop(start + .12);
   });
-}
-function explainAloud(step) {
-  stopSpeech();
-  if (!el("sound").checked || skippedReason) return;
-  speech = new Audio("audio/" + step.id + ".mp3");
-  void speech.play().catch(() => {}); // The full transcript is in the review.
 }
 async function showHint() {
   if (phase !== "task" || !demo || busyHint) return;
@@ -65,6 +94,7 @@ async function query(request) {
 }
 async function check(test) {
   if (!test) return "";
+  if (["rectangle","width","square"].includes(test)) return RectangleDimensions.check(test,query);
   if (test === "cube" || test === "cut") {
     const [body, feature] = await Promise.all([query({query:"bodies"}),query({query:"feature",type:"extrude"})]);
     const expected = test === "cube" ? 27000 : 27000 - Math.PI * 25 * 30;
@@ -78,17 +108,23 @@ async function check(test) {
   const s = await query({query:"sketch"});
   const drives = (value, type) => s.dimensions.filter(d => !d.driven && (!type || d.type === type) && near(d.value,value));
   if (test === "side") return s.plane?.face && near(Math.abs(s.normal?.[1]),1) ? "" : "Choose the vertical face seen in Front View.";
-  if (test === "square") {
-    if (s.plane !== "xy" || s.curves.line !== 4 || drives(30).length < 2 ||
-        s.profiles.length !== 1 || !near(s.profiles[0].area,900,.01))
-      return "Check for one closed square on XY with two driving 30 mm dimensions.";
-  } else if (s.curves.circle !== 1 || !drives(10,"diameter").length ||
+  if (s.curves.circle !== 1 || !drives(10,"diameter").length ||
              !s.profiles.some(p => near(p.area, Math.PI * 25,.01))) {
     return "Check for one diameter-10 circle completely inside the face.";
   }
   if (!s.solved || s.error) return "The sketch solver reports a problem.";
   if (test !== "diameter" && !s.fully_constrained) return "The sketch can still move (" + s.dof + " degrees of freedom).";
   return "";
+}
+async function watchDimension(step, token) {
+  while (token === revision && phase === "task") {
+    await pause(800);
+    if (token !== revision || phase !== "task") return;
+    try {
+      const problem = await check(step.test);
+      if (!problem && token === revision && phase === "task") { await completeStep(); return; }
+    } catch { /* The learner can also use Check to see a verification error. */ }
+  }
 }
 function retry(message, allowCheck = false) {
   phase = "retry";
@@ -112,7 +148,7 @@ async function completeStep() {
     if (problem) { playCue(false); retry(problem + " If you need to redraw, restart this section.",true); return; }
     phase = "observing";
     clearHints();
-    if (!skippedReason) { playCue(true); explainAloud(step); }
+    if (!skippedReason) { playCue(true); narrate(step,true); }
     if (!nativeCompletion) {
       const {mode} = await cad.state();
       await cad.startStep({id:"review-"+step.id,text:"Look at the result before continuing.",target:{view:true},
@@ -164,7 +200,7 @@ async function show(next) {
     const help = await LessonHints.prepare(cad,step,device);
     if (token !== revision) return;
     // A typed dimension may have been committed with Enter during the previous guide.
-    if (["place-square","place-circle"].includes(step.id) && !(await check(step.test))) {
+    if (step.id === "place-circle" && !(await check(step.test))) {
       help.instruction = "MITCAD already placed the shape. Check its dimensions below.";
       help.keys = []; help.demo = null;
     }
@@ -193,6 +229,8 @@ async function show(next) {
     }
     recovery.hidden = false;
     hintTimer = setTimeout(showHint,8000);
+    narrate(step,false);
+    if (step.id === "width" || step.id === "height") void watchDimension(step,token);
     console.log("mitcad:tutorial:ready " + step.id);
   } catch (err) { if (token === revision) retry("This guide could not start. " + String(err)); }
 }
@@ -200,7 +238,7 @@ function eventReceived(event) {
   if (phase !== "task" || event.step !== pendingStep) return;
   if (event.event === "step_done") void completeStep();
   else if (event.event === "step_left" && event.reason === "escape") {
-    if (pendingStep === "end-tool") void completeStep();
+    if (["end-tool","end-rectangle","end-width"].includes(pendingStep)) void completeStep();
     else retry("Guide paused. Show this step again when you are ready.");
   }
   else if (["refused","held","mismatch"].includes(event.event)) {
@@ -248,7 +286,17 @@ el("next").onclick = async () => {
   } catch (err) { phase = "review"; status(String(err)); }
 };
 el("leave").onclick = () => cad.call("show_tutorials").catch(err => status(String(err)));
-el("sound").onchange = () => { if (!el("sound").checked) { stopSpeech(); el("welcome-audio").pause(); } };
+el("sound").onchange = () => {
+  const enabled = el("sound").checked;
+  el("playback").hidden = !enabled || !clip;
+  if (enabled) playNarration();
+  else {
+    ++playbackRequest;
+    speech.pause();
+    el("welcome-audio").pause();
+    el("audio-status").textContent = "";
+  }
+};
 async function begin(selected) {
   if (phase !== "welcome") return;
   phase = "beginning"; device = selected; el("welcome-audio").pause();
@@ -256,8 +304,11 @@ async function begin(selected) {
     if (window.AudioContext) { soundContext ??= new AudioContext(); await soundContext.resume().catch(() => {}); }
     const state = await cad.state();
     const saved = state.progress;
-    if (saved?.state === "in_progress" && saved.steps === steps.length && saved.step > 1) {
-      const n = Math.min(saved.step-1,steps.length-1);
+    if (saved?.state === "in_progress" && [41,steps.length].includes(saved.steps) && saved.step > 1) {
+      let n = saved.step-1;
+      // 0.2.0 taught in-tool rectangle dimensions at positions 9–11.
+      if (saved.steps === 41 && n >= 8) n = n < 11 ? indexOf("start-square") : n - 11 + indexOf("finish-square");
+      n = Math.min(n,steps.length-1);
       if (state.mode === "idle" && !(await check("cut").catch(() => "incomplete"))) { await show(indexOf("home")); return; }
       if (n >= indexOf("browser")) {
         if (n > indexOf("start-circle") || state.mode !== "idle" || await check("cube").catch(() => "incomplete")) await checkpoint(indexOf("browser"));

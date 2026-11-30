@@ -7,15 +7,28 @@
   <link rel="stylesheet" href="lesson.css">
   <script defer src="steps.js"></script>
   <script defer src="hints.js"></script>
+  <script defer src="dimension-check.js"></script>
+  <script defer src="audio/voices-0.js"></script>
+  <script defer src="audio/voices-1.js"></script>
+  <script defer src="audio/voices-2.js"></script>
+  <script defer src="audio/voices-3.js"></script>
+  <script defer src="audio/voices-4.js"></script>
+  <script defer src="audio/voices-5.js"></script>
+  <script defer src="audio/voices-6.js"></script>
+  <script defer src="audio/voices-7.js"></script>
   <script defer src="lesson.js"></script>
 </head>
 <body>
   <header class="course-header">
-    <span class="brand">AMAS4GM</span>
     <span class="course-title">Intro to CAD</span>
     <label class="sound-control"><input id="sound" type="checkbox" checked> Sound</label>
   </header>
   <main>
+    <audio id="narration" preload="auto"></audio>
+    <div id="playback" hidden>
+      <button id="replay" class="secondary" type="button">Replay instruction</button>
+      <span id="audio-status" role="status"></span>
+    </div>
     <section id="welcome" class="lesson-panel presentation" aria-labelledby="welcome-title">
       <p class="eyebrow">Getting started</p>
       <h1 id="welcome-title">Meet MITCAD</h1>
@@ -26,7 +39,7 @@
       <p>You’ll start with a flat square and give it depth to make the cube. Then you’ll draw a circle on one side and cut a hole through to the other.</p>
       <details class="welcome-audio">
         <summary>Listen to the introduction</summary>
-        <audio id="welcome-audio" controls preload="none" src="welcome.mp3" aria-label="Welcome narration"></audio>
+        <audio id="welcome-audio" controls preload="none" aria-label="Welcome narration"></audio>
         <p>Welcome to Meet MITCAD. You’ll learn to move around the design, draw and constrain a square, and extrude it into a cube. Then you’ll sketch a circle on a side face and cut a hole through the cube. Follow the highlighted controls and check the result after each step.</p>
       </details>
       <fieldset class="device">
@@ -51,7 +64,7 @@
         <div id="keys" class="key-row"></div>
       </div>
       <div class="actions">
-        <button id="confirm" class="primary" type="button" hidden>Continue</button>
+        <button id="confirm" class="primary" type="button" hidden>Confirm step</button>
         <button id="resume" class="secondary" type="button" hidden>Show this step again</button>
       </div>
     </section>
