@@ -1,25 +1,120 @@
 :root {
-  color-scheme: light dark;
-  font: 15px/1.55 system-ui, sans-serif;
-  --accent: light-dark(#075e55, #78ded0);
-  --panel: light-dark(#e9f5f1, #203b38);
+  color-scheme: light;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #1b302a;
+  background: #f3f5f2;
+  font-synthesis: none;
+  line-height: 1.55;
 }
-body { margin: 0; background: Canvas; color: CanvasText; }
-main { max-width: 37rem; margin: auto; padding: clamp(12px, 5vw, 24px); }
-header { border-block-end: 1px solid GrayText; padding-block-end: .75rem; }
-.kicker, .progress { color: var(--accent); font-weight: 700; }
-.kicker { letter-spacing: .13em; font-size: .75rem; }
-h1 { font-size: clamp(1.5rem, 7vw, 2.4rem); line-height: 1.08; margin: .25em 0; }
-h2 { font-size: 1.18rem; line-height: 1.25; }
-#task { padding-block-start: 1rem; }
-.progress { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: .85rem; }
-progress { width: 100%; accent-color: var(--accent); }
-#instruction { background: var(--panel); padding: .8rem; border-inline-start: 3px solid var(--accent); }
-#status { min-height: 1.5em; }
-button { font: inherit; font-weight: 650; padding: .48rem .78rem; cursor: pointer; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-footer { margin-block-start: 1.3rem; padding-block-start: .8rem; border-block-start: 1px solid GrayText; }
-details { margin-block: 1rem; }
-summary { cursor: pointer; }
-audio { display: block; max-width: 100%; margin-block-start: .5rem; }
-
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, input, summary { font: inherit; }
+button, summary, label { cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid #155ec8;
+  outline-offset: 3px;
+}
+.course-header {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .7rem clamp(.65rem, 4vw, 1.4rem);
+  background: white;
+  border-bottom: 1px solid #dce3dc;
+}
+.brand { color: #163e32; font-size: .9rem; font-weight: 800; letter-spacing: .06em; }
+.course-title { font-size: .8rem; color: #53655e; }
+.sound-control {
+  display: inline-flex;
+  gap: .35rem;
+  align-items: center;
+  margin-inline-start: auto;
+  padding: .25rem .45rem;
+  font-size: .8rem;
+  white-space: nowrap;
+  color: #315843;
+  border: 1px solid #cbd9ce;
+  border-radius: 6px;
+  background: #f8fbf8;
+}
+.sound-control input { margin: 0; accent-color: #176442; }
+main { max-width: 42rem; margin: auto; padding: clamp(.6rem, 3vw, 1.5rem); }
+.lesson-panel {
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #dde5de;
+  border-radius: 13px;
+  background: white;
+  overflow-wrap: anywhere;
+}
+h1, h2 { margin: 0 0 .85rem; line-height: 1.16; letter-spacing: -.025em; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.5rem); }
+h2 { font-size: clamp(1.4rem, 4vw, 1.65rem); }
+#welcome h2 { font-size: 1.15rem; margin-top: 1.4rem; }
+p { margin: 0 0 1rem; }
+.lesson-panel > p { color: #465e50; }
+.lead, .review-explanation { font-size: 1.08rem; line-height: 1.6; }
+.lesson-panel .eyebrow, .task-label {
+  color: #137442;
+  font-size: .67rem;
+  font-weight: 800;
+  letter-spacing: .115em;
+  text-transform: uppercase;
+}
+.welcome-audio { border-block-start: 1px solid #dde5de; padding-top: .85rem; }
+summary { color: #176442; font-weight: 650; font-size: .9rem; }
+audio { display: block; width: min(100%, 23rem); margin-block: .7rem; }
+.welcome-audio p { font-size: .9rem; color: #53655e; }
+.device { min-width: 0; padding: 0; margin: 1.2rem 0 0; border: 0; }
+.device legend { padding: 0; font-weight: 700; }
+.device p { margin: .2rem 0 .85rem; font-size: .9rem; color: #53655e; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.primary, .secondary {
+  padding: .7rem .85rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  min-height: 2.7rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.primary { color: white; background: #176442; }
+.primary:hover:enabled { background: #0f4b31; }
+.primary:disabled { color: #53655e; background: #e6ece7; }
+.secondary { color: #425a4b; background: white; border-color: #cbd9ce; }
+.full { width: 100%; }
+.lesson-progress { display: flex; justify-content: space-between; gap: .6rem; color: #53655e; font-size: .78rem; font-weight: 650; }
+progress { display: block; appearance: none; width: 100%; height: 5px; border: 0; border-radius: 6px; overflow: hidden; margin: .7rem 0 1.5rem; background: #e5eae4; }
+progress::-webkit-progress-bar { background: #e5eae4; }
+progress::-webkit-progress-value { background: #198451; }
+progress::-moz-progress-bar { background: #198451; }
+#concept { font-size: .94rem; line-height: 1.65; }
+.task-box { margin: 1rem 0; padding: .8rem; background: #f2f8f3; border-left: 3px solid #00a947; }
+.task-label { margin: 0 0 .35rem; }
+#instruction { margin: 0; }
+.key-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .65rem; }
+.key-row:empty { display: none; }
+kbd {
+  display: inline-block;
+  padding: .12em .45em;
+  border: 1px solid #b9c9bb;
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  color: #244832;
+  background: white;
+  font: 650 .88em/1.4 "Segoe UI", Arial, sans-serif;
+  white-space: nowrap;
+}
+.review-panel { border-color: #c7d9ce; border-top: 5px solid #169857; }
+.review-panel .review-explanation { color: #344e40; }
+#status { margin: .75rem .2rem 0; color: #344e40; font-size: .9rem; line-height: 1.5; }
+#status:empty { margin: 0; }
+@media (max-width: 20rem) {
+  .course-header { flex-wrap: wrap; }
+  .course-title { display: none; }
+  .device button { width: 100%; }
+}
+@media (min-width: 38rem) {
+  .presentation { margin-block-start: clamp(.5rem, 4vh, 2.5rem); }
+  .review-panel { max-width: 34rem; margin-inline: auto; box-shadow: 0 12px 40px #163e321a; }
+}

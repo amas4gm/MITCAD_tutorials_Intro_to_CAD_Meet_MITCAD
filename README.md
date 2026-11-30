@@ -1,28 +1,29 @@
-# Intro to CAD · Meet MITCAD
+# Intro to CAD: Meet MITCAD
 
-A native in-app tutorial for MITCAD 0.71.0 and later. Start in the Design workspace and build a 30 × 30 × 30 mm cube with a Ø10 mm hole through one side. The lesson introduces the viewport, workspace selector, Browser, Timeline, sketch planes, constraints, profiles, and Extrude.
+Build a 30 mm cube from a fully constrained square. Sketch a Ø10 mm circle on its front face, constrain its position, then use a second Extrude to cut through the part.
 
-## Run locally
+## Open the lesson
 
-1. Initialize and commit this folder as a Git repository if you received it as an archive.
-2. Open MITCAD. From the Start page, choose **Help → Tutorials → Add Source** and add the repository folder. Select **Intro to CAD: Meet MITCAD** and open it.
-3. Open **Listen to the welcome** for the optional ElevenLabs narration. Select **Start lesson** to enable the native guide.
+This package targets **MITCAD 0.78.0**. On a supported Linux installation with the sandboxed tutorial browser component, open the Start page → **Tutorials → Sources → Add Source** and add:
 
-The package uses relative local assets. It makes no network requests while the lesson runs. The welcome has a transcript, feedback sounds can be muted, and the page announces progress and wrong-command feedback in text.
+```text
+https://github.com/amas4gm/MITCAD_tutorials_Intro_to_CAD_Meet_MITCAD.git
+```
 
-## Review before upstream submission
+Choose **Sources → Update** if the source was already installed. Start **Intro to CAD: Meet MITCAD**. Version 0.78 restricts external sources on Windows and macOS. On those platforms the public MITCAD tutorials repository is the supported distribution route. [MITCAD tutorial policy](https://github.com/mitcad/Mitcad/blob/v0.78.0/docs/tutorials.md#what-a-page-cannot-do)
 
-- Use an empty millimeter design in Design → Solid. Confirm steps advance once, the current target is visible, an unrelated command is refused, and Escape followed by **Show the guide again** restores the current task.
-- Draw the square with typed width and height, then check that the Sketch Palette reports **Fully constrained**. Confirm one solid measuring 30 mm on each axis after the first Extrude.
-- Sketch the circle on a vertical side, constrain its center, and verify its diameter and constraint status. Pick just the disk in Extrude. Verify the cut leaves one solid with two openings and a volume of approximately 24,643.806 mm³.
-- Confirm narration playback, mute, and target visibility with the tutorial pane at its default and narrow widths.
+## Lesson
 
-The native bridge observes command completion, input values, and kinds of picks. The learner must check sketch constraint status, exact geometry, and the cut preview. A completed command alone cannot prove those geometric outcomes. If the first Extrude was committed before the distance checkpoint finished, undo it, reopen Extrude, and enter 30 mm again.
+The introduction explains CAD before the workspace tour. Learners choose the mouse or touchpad they are using. MITCAD supplies the active shortcuts and gestures for that device. The lesson shows keycaps and native overlay hints on supported targets. A gesture missing from the current configuration can be skipped. The workspace tour accommodates layouts without a workspace selector.
 
-The modeled reference was verified in MITCAD 0.71.0 via the model API. The learner click-through and embedded audio playback still need verification. The manifest's `LicenseRef-AMAS4GM-Review` marks this as a review package. Resolve content and narration licensing before public distribution.
+A successful step starts its completion audio, leaves the result visible for three seconds, then moves the lesson to the center for an explanation. Continue returns to the next task. Sound can be muted throughout. Modeling instructions sit on the left and the Browser exercise moves to the right.
 
-## References
+The lesson reads sketches, features and bodies in its own design. It checks the two dimensions, the square area, zero degrees of freedom, the supporting side face, the circle diameter, the extrusion settings and the final solid volume. The learner confirms visual observations and intermediate menu choices. The CAD engine checks the committed result before the lesson credits the feature.
 
-- [MITCAD tutorial authoring guide](https://github.com/mitcad/Mitcad/blob/main/docs/tutorials.md)
-- [AMAS4GM software tutorials](https://github.com/amas4gm/amas4gm-courses)
+Restart this section opens an empty practice copy for the base exercise or a verified cube for the side-hole exercise. MITCAD handles any unsaved-design prompt. Continue uses the model and saved progress to return to a usable section. The intro render shows the reference geometry.
 
+## Distribution review
+
+The manifest retains the original review license identifier. Confirm the distribution license for text and media before an upstream contribution. Review the full lesson in the native Linux tutorial pane with both devices and both window layouts. Check a wrong plane, an off-origin corner, a wrongly sized field, an incomplete cut, held input during review, audio, and resuming an interrupted sketch.
+
+[MITCAD tutorial authoring guide](https://github.com/mitcad/Mitcad/blob/v0.78.0/docs/tutorials.md) · [AMAS4GM reference courses](https://github.com/amas4gm/amas4gm-courses)

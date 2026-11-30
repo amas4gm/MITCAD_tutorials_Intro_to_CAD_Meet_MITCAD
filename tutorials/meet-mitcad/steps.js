@@ -1,60 +1,81 @@
 "use strict";
 
-const orient = "Find your bearings";
-const square = "Sketch the square";
-const cube = "Extrude the cube";
-const hole = "Sketch the hole";
-const cut = "Cut through";
+// Each row describes one interaction. The page confirms observation steps;
+// native done conditions confirm actions, and model checks confirm geometry.
+const steps = [];
+let chapter;
+function task(id, title, text, review, target, done, options = {}) {
+  steps.push({ id, chapter, title, text, review, target, done, ...options });
+}
+function command(id, title, text, review, name, options = {}) {
+  task(id, title, text, review, {command:name}, {command:name}, options);
+}
+function check(id, title, text, review, target, test, options = {}) {
+  task(id, title, text, review, target, null, {test, ...options});
+}
 
-const steps = [
-  [orient, "Face the front",
-    "Roll the wheel over the viewport to try zooming. With the viewport focused, press 1 for Front View. You can also run Front View from command search.",
-    "The viewport is your camera into the design. Changing the view leaves the model’s dimensions alone.",
-    {view: true}, {command: "view.front"}],
-  [orient, "Fit the design",
-    "Try middle-drag to pan and Shift + middle-drag to orbit with the default mouse scheme. Then click Fit on the navigation bar.",
-    "Fit brings the design back into view. Mouse gestures follow the navigation scheme in Preferences.",
-    {command: "view.fit"}, {command: "view.fit"}],
-  [square, "Choose the XY plane",
-    "In Solid, click Create Sketch, then pick the XY plane at the origin.",
-    "A plane gives a 2D sketch its location and orientation in 3D space.",
-    {command: "sketch.create"}, {mode: "sketch"}],
-  [square, "Draw a 30 × 30 mm square",
-    "Choose 2-Point Rectangle. Snap its first corner to the origin. Move diagonally down and left. Type 30, Tab, 30, then Enter. Press Esc once to end the rectangle tool. Check both dimensions and “Fully constrained” before Finish Sketch.",
-    "The origin fixes the corner’s location. Horizontal and vertical relations keep the sides square. Two typed dimensions fix the size. If the result is wrong, end the tool and Undo before redrawing.",
-    {command: "sketch.finish"}, {mode: "idle"}, ["sketch.rectangle", "edit.undo"]],
-  [cube, "Open Extrude",
-    "In Solid, click Extrude. If the profile is empty, select the shaded square.",
-    "A closed sketch encloses a profile. Extrude sweeps that profile into a solid.",
-    {command: "solid.extrude"}, {started: "solid.extrude"}],
-  [cube, "Set the height",
-    "Set Distance to 30 mm and wait for the next instruction. Leave the operation at New Body.",
-    "The square already measures 30 mm in two directions. Extruding it 30 mm makes the third edge the same length.",
-    {input: "distance"}, {input: "distance", value: "30 mm"}, ["solid.extrude", "edit.undo"]],
-  [cube, "Create the solid",
-    "Check that the preview is a cube, then click OK.",
-    "The Timeline at the bottom now records the sketch and the Extrude feature. The Browser groups the resulting body and sketch.",
-    {input: "distance"}, {command: "solid.extrude"}],
-  [hole, "Look squarely at a side",
-    "With the viewport focused, press 1 for Front View, or run Front View from command search.",
-    "A face can serve as the plane for your next sketch. Front makes a vertical side easy to pick.",
-    {view: true}, {command: "view.front"}],
-  [hole, "Start a sketch on the cube",
-    "Click Create Sketch, then click inside the visible vertical face of the cube.",
-    "A face-based sketch follows its supporting face when the part changes.",
-    {command: "sketch.create"}, {mode: "sketch"}],
-  [hole, "Size and constrain the hole",
-    "Choose Center Diameter Circle. Click near the middle of the face, move outward, type 10, then press Enter. Press Esc once. Select the circle’s center point, then choose Fix/Unfix. Check Ø10 and “Fully constrained” before Finish Sketch.",
-    "The diameter controls size. Fixing the center point controls position. Leave clearance around the circle so it forms a closed hole. If needed, use Undo before finishing.",
-    {command: "sketch.finish"}, {mode: "idle"},
-    ["sketch.circle", "sketch.constraint.fix", "edit.undo"]],
-  [cut, "Preview a through-hole",
-    "Click Extrude. In Profiles, select only the inside of the circle. Clear any preselected outer region. Set Operation to Cut and Extent to All. Use Flip if needed to point into the cube, then click OK once the preview shows a circular cut.",
-    "This Extrude uses the same kind of profile as before. Cut removes material and All reaches the far side.",
-    {command: "solid.extrude"}, {command: "solid.extrude"}],
-  [cut, "Inspect the finished part",
-    "With the viewport focused, press Home for the angled view. Orbit to inspect both openings.",
-    "You built the solid from two sketches and two features. Each sketch has a defined size and position.",
-    {view: true}, {command: "view.home"}],
-];
+chapter = "Find your way around";
+task("viewport", "Find the viewport", "Look at the large drawing area beside this lesson. Select “I found it” below when you can see it.",
+  "This area is your view into a three-dimensional design. It is empty because you haven’t drawn your part yet.", {view:true}, null, {button:"I found it"});
+task("workspaces", "Open the workspace selector", "A workspace groups tools for one kind of job. Open the workspace selector on the toolbar.",
+  "Design is for building shapes. Make prepares manufacturing work, Render makes pictures, and Drawing creates technical sheets.", {workspace_selector:true}, {opened:"workspace_selector"});
+task("design", "Choose Design", "Choose Design from the workspace selector. Reopen the selector if it has closed.",
+  "You are working on the model itself. The toolbar now offers tools for creating and changing its shape.", {workspace:"Design"}, {chosen:"Design"});
+task("solid", "Find the Solid tab", "Select Solid in the toolbar. If it is already active, MITCAD recognizes it.",
+  "Solid contains tools for building objects with volume. Your cube will be one solid body.", {tab:"Solid"}, {activated:"Solid"});
 
+chapter = "Sketch a square";
+task("start-square", "Start your first sketch", "Click Create Sketch. A sketch is a flat drawing that can become a solid.",
+  "MITCAD is waiting for a plane. The plane determines where the drawing sits in three-dimensional space.", {command:"sketch.create"}, {mode:"pick_plane"});
+task("base-plane", "Choose the XY plane", "Click the XY origin plane. Look for the two axes marked X and Y.",
+  "The sketch lies flat on XY. The point where its axes cross is the origin, a fixed reference for your first corner.", {plane:"XY"}, {plane:"XY"});
+command("rectangle", "Choose 2-Point Rectangle", "Select 2-Point Rectangle in the sketch tools.", "MITCAD is waiting for the first of two opposite corners.", "sketch.rectangle");
+task("corner", "Anchor the first corner", "Click where the sketch axes cross. Wait for the origin snap before clicking.",
+  "The first corner is tied to the origin. It will stay there when you change the dimensions.", {view:true}, {point:"origin"});
+task("width", "Set the width", "Move diagonally away from the origin to show a rectangle preview. Type 30 in Width and leave the value there.",
+  "The horizontal side now has a driving dimension of thirty millimeters.", {field:"width"}, {field:"width",value:"30 mm"});
+task("height", "Set the height", "Focus Height with Tab or click its value box. Type 30 and leave the value there.",
+  "Equal width and height give the rectangle four equal sides.", {field:"height"}, {field:"height",value:"30 mm"}, {keys:["Tab"]});
+check("place-square", "Place the square", "Press Enter in the sketch to accept the dimensions. Select Check square below.",
+  "Both dimensions are thirty millimeters and the sketch has zero degrees of freedom. Its size and position are fully defined.", {view:true}, "square", {keys:["Enter"],button:"Check square"});
+task("finish-square", "Finish the sketch", "Click Finish Sketch.", "The four lines enclose a profile. That filled region is what you will extrude.", {command:"sketch.finish"}, {mode:"idle"});
+
+chapter = "Build the cube";
+task("open-extrude", "Open Extrude", "Click Extrude in Solid.", "Extrude gives a flat profile depth. The command panel lets you choose its distance and operation.", {command:"solid.extrude"}, {started:"solid.extrude"});
+task("square-profile", "Check the square profile", "Look for the square in the extrusion preview. If Profiles is empty, select the inside of the square.",
+  "The selected region supplies the cross-section of the cube.", {input:"profiles"}, null, {button:"I see the square preview"});
+task("depth", "Set the depth", "Type 30 mm in Distance and pause before clicking OK.", "The square now extends thirty millimeters in the third direction.", {input:"distance"}, {input:"distance",value:"30 mm"});
+task("base-op", "Choose New Body", "Check the Operation field. Choose New Body if needed.", "This first extrusion adds material and creates one body.", {input:"operation"}, null, {button:"New Body is selected"});
+task("make-cube", "Commit the cube", "Click OK in the Extrude panel.", "The result is one solid cube with thirty-millimeter edges.", {input:"distance"}, {command:"solid.extrude"}, {test:"cube"});
+
+chapter = "Explore your part";
+task("browser", "Find your body in the Browser", "Look at the Browser tree on the left. Expand Bodies if needed and find the body you just made.",
+  "The Browser organizes what is in the design. One solid body represents the whole cube.", {browser:"Bodies"}, null, {place:"right",button:"I found the body"});
+task("timeline", "Read the Timeline", "Find the sketch and Extrude icons in the Timeline at the bottom.", "The Timeline shows how the part was built, in order. The sketch came first and Extrude used it.", {timeline:true}, null, {button:"I found both features"});
+for (const [action,title,review] of [
+  ["zoom","Zoom in or out","Zoom changes how large the cube looks on screen. Its measured size stays the same."],
+  ["pan","Pan the view","Pan slides the view across the screen while the cube keeps the same orientation."],
+  ["orbit","Orbit around the cube","Orbit turns your view around the part so you can inspect a different side."]
+]) task(action,title,"Practice "+action+" in the viewport.",review,{view:true},{navigate:action},{navigate:action});
+command("fit", "Bring the cube into view", "Use the Fit command to frame the cube.", "Fit brings the whole part back into view.", "view.fit");
+command("front", "Look straight at a side", "Run Front View using the displayed shortcut or find Front View in command search.", "The flat square facing you is a vertical face of the cube.", "view.front");
+
+chapter = "Sketch the hole";
+task("start-circle", "Start the second sketch", "Click Create Sketch.", "This time an existing flat face will support the sketch.", {command:"sketch.create"}, {mode:"pick_plane"});
+task("side", "Choose the front face", "Click inside the square face facing you, away from its edges.", "This sketch is attached to a vertical face. Its circle will define what the second extrusion removes.", {plane:"face"}, {plane:"face"}, {test:"side"});
+command("circle", "Choose Center Diameter Circle", "Select Center Diameter Circle.", "The first point locates the center. Diameter controls the distance across the circle.", "sketch.circle");
+task("center", "Place the circle center", "Click near the middle of the face. Leave room for a 10 mm circle on every side.", "The circle now has a center. Next you will give it a precise size.", {view:true}, {point:["grid","free","origin","x_axis","y_axis","body_center","intersection"]});
+task("diameter", "Set the diameter", "Move the pointer away from the center and type 10 in Diameter. Pause before confirming.", "The diameter is ten millimeters. The radius is half that distance.", {field:"diameter"}, {field:"diameter",value:"10 mm"});
+check("place-circle", "Place the circle", "Press Enter to accept the circle. Select Check circle below.", "The sketch now contains a circle with a ten-millimeter driving dimension.", {view:true}, "diameter", {keys:["Enter"],button:"Check circle"});
+task("end-tool", "End the circle tool", "With the sketch focused, press Esc once to leave the circle tool.", "You can now select the circle’s center point to constrain its position.", {view:true}, null, {keys:["Esc"],button:"Circle tool ended"});
+task("select-center", "Select the center point", "Click the point in the middle of the circle.", "Fixing just the center keeps its location steady while the diameter continues to control size.", {view:"sketch_point"}, {pick:"sketch_point"}, {skipIfFixed:true});
+command("fix-center", "Fix the center", "Choose Fix/Unfix with only the center point selected.", "The sketch is fully defined. Both the circle’s size and its location are constrained.", "sketch.constraint.fix", {test:"circle",skipIfFixed:true});
+task("finish-circle", "Finish the circle sketch", "Click Finish Sketch.", "The circular region is ready to become a hole.", {command:"sketch.finish"}, {mode:"idle"});
+chapter = "Cut the through-hole";
+task("open-cut", "Open the second Extrude", "Click Extrude.", "The same Extrude tool can remove material when its operation is Cut.", {command:"solid.extrude"}, {started:"solid.extrude"});
+task("disk", "Select the disk", "In Profiles, keep only the inside of the circle. Clear an incorrect selection before picking the disk.", "Only material inside the circular boundary should be removed.", {input:"profiles"}, null, {button:"Only the disk is selected"});
+task("cut-op", "Choose Cut", "Set Operation to Cut.", "Cut removes the selected profile from the existing solid.", {input:"operation"}, null, {button:"Cut is selected"});
+task("extent", "Cut all the way through", "Set Extent to All.", "All extends the cut through the full thickness of the cube.", {input:"extent"}, null, {button:"All is selected"});
+task("direction", "Check the cut direction", "Look at the preview. If the cut points away from the cube, use Flip to aim into the material.", "The preview should show one circular opening and material around it.", {input:"flip"}, null, {button:"The cut points inward"});
+task("commit-cut", "Make the through-hole", "Click OK.", "Your model has one solid body and a ten-millimeter hole through its side. The second extrusion removed material from the first.", {input:"operation"}, {command:"solid.extrude"}, {test:"cut"});
+command("home", "Inspect the finished part", "Run Home view to inspect your finished cube.", "You built a part from two fully defined sketches. Orbit around it to see the hole open on both sides.", "view.home");
