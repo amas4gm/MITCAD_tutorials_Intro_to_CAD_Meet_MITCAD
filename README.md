@@ -20,11 +20,15 @@ The blue lesson panels use the same accent as the input illustrations. During th
 
 Each task plays its instruction when it opens. A successful step starts its spoken explanation, leaves the result visible for three seconds, then moves the lesson to the center for review. Replay repeats the current instruction or explanation. Sound can be muted throughout. Modeling instructions sit on the left and the Browser exercise moves to the right.
 
-Learners anchor one corner of a rough rectangle at the origin, then use Sketch Dimension on its horizontal and vertical edges to set each side to 30 mm. The sketch must be fully constrained before extrusion.
+Learners anchor one corner of a rough rectangle at the origin. The lesson reads the sketch coordinates to verify that the opposite corner is above and to the right and the rough rectangle is wider than it is tall. If the learner places it elsewhere, a guided Undo lets them redraw it in the same sketch. Learners then use Sketch Dimension on each side to set the width and height to 30 mm. The sketch must be fully constrained before extrusion.
+
+During the three tool-exit instructions, MITCAD keeps drawing clicks blocked while Esc remains available. The next horizontal-edge or circle-center instruction waits for a native selection. If the Dimension tool is still active and the learner adds a dimension too early on the vertical-edge step, the lesson offers Undo and checks the sketch again.
 
 The lesson reads sketches, features and bodies in its own design. It checks the two dimensions, the square area, zero degrees of freedom, the supporting side face, the circle diameter, the extrusion settings and the final solid volume. The learner confirms visual observations and intermediate menu choices. The CAD engine checks the committed result before the lesson credits the feature.
 
-Restart this section opens an empty practice copy for the base exercise or a verified cube for the side-hole exercise. MITCAD handles any unsaved-design prompt. Continue uses the model and saved progress to return to a usable section. The intro render shows the reference geometry.
+If the learner closes Extrude early, the lesson checks the feature and solid. It can reopen the panel on the existing sketch after cancellation, or offer a review for an already-correct result. To select the cut profile, clear the existing selection and pick the disk inside the circle.
+
+Restart this section opens an empty practice copy for the base exercise or a verified cube for the side-hole exercise. MITCAD handles any unsaved-design prompt. The lesson checks the exact filename of the newly opened copy before resuming. Continue uses the model and saved progress to return to a usable section. The intro render shows the reference geometry.
 
 ## Distribution review
 
@@ -36,10 +40,31 @@ For that process, the upstream harness sets `MITCAD_TEST_INPUT` to its driver sc
 
 ### Upstream submission
 
-The manifest retains the original review license identifier. Confirm the distribution license for text and media before an upstream contribution. Review the full lesson in the native Linux tutorial pane with both devices and both window layouts. Check a wrong plane, an off-origin corner, a wrongly sized field, an incomplete cut, held input during review, audio, and resuming an interrupted sketch.
+AMAS4GM dedicates its rights in this course, including the scripts, recordings, illustrations, lesson code and practice designs, to the public domain under CC0 1.0 Universal. You may redistribute, adapt and use the course for AI training. [Course dedication](LICENSE)
+
+Before an upstream contribution, review the full lesson in the native Linux tutorial pane with both devices and both window layouts. Check a wrong plane, an off-origin corner, a wrongly sized field, an incomplete cut, held input during review, audio, and resuming an interrupted sketch.
 
 [MITCAD tutorial authoring guide](https://github.com/mitcad/Mitcad/blob/v0.78.0/docs/tutorials.md) · [AMAS4GM reference courses](https://github.com/amas4gm/amas4gm-courses)
 
 ### Editing the narration
 
-Recordings are Ogg Vorbis. The lesson supplies a typed audio data URL to MITCAD's embedded browser because direct local media files can fail to start on Windows. From the repository root, run `node tools/lesson-audio.mjs unpack recordings` to extract the original Ogg files. Instructions are in `recordings/audio/tasks`, explanations are in `recordings/audio`, and the introduction is `recordings/welcome.ogg`. After replacing a clip, run `node tools/lesson-audio.mjs pack recordings` to rebuild the eight offline audio files.
+Edit the spoken text in [the narration script](tools/narration/script.json). It contains the introduction and an instruction and explanation for each of the 49 steps. Each entry names the destination clip and the lesson text it follows. Keep the learner-facing text and recording in sync. For configurable commands and gestures, the recording refers to the controls displayed by MITCAD so it works with the learner's device and bindings.
+
+The voice is `af_heart` from Kokoro 82M. Generation uses `kokoro-js@1.2.1`, model `onnx-community/Kokoro-82M-v1.0-ONNX`, 8-bit quantization (`q8`) and the CPU. On Windows, use Node.js 24 and FFmpeg with the `libvorbis` encoder. From the repository root, run these commands in PowerShell.
+
+```powershell
+Push-Location tools/narration
+npm.cmd install kokoro-js@1.2.1
+Pop-Location
+node tools/narration/render.mjs --cache ../mitcad-voice-cache --out ../mitcad-recordings --download
+```
+
+The first run downloads the model. The renderer loads it once per batch. It splits long passages into numbered mono 24 kHz WAV files, joins them in order and encodes each clip as Ogg Vorbis. Listen to the changed Ogg files in `../mitcad-recordings/recordings/`. After an interruption or script edit, rerun with the same directories. The renderer checks the text, voice settings, model assets and saved audio checksums before reusing a clip. This command works offline and updates the eight audio banks that ship with the lesson.
+
+```sh
+node tools/narration/render.mjs --cache ../mitcad-voice-cache --out ../mitcad-recordings --pack
+```
+
+If FFmpeg is outside your executable search path, pass `--ffmpeg` followed by its full path.
+
+The release manifest records each clip’s spoken text, source, duration and checksum, together with the Kokoro model and stock voice used to synthesize it. The scripts were written for this course. [Narration release manifest](tools/narration/release-manifest.json)

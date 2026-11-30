@@ -1,0 +1,1034 @@
+{
+  "courseVersion": "0.4.0",
+  "engine": {
+    "package": "kokoro-js",
+    "version": "1.2.1",
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "voice": "af_heart",
+    "dtype": "q8",
+    "device": "cpu",
+    "speed": 1,
+    "assets": {
+      "config.json": "df34b4f930b23447cd4dc410fabfb42eb3f24e803e6c3f97d618fb359380a36f",
+      "tokenizer.json": "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34",
+      "tokenizer_config.json": "be1cb066d6ef6b074b3f15e6a6dd21ac88ff3cdaedf325f0aaed686c70f75d20",
+      "onnx/model_quantized.onnx": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+      "af_heart.bin": "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b"
+    }
+  },
+  "encoding": {
+    "maxChars": 240,
+    "chunking": "sentence groups, then words",
+    "rate": 24000,
+    "channels": 1,
+    "codec": "libvorbis",
+    "quality": 2,
+    "version": 1,
+    "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+  },
+  "provenance": {
+    "text": "Original AMAS4GM Meet MITCAD tutorial instructions, review explanations, and welcome transcript, with speech pronunciation edits.",
+    "script": "tools/narration/script.json",
+    "scriptSha256": "6b7bd02aee06837daf049d9bf6f976edd3d97843ffb37adaba749b0939367cb6",
+    "modelPage": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+    "originalModel": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "voiceAsset": "https://unpkg.com/kokoro-js@1.2.1/voices/af_heart.bin",
+    "voiceSha256": "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b",
+    "voiceTable": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
+    "distributionLicense": "CC0-1.0",
+    "dedication": "AMAS4GM dedicates its rights in the original tutorial scripts and rendered lesson recordings under the course license, including reuse for AI training.",
+    "voiceProvenance": "Published stock af_heart voice asset bundled with kokoro-js 1.2.1."
+  },
+  "clips": [
+    {
+      "path": "welcome.ogg",
+      "text": "Welcome to Meet M I T Cad. You’ll learn to move around the design, draw and constrain a square, and extrude it into a cube. Then you’ll sketch a circle on a side face and cut a hole through the cube. Follow the highlighted controls and check the result after each step.",
+      "source": "index.html#welcome-audio (transcript)",
+      "sourcePath": "tutorials/meet-mitcad/index.html",
+      "sha256": "6c2d4dbf47d490cf06dba0f5f8fcc3ec792cc92720253c9661b80ee10c3fb57c",
+      "seconds": 16.975,
+      "chunks": 2,
+      "renderKey": "aa1b90eb74b2deef44a1669a7c1e50ad9122cd8ce9713154e1f4a56b8d5388ff"
+    },
+    {
+      "path": "audio/tasks/viewport.ogg",
+      "text": "Look at the large drawing area beside this lesson. Select “I found it” below when you can see it.",
+      "source": "steps.js · viewport · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "388f3c3fc70392d492c6ae7b7f3cb5ee29c65be9e44ae92b48a202050c09b0a1",
+      "seconds": 6.3,
+      "chunks": 1,
+      "renderKey": "7d4fe92d3699358250a8f59d0c68207156d6fee6bc4866a99808b102cdcb8b17"
+    },
+    {
+      "path": "audio/viewport.ogg",
+      "text": "This area is your view into a three-dimensional design. It is empty because you haven’t drawn your part yet.",
+      "source": "steps.js · viewport · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "475c375ff99faa189f38a8b78dcd9d24308b4bc8b8bc22d20f55e2ff7dd188ed",
+      "seconds": 6.925,
+      "chunks": 1,
+      "renderKey": "650b4eb377f6a85fc6d81441c4b37a4f3fd0e9b0eb333fa278694e48310e891a"
+    },
+    {
+      "path": "audio/tasks/workspaces.ogg",
+      "text": "A workspace groups tools for one kind of job. Find the workspace selector on the toolbar. Choose “I found the selector” in the lesson, then open the selector.",
+      "source": "steps.js · workspaces · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "e365714c97b1e8ad3b27b9e395ab6532b179f2285d31ebe58914e05f4315ea9d",
+      "seconds": 10.3,
+      "chunks": 1,
+      "renderKey": "5736f170a0063bb7e0b658a3a080fa6d78c25bcbcdb070bb594d372975f208e9"
+    },
+    {
+      "path": "audio/workspaces.ogg",
+      "text": "Design is for building shapes. Make prepares manufacturing work, Render makes pictures, and Drawing creates technical sheets.",
+      "source": "steps.js · workspaces · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "a4cbf0fab62a12ab3ab543196433bb3edd6328e0ed4aa82c6e2f780ad6f2a163",
+      "seconds": 8.475,
+      "chunks": 1,
+      "renderKey": "2a58d2545e77a6cb71f5aa1d44776b9698d5a9a6bc53622b4d2f3827100a3058"
+    },
+    {
+      "path": "audio/tasks/design.ogg",
+      "text": "Find Design in the workspace selector. Choose it if needed. When you can point to the Design workspace, choose “I found Design” in the lesson.",
+      "source": "steps.js · design · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "a28c92f7a8266fe40411880a828c94b5253305d8fc5053e1c7c6355f33f35c69",
+      "seconds": 8.95,
+      "chunks": 1,
+      "renderKey": "a5b17c8dec5d823e032ec7aac77c6c3d5e74436592111a16f057f87b6d75c483"
+    },
+    {
+      "path": "audio/design.ogg",
+      "text": "You are working on the model itself. The toolbar now offers tools for creating and changing its shape.",
+      "source": "steps.js · design · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "6cc7c7c0b0d77a633c4dd2ce94bda82848d0f74e8cd4804706698c80e2d815e9",
+      "seconds": 6.625,
+      "chunks": 1,
+      "renderKey": "07d39e59c234c1146c4cab9e27b4b9899b519c4bd9788a8f84bbea22ffbdd5ba"
+    },
+    {
+      "path": "audio/tasks/solid.ogg",
+      "text": "Find Solid among the tabs in the Design toolbar. Select it if needed. When you can point to the Solid tab, choose “I found Solid” in the lesson.",
+      "source": "steps.js · solid · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "027b7ad70c17b12bbac3cf6ad2f3286cb2e2f25c37c0ea521d53c7f86c7b343d",
+      "seconds": 9.75,
+      "chunks": 1,
+      "renderKey": "3ab63e79a09b6165ea2f90d44d22aad371568dd91b4e53612fffe168e2444f39"
+    },
+    {
+      "path": "audio/solid.ogg",
+      "text": "Solid contains tools for building objects with volume. Your cube will be one solid body.",
+      "source": "steps.js · solid · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "647712571ca321963ca724f06996eb663342cf3f41fa946b795ee9ecee552aa6",
+      "seconds": 6.4,
+      "chunks": 1,
+      "renderKey": "6d7e87b65fdc8f15bdcd6a6af5dc3d08c2b702ca868b7558779cdba3d012ff26"
+    },
+    {
+      "path": "audio/tasks/start-square.ogg",
+      "text": "Click Create Sketch. A sketch is a flat drawing that can become a solid. If M I T Cad is already showing the planes, find them and confirm in the lesson.",
+      "source": "steps.js · start-square · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "fe32fecf0a2e4859ce60b62c220dc9df499c9a4ab275476e029542f335de3033",
+      "seconds": 10.475,
+      "chunks": 1,
+      "renderKey": "c46920c695bcca03ba2445f8c9ba26645bd27478a8a422b4cb930db5e9c60a2b"
+    },
+    {
+      "path": "audio/start-square.ogg",
+      "text": "M I T Cad is waiting for a plane. The plane determines where the drawing sits in three-dimensional space.",
+      "source": "steps.js · start-square · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "4e3456beef5bcbef57468a64e5aafa47f8583a911c48ac799dab50f9baab0cbf",
+      "seconds": 7.15,
+      "chunks": 1,
+      "renderKey": "7bb8836282fae83b2302bca299c77810a3757a67f871c70317a1ef83de94425c"
+    },
+    {
+      "path": "audio/tasks/base-plane.ogg",
+      "text": "Click the X Y origin plane. Look for the two axes marked X and Y.",
+      "source": "steps.js · base-plane · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "b46a222bfc51343eb82dc0e3bf868506e0d4256f39c13c71c1f4488a2394fa87",
+      "seconds": 5.25,
+      "chunks": 1,
+      "renderKey": "03ca981e21d455aacca351327b781bed3909d543c7ccf53b411bf7f8b16334a0"
+    },
+    {
+      "path": "audio/base-plane.ogg",
+      "text": "The sketch lies flat on X Y. The point where its axes cross is the origin, a fixed reference for your first corner.",
+      "source": "steps.js · base-plane · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "490a79d3d1caed1ce196ed5b182119d3d70bd0c3f05b2de17643473191b62745",
+      "seconds": 7.975,
+      "chunks": 1,
+      "renderKey": "91c3f4523bf9ac717cc50aaa6d13de3c2b761b4f03b0b1d8a858dc48b8e41c1c"
+    },
+    {
+      "path": "audio/tasks/rectangle.ogg",
+      "text": "Select Two-Point Rectangle in the sketch tools.",
+      "source": "steps.js · rectangle · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "1a316480221bbcdbf1f9ad931534f312a0dff96628891b49de0400433f7012ba",
+      "seconds": 3.15,
+      "chunks": 1,
+      "renderKey": "65db12a76ce8bc3f4769443440406450b6d2f73440da27886ccf3c7fe1f3f91a"
+    },
+    {
+      "path": "audio/rectangle.ogg",
+      "text": "M I T Cad is waiting for the first of two opposite corners.",
+      "source": "steps.js · rectangle · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "4c009d162c643277d1126058f46bd51dedd27166bb79f292910e1728c663eb5a",
+      "seconds": 4.45,
+      "chunks": 1,
+      "renderKey": "66e64b6922be974e5fbad67efc559adb947daf7713e4ccb31624ef672c9d4224"
+    },
+    {
+      "path": "audio/tasks/corner.ogg",
+      "text": "Click where the sketch axes cross. Wait for the origin snap before clicking.",
+      "source": "steps.js · corner · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "a69d14fa1fe655b6e445d4267c77d3b837cc77c4eb96e1b5b4ae22a0fac77060",
+      "seconds": 5,
+      "chunks": 1,
+      "renderKey": "35d520c9a7a86e47216308cb9f295caf0cdf2215914ff9c3ad21d4f7ca51aeb1"
+    },
+    {
+      "path": "audio/corner.ogg",
+      "text": "The first corner is tied to the origin. It will stay there when you change the dimensions.",
+      "source": "steps.js · corner · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "ef55a0e85f672191df88b4d56e089b77be418f6fc247a3630e087533eefb5287",
+      "seconds": 5.525,
+      "chunks": 1,
+      "renderKey": "40edd6676561519d4c0e0f879519588bbe3caec51be01887d3f03a9470234fc8"
+    },
+    {
+      "path": "audio/tasks/opposite-corner.ogg",
+      "text": "Click in empty space above and to the right of the origin. Make the rectangle visibly wider than it is tall. An approximate size is fine.",
+      "source": "steps.js · opposite-corner · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "7a2398ca2a30d0bd321b3822444348f9eed39b17c9d2984803a82154b14f990d",
+      "seconds": 9.45,
+      "chunks": 1,
+      "renderKey": "0d7f925d092339aed02b66b840cc8c2a1461095d4549e4e060eefac2b1812711"
+    },
+    {
+      "path": "audio/opposite-corner.ogg",
+      "text": "Four connected lines enclose a flat region. You’ll set its exact size with dimensions.",
+      "source": "steps.js · opposite-corner · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "5b9520fbc47641586598a77edbdf126673ca0df73d31bb95ac7edd9f0545febd",
+      "seconds": 5.875,
+      "chunks": 1,
+      "renderKey": "46cb603776798c84496d379aaa1a4f7a5fe8fac366b4b13acf4f6a29788172fe"
+    },
+    {
+      "path": "audio/tasks/end-rectangle.ogg",
+      "text": "With the sketch focused, press Escape once. The four lines should stay on screen.",
+      "source": "steps.js · end-rectangle · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "c58eaf134bb76c0d5ccf90a79535c56ca4e4421d775a5c4097f2e1c2cd4c9cf6",
+      "seconds": 5.375,
+      "chunks": 1,
+      "renderKey": "f8d86d02fd31348ceb92ca0855bcdd02cd236f59282c86b084d1426ac1ec183a"
+    },
+    {
+      "path": "audio/end-rectangle.ogg",
+      "text": "The rectangle stays in the sketch. You can now select an individual side.",
+      "source": "steps.js · end-rectangle · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "0b6122250d18e8a508df38f98f2f4cc9eef36292c738e7337bc1ce25704e0732",
+      "seconds": 4.9,
+      "chunks": 1,
+      "renderKey": "0ceb6292f97325cfd06616094b3a03a7f2675c3a25d14c7e11b93aa836a757e0"
+    },
+    {
+      "path": "audio/tasks/width-edge.ogg",
+      "text": "Click the middle of the top horizontal line, away from its corners. Look for the line running parallel to the X axis.",
+      "source": "steps.js · width-edge · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "ac9ab7bde9f0b032b53940221749555f114daa2373675a9ab4dd4c437d68e453",
+      "seconds": 7.775,
+      "chunks": 1,
+      "renderKey": "7729eef1ebeae12045035bdbb865add86784ccfc8cfecc0be8f37749d6c7e7f0"
+    },
+    {
+      "path": "audio/width-edge.ogg",
+      "text": "The selected horizontal line spans the width of the rectangle.",
+      "source": "steps.js · width-edge · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "e938c89a6234f25dd63f91161dd2ec77febe86d338a212efc1628ba134cfc8b0",
+      "seconds": 4.5,
+      "chunks": 1,
+      "renderKey": "8e6f5d39bfb2c5dcca61e2c411c4f2b46526b5a178faf228a12cae4b84670e3a"
+    },
+    {
+      "path": "audio/tasks/width-tool.ogg",
+      "text": "With the top line selected, choose Sketch Dimension from the sketch toolbar.",
+      "source": "steps.js · width-tool · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "a3fc039feb2094f726deeb90b47d272efb050ad3307117e373951694e6371d67",
+      "seconds": 4.725,
+      "chunks": 1,
+      "renderKey": "a96aea6bd640b3ab818463ddc24df6f1c0b8a98ec9382a0f7f2be72e4e5307d2"
+    },
+    {
+      "path": "audio/width-tool.ogg",
+      "text": "A dimension follows the pointer. Its arrows show which length you are measuring.",
+      "source": "steps.js · width-tool · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "63087333b295c98733419c19cb8f8f070deddbe7ee4ea7d7008f58f1cfc8fa3f",
+      "seconds": 5.05,
+      "chunks": 1,
+      "renderKey": "e6a595d7b32add697d8ab0a7c6181136f66df6e2fab4873da85f6ecc365bc092"
+    },
+    {
+      "path": "audio/tasks/width-label.ogg",
+      "text": "Click in empty space just above the middle of the top line. A box opens where you clicked.",
+      "source": "steps.js · width-label · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "5006f27de99eb8cc6be309bb984e84c21984583f0da59debcaa7ac9738075588",
+      "seconds": 5.8,
+      "chunks": 1,
+      "renderKey": "dd032ef29eae0e46fb3c86fec2aa92182ae8d0659db4f821f6c21b90b857225b"
+    },
+    {
+      "path": "audio/width-label.ogg",
+      "text": "The box contains the current length of the horizontal side. You can replace that length with an exact measurement.",
+      "source": "steps.js · width-label · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "cfc3dca248322818e6f7df75fb75e9c3935e4a039338408d884f804364962cf3",
+      "seconds": 6.875,
+      "chunks": 1,
+      "renderKey": "ddb7a22966bdce3e3e7f54948c7d60314c57f37b4e359fc0a63906dce2270507"
+    },
+    {
+      "path": "audio/tasks/width.ogg",
+      "text": "In the width box, replace the current value with thirty millimeters and press Enter.",
+      "source": "steps.js · width · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "93986554d2ef5930eff2216a3981aaeba5a0a03f25ee6342ed5de5934edfc629",
+      "seconds": 5.2,
+      "chunks": 1,
+      "renderKey": "af83ffbdb4eb09de471ab55b464339376f99e2b9cd983094d219bf1c8cd83560"
+    },
+    {
+      "path": "audio/width.ogg",
+      "text": "The horizontal side now has a driving dimension of thirty millimeters.",
+      "source": "steps.js · width · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "6c6f4fcfc9cfaf97c81342acd31e743c81c0b52d31950683ca4132d25e8d0416",
+      "seconds": 5,
+      "chunks": 1,
+      "renderKey": "0e260bfb548a9daecc83a286d55a76187ee1bc36a29e4e523581086966cb47d4"
+    },
+    {
+      "path": "audio/tasks/end-width.ogg",
+      "text": "With the sketch focused, press Escape once to end Sketch Dimension.",
+      "source": "steps.js · end-width · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "8c729fb82c504689e11410606607ce98678e0d4fff27829a0f1f7dba546319ed",
+      "seconds": 4.375,
+      "chunks": 1,
+      "renderKey": "12622b14c8f152c0c6aea26da7733da91460bf35342a9568ff5af775c12c4c99"
+    },
+    {
+      "path": "audio/end-width.ogg",
+      "text": "The width is recorded. You can now select a different side to set the height.",
+      "source": "steps.js · end-width · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "a176834821c857b5498fbb4438099c8804fbf79dc9902ffceecc39db75121dae",
+      "seconds": 4.95,
+      "chunks": 1,
+      "renderKey": "759dd8077baa53873a66e566ab62c43be5c74e01b8466d81427e01b5c795fb8a"
+    },
+    {
+      "path": "audio/tasks/height-edge.ogg",
+      "text": "Click the middle of the right vertical line, away from its corners. Look for the line running parallel to the Y axis.",
+      "source": "steps.js · height-edge · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "e157256f625f84cccf829057558934e7a1b3e4b219a717f48a6d8987a378006d",
+      "seconds": 7.45,
+      "chunks": 1,
+      "renderKey": "156c34bc367f7b20d1ea85545f35ce4305a2cfa89b5454cb562c9e6d91038e98"
+    },
+    {
+      "path": "audio/height-edge.ogg",
+      "text": "The selected vertical line spans the height of the rectangle.",
+      "source": "steps.js · height-edge · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "0eb026759fe9cae32ad7dd584b025d25a00952666bdb9d7cb700da3455de1a9a",
+      "seconds": 4.2,
+      "chunks": 1,
+      "renderKey": "a6f68343f54196048e726bf552694cc23cd631a14d03f1c4b3c09f4f06e3e288"
+    },
+    {
+      "path": "audio/tasks/height-tool.ogg",
+      "text": "With the right line selected, choose Sketch Dimension again.",
+      "source": "steps.js · height-tool · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "c3828b03459a1722bd52c2bcedf0b5478063e0285ca5335542dcfa0eeec5b4bd",
+      "seconds": 3.775,
+      "chunks": 1,
+      "renderKey": "d867761a25ece595e3d026344e8cd582e1be0687d3078a6b802116d9a81c889f"
+    },
+    {
+      "path": "audio/height-tool.ogg",
+      "text": "The arrows now measure the vertical side.",
+      "source": "steps.js · height-tool · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "4fb118a3aa2cdeeea322c18081e3e20c8e3b4fc9a0461fe94e14ece5162711e0",
+      "seconds": 2.85,
+      "chunks": 1,
+      "renderKey": "fb80b40a796ec3fa9d134337ec1cce3026e6bbbc70271fe4404353d9ba370ebe"
+    },
+    {
+      "path": "audio/tasks/height-label.ogg",
+      "text": "Click in empty space just to the right of the middle of the vertical line. Its value box opens there.",
+      "source": "steps.js · height-label · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "26f0e63412635f176009042aa92aa46553c798081aa3dcc13e6ce0dfc1d32bcc",
+      "seconds": 6.675,
+      "chunks": 1,
+      "renderKey": "147d70a9b8b7254d1856bb5e75e80c333fdc9c7ea108774e57209a40c468fb91"
+    },
+    {
+      "path": "audio/height-label.ogg",
+      "text": "This box controls the height. The width you set earlier stays at thirty millimeters.",
+      "source": "steps.js · height-label · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "7c1e4cb176dd60d54fa3dbd69b153951ba69197175409430e0b931915896048c",
+      "seconds": 5.45,
+      "chunks": 1,
+      "renderKey": "ca23ee29f08463353f9897bce2430693a619a6d6136b388e15a73a6b1301725a"
+    },
+    {
+      "path": "audio/tasks/height.ogg",
+      "text": "In the height box, replace the current value with thirty millimeters and press Enter.",
+      "source": "steps.js · height · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "a01c08d539e9577cdf89fd5fd8fa67013a5a2640b12e91063b43925f08fd2433",
+      "seconds": 5.225,
+      "chunks": 1,
+      "renderKey": "cb7fd00f1195b5cbcc99d693d7019670d3376ee2ea29b437c32301f9f20b9860"
+    },
+    {
+      "path": "audio/height.ogg",
+      "text": "Both dimensions are thirty millimeters and the sketch has zero degrees of freedom. Its size and position are fully defined.",
+      "source": "steps.js · height · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "4cb55fc0a417882f288b8e4fb4c3bd39c5396a3e5f893db773665d6b8c6bf2db",
+      "seconds": 8.15,
+      "chunks": 1,
+      "renderKey": "79b56bc0ba62a980d37adf05759adab59c944b686de02b54017a1c95a471046f"
+    },
+    {
+      "path": "audio/tasks/finish-square.ogg",
+      "text": "Click Finish Sketch. If the sketch is already closed, find the finished profile in the viewport and confirm in the lesson.",
+      "source": "steps.js · finish-square · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "04aec91b947e6ef962f174a1a126983ec0e46c342c061181328ba51043d76dd5",
+      "seconds": 7.65,
+      "chunks": 1,
+      "renderKey": "ada7fea07ffa3105959d2c26dc0be78fab4384a3846d148862faf907af45f277"
+    },
+    {
+      "path": "audio/finish-square.ogg",
+      "text": "The four lines enclose a profile. That filled region is what you will extrude.",
+      "source": "steps.js · finish-square · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "ff0a8d1052cb258d4a15c2c050d12bb1a7d05e493d6df09519323fcd171eaac2",
+      "seconds": 5.2,
+      "chunks": 1,
+      "renderKey": "1fb9e30d57fda1b999874b4156c129e013b5d6ae7777adcc5abfb25b58ce22af"
+    },
+    {
+      "path": "audio/tasks/open-extrude.ogg",
+      "text": "Find Extrude on the Solid toolbar and open it. If its panel is already open, locate the Distance field and confirm in the lesson.",
+      "source": "steps.js · open-extrude · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "36e737408134bb968fa7b25044c393683abda5972e8e6ee51021427647cc2735",
+      "seconds": 8.85,
+      "chunks": 1,
+      "renderKey": "f1594b0d7b1d375945db3388189cd4c3e2d53d258383ad772b726724151e4607"
+    },
+    {
+      "path": "audio/open-extrude.ogg",
+      "text": "Extrude gives a flat profile depth. The command panel lets you choose its distance and operation.",
+      "source": "steps.js · open-extrude · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "6c3feeabc635ddff506fb7d5befbc8cedbf8a9a210406c60281ade434cc374f0",
+      "seconds": 6.4,
+      "chunks": 1,
+      "renderKey": "f8a8089cd5c3b85da1fee48baf8a0658b7e1f43ce89db48a432b908e8cc4d002"
+    },
+    {
+      "path": "audio/tasks/square-profile.ogg",
+      "text": "Find Profiles in the Extrude panel. If it is empty, click inside the square. When Profiles lists one region, choose “One profile is selected” in the lesson.",
+      "source": "steps.js · square-profile · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "0e0c7e2b695b55e5bad0bd42f89550ca2b894f1a6a144f8eeac555bc77fb1aa5",
+      "seconds": 10.75,
+      "chunks": 1,
+      "renderKey": "286278be372220b105976bfc2b2b9c8ede7f4c8c770370b1305a7f38282a57ce"
+    },
+    {
+      "path": "audio/square-profile.ogg",
+      "text": "The selected region supplies the cross-section of the cube.",
+      "source": "steps.js · square-profile · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "a5466340111ec85c5f759a76983662e23a521a3b0840f558c81295e2e4db13d4",
+      "seconds": 3.875,
+      "chunks": 1,
+      "renderKey": "cd95f3e3d7c3bdef7300f153342760b3374d90dd3353c053389c49c41b1417ee"
+    },
+    {
+      "path": "audio/tasks/depth.ogg",
+      "text": "Find Distance in the Extrude panel and set it to thirty millimeters. Choose “Check distance” in the lesson while the panel is still open.",
+      "source": "steps.js · depth · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "f5e16151f8aa9619176274f99215b69785b57806e3f06554c589be2d0cdf55a2",
+      "seconds": 8.675,
+      "chunks": 1,
+      "renderKey": "a12f1f06da4cb3265a1f6c58f7040de29a604ba4959951322ff66a4e33261f01"
+    },
+    {
+      "path": "audio/depth.ogg",
+      "text": "The square now extends thirty millimeters in the third direction.",
+      "source": "steps.js · depth · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "c2096c57ebef601665fbb1eb0117065e98a7a0463f747454cee7160d6dda75fc",
+      "seconds": 3.975,
+      "chunks": 1,
+      "renderKey": "8c72e18585d4429e54eb3c4f458edc31a525ef5e9cf152f5353e3e163b5ea984"
+    },
+    {
+      "path": "audio/tasks/base-op.ogg",
+      "text": "Check the Operation field. Choose New Body if needed.",
+      "source": "steps.js · base-op · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "6991d17f07eb10a31c54321f48d53576f35ef631b1153c2eb323bd83f710b711",
+      "seconds": 3.7,
+      "chunks": 1,
+      "renderKey": "2408aad3565a6bd4444c383226b02c871d9b8c04b14eee0507c1fbb957e5240d"
+    },
+    {
+      "path": "audio/base-op.ogg",
+      "text": "This first extrusion adds material and creates one body.",
+      "source": "steps.js · base-op · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "06d20a03414ce428f6f0fd95466216860f8b34f587e0e236f0dbbd322bb4f376",
+      "seconds": 4.075,
+      "chunks": 1,
+      "renderKey": "d761ff848183fec8c803c7c1e213b612c2e3aa4f49168bcefd4e1e2e73f10846"
+    },
+    {
+      "path": "audio/tasks/make-cube.ogg",
+      "text": "Click Okay in the Extrude panel.",
+      "source": "steps.js · make-cube · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "cf5986618ddc6cd69533405fbd56f8caeb67641b9883be68c64900e33361d6ac",
+      "seconds": 2.425,
+      "chunks": 1,
+      "renderKey": "827431242833b5ef51990a6c388b6df3c13896710013d7b2dbdb73429aaa4f98"
+    },
+    {
+      "path": "audio/make-cube.ogg",
+      "text": "The result is one solid cube with thirty-millimeter edges.",
+      "source": "steps.js · make-cube · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "8d7e028f7628e0b904935bca514eb564ca861bbefd51aaad22a8949e5b26210c",
+      "seconds": 4.375,
+      "chunks": 1,
+      "renderKey": "20d565985313c9666fc799e9074a901e62c1d283fbf082937142b3cd62cc0fbe"
+    },
+    {
+      "path": "audio/tasks/browser.ogg",
+      "text": "Look at the Browser tree on the left. Expand Bodies if needed and find the body you just made.",
+      "source": "steps.js · browser · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "c5571ac0551d5e43a512c5a0322d46cf7a207aef58e59f6cc19cf177760372ea",
+      "seconds": 6.275,
+      "chunks": 1,
+      "renderKey": "465cb73d78889c36089fe6297d14895287769ea6fad56926246c81945300f36b"
+    },
+    {
+      "path": "audio/browser.ogg",
+      "text": "The Browser organizes what is in the design. One solid body represents the whole cube.",
+      "source": "steps.js · browser · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "3ce4a781a95cc77497f91dd4a59ee69e9d8545955f222c0cff090b939eb629e2",
+      "seconds": 6.175,
+      "chunks": 1,
+      "renderKey": "a53dc2a9b137baabf654df9b082e32a55bc3d29c58cdb2dcd4a00decf110eb0f"
+    },
+    {
+      "path": "audio/tasks/timeline.ogg",
+      "text": "Find the sketch and Extrude icons in the Timeline at the bottom.",
+      "source": "steps.js · timeline · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "6ea9ef31f9811fabb7bf140944a3ca22f7cf67ce421765bd880b426df571bdfe",
+      "seconds": 4.4,
+      "chunks": 1,
+      "renderKey": "f60c10b2935a3a8bc77ccf7c00a7213fb75e5b3fa68686a3283f1f6d31daa6cc"
+    },
+    {
+      "path": "audio/timeline.ogg",
+      "text": "The Timeline shows how the part was built, in order. The sketch came first and Extrude used it.",
+      "source": "steps.js · timeline · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "100890ef0fd899bcdc96ea891cd13314665c41f38f466b51e96cd945be2a168d",
+      "seconds": 6.175,
+      "chunks": 1,
+      "renderKey": "f02eff492b0ba4e51348706665ded5ec8daf1a73152d07ed09d5727349459052"
+    },
+    {
+      "path": "audio/tasks/zoom.ogg",
+      "text": "Use the controls shown in the lesson to zoom in or out over the cube.",
+      "source": "steps.js · zoom · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "fd42e3780201e3b3dc04a5b6b8c5e3cd99394de1e3af4c383ff59788643e3537",
+      "seconds": 4.6,
+      "chunks": 1,
+      "renderKey": "c48f931a96970fd2479b4797fcfb3423ec4c457e41e607c57e33057f7c894429"
+    },
+    {
+      "path": "audio/zoom.ogg",
+      "text": "Zoom changes how large the cube looks on screen. Its measured size stays the same.",
+      "source": "steps.js · zoom · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "2197ff734be22954c068bc18c952d6ac35c0c50baf3935d8a80db7345066bdd4",
+      "seconds": 5.775,
+      "chunks": 1,
+      "renderKey": "e0176110f4d05d7b2bda65527a2e1cbb33638fe3063cf33ab4cfc9fb3053f5a2"
+    },
+    {
+      "path": "audio/tasks/pan.ogg",
+      "text": "Use the controls shown in the lesson to slide your view sideways. This is called panning.",
+      "source": "steps.js · pan · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "9ef0588abfe354b0924ab62a90f77498b0a2778eb05da2904ed9fe1a171d7403",
+      "seconds": 5.775,
+      "chunks": 1,
+      "renderKey": "4559d717e1d7858c4a43458e9470ee2ad328fd081e4f928fd7d471b901ee6a2b"
+    },
+    {
+      "path": "audio/pan.ogg",
+      "text": "Pan slides the view across the screen while the cube keeps the same orientation.",
+      "source": "steps.js · pan · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "2c3086889c502005f4dba136d8f09b50bec5cc550f4bb52328e26e4bd75bcbe5",
+      "seconds": 5.275,
+      "chunks": 1,
+      "renderKey": "61ed50af5112f0ef26a28d02a8a60e8e337a5e2c3fdc7d92cb93eab36bb6142a"
+    },
+    {
+      "path": "audio/tasks/orbit.ogg",
+      "text": "Use the controls shown in the lesson to turn your view around the cube. This is called orbiting.",
+      "source": "steps.js · orbit · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "141740354a99e93d31aa9c7fb587b9a920cee9a21d000996d3db763467d98157",
+      "seconds": 6.025,
+      "chunks": 1,
+      "renderKey": "1f0fa0b25fff0a8e0e5cdaf2f9887dde23ff025bb288cb0b7babd35f2ba9343d"
+    },
+    {
+      "path": "audio/orbit.ogg",
+      "text": "Orbit turns your view around the part so you can inspect a different side.",
+      "source": "steps.js · orbit · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "7af578ba86991ab39920c0358b4ec85f5f028c1429d6e7bf890029e75ae2b9ac",
+      "seconds": 4.5,
+      "chunks": 1,
+      "renderKey": "0770eb41785466aa0cb86be2b438fd49cb3ad819e11c20f0c64b5b5e51579ba8"
+    },
+    {
+      "path": "audio/tasks/fit.ogg",
+      "text": "Use the Fit command to frame the cube.",
+      "source": "steps.js · fit · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "e477fcca00a237c953b07d823f52d2cb566fa85640512be7f34b0154dbbe77a2",
+      "seconds": 2.75,
+      "chunks": 1,
+      "renderKey": "51abdae0d96a7fc5ed9d05fd0307b162c2623e6c7b503387a93668c7d6868fac"
+    },
+    {
+      "path": "audio/fit.ogg",
+      "text": "Fit brings the whole part back into view.",
+      "source": "steps.js · fit · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "a3ea9837ab93c19576d456799676f2c8788c23c678dc6472279ab4f5e3264a93",
+      "seconds": 2.925,
+      "chunks": 1,
+      "renderKey": "6c5a10beb29a5a0d63378906b64a1c3e87c2957bee2d6aa0f97d39e408a19fdd"
+    },
+    {
+      "path": "audio/tasks/front.ogg",
+      "text": "Follow the on-screen instruction to show the cube from the front.",
+      "source": "steps.js · front · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "57677555d7d0fcbb7e77e199ea27e8731856782a2ea3034b3f8f4d0bac9df3b7",
+      "seconds": 4.225,
+      "chunks": 1,
+      "renderKey": "cca01a478202ace76b284ef9364ef98310c9a617c0e433e7a85c3a6b69b56342"
+    },
+    {
+      "path": "audio/front.ogg",
+      "text": "The flat square facing you is a vertical face of the cube.",
+      "source": "steps.js · front · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "120e1211b82a41c47a37c80c686666004fb0e74e1cc8a453924f39e45235d242",
+      "seconds": 4.025,
+      "chunks": 1,
+      "renderKey": "4ede8f150803cf1b53e2ed996cdb120481efc988cddcad42b23a8641c55706a0"
+    },
+    {
+      "path": "audio/tasks/start-circle.ogg",
+      "text": "Click Create Sketch. If M I T Cad is already asking for a plane or face, find the cube’s front face and confirm in the lesson.",
+      "source": "steps.js · start-circle · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "f6e99ef3631a5378d120f418fdaea49df7076a07566b36785a423cd973dfe6c6",
+      "seconds": 8.775,
+      "chunks": 1,
+      "renderKey": "af53bd9c54af6c8ef27d8c44eb18b68b0fe335f0c4852ba0c15363a57bfe128f"
+    },
+    {
+      "path": "audio/start-circle.ogg",
+      "text": "This time an existing flat face will support the sketch.",
+      "source": "steps.js · start-circle · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "950e8b3165a48b9b518f96461581480914fcd49c508b8b218410bdd4795f91ad",
+      "seconds": 3.75,
+      "chunks": 1,
+      "renderKey": "635847d0d33af73917ecdee4713a73a558a8a84a3443693fd7276698987abe69"
+    },
+    {
+      "path": "audio/tasks/side.ogg",
+      "text": "Click inside the square face facing you, away from its edges.",
+      "source": "steps.js · side · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "079c36d19e4db8ecd1123e2db5a11eece0163cfce1c5252fff85695538a6c4a2",
+      "seconds": 4.125,
+      "chunks": 1,
+      "renderKey": "a6d350932638f62f037aca06b2fc2cebcc39e31b13e78aacc2bcafc1112ba026"
+    },
+    {
+      "path": "audio/side.ogg",
+      "text": "This sketch is attached to a vertical face. Its circle will define what the second extrusion removes.",
+      "source": "steps.js · side · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "a7505be78cf48b8bbe046f923daff62f0d73a32c32548ad591d25ca9f37eec59",
+      "seconds": 6.525,
+      "chunks": 1,
+      "renderKey": "10cd0c26083ca31d6576507a693c637d0a0ef0619827ef673df7238e4bbe6caa"
+    },
+    {
+      "path": "audio/tasks/circle.ogg",
+      "text": "Select Center Diameter Circle.",
+      "source": "steps.js · circle · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "a1399a6615f099bc0071a1946107a1169e69785f15daf164aac9ad87878f176d",
+      "seconds": 2.45,
+      "chunks": 1,
+      "renderKey": "25005e9cc2b3d0f8708205fc5a03935706cf051fbc26675b6bec2621e8b33f70"
+    },
+    {
+      "path": "audio/circle.ogg",
+      "text": "The first point locates the center. Diameter controls the distance across the circle.",
+      "source": "steps.js · circle · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "c0473f3c6c57872df1cf44f1f360f0c8899c4795dce42caeedd5fd802addb476",
+      "seconds": 5.6,
+      "chunks": 1,
+      "renderKey": "170e5fa9c9b4438afa0bd36f3e20610b6583a5373de5815c1f3ae3e4a6e3ed18"
+    },
+    {
+      "path": "audio/tasks/center.ogg",
+      "text": "Click near the middle of the face. Leave room for a ten-millimeter circle on every side.",
+      "source": "steps.js · center · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "f85724f1fa5f9b8205800aeeea264216587c27aa389a3f1c16c065a90ca1fe59",
+      "seconds": 5.725,
+      "chunks": 1,
+      "renderKey": "9499d3474d94dde1c36430aba06b8954b61743ad9395951cbb30d2b03a32b8ca"
+    },
+    {
+      "path": "audio/center.ogg",
+      "text": "The circle now has a center. Next you will give it a precise size.",
+      "source": "steps.js · center · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "570ad1c6b8efccf890957758c9dc423ba448b3d600304e51dfdce71b173ee976",
+      "seconds": 4.25,
+      "chunks": 1,
+      "renderKey": "f74cb67567919d3d988304a0ce704f09ec5c1ed8062386a0be61ab9fc1769723"
+    },
+    {
+      "path": "audio/tasks/diameter.ogg",
+      "text": "Move the pointer away from the center to reveal the Diameter box. Select the whole number in the box and replace it with ten. Choose “Confirm diameter” when it appears in the lesson.",
+      "source": "steps.js · diameter · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "72beded87ecf7eb56d88bd333d440c98ee56691dddce69b73265a1b6de30b46b",
+      "seconds": 11.75,
+      "chunks": 1,
+      "renderKey": "b5c49b19fd5dff690be447d8500d0524906d28028ba77d83d561a3e6e91cd0c8"
+    },
+    {
+      "path": "audio/diameter.ogg",
+      "text": "The diameter is ten millimeters. The radius is half that distance.",
+      "source": "steps.js · diameter · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "317e54257803493a656ced89c1d52965970da0d00f4f75dff2f2b00b3363ae88",
+      "seconds": 4.65,
+      "chunks": 1,
+      "renderKey": "fa549340d81e8c0f661af6f81e245c01685b35aa87f3ba9c78e24b57a44ccd29"
+    },
+    {
+      "path": "audio/tasks/place-circle.ogg",
+      "text": "Press Enter to accept the circle. Select Check circle below.",
+      "source": "steps.js · place-circle · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "75dc3d968d976310e49e1e53ee99fbb1f1f1aaa219c58ebe21de41b65c4b00fa",
+      "seconds": 4.1,
+      "chunks": 1,
+      "renderKey": "2394a2f4a83fb5ad445965f4321590768fd027ad82cc607daf9f66f9c7530058"
+    },
+    {
+      "path": "audio/place-circle.ogg",
+      "text": "The sketch now contains a circle with a ten-millimeter driving dimension.",
+      "source": "steps.js · place-circle · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "1c98542989341984ed7c50dcba4a9479002401e97c59fb1be5744511915a1a2a",
+      "seconds": 4.9,
+      "chunks": 1,
+      "renderKey": "849811dfc31b3b0d7e1a3a7838ffc3cabee3103598a8b5ae5736c8470beac631"
+    },
+    {
+      "path": "audio/tasks/end-tool.ogg",
+      "text": "With the sketch focused, press Escape once to leave the circle tool.",
+      "source": "steps.js · end-tool · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "92c0cb674754b949656f41d22a73b7a0ed5fa0421eba522d13fad8c79a0e103e",
+      "seconds": 4.3,
+      "chunks": 1,
+      "renderKey": "30a06b9681d19dd754912c3e4c0c8a7cced4a755afe6ee9ca4c0bc0050778db6"
+    },
+    {
+      "path": "audio/end-tool.ogg",
+      "text": "You can now select the circle’s center point to constrain its position.",
+      "source": "steps.js · end-tool · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "940bfa3d8b8c91b9358ba16e69bbeda3c82fd0504286a33ea8cba5ff4999cb7c",
+      "seconds": 4.5,
+      "chunks": 1,
+      "renderKey": "837268c85ef6f176201353370f87bba7de8197637cdf1977b0264f74b2c80acd"
+    },
+    {
+      "path": "audio/tasks/select-center.ogg",
+      "text": "Click the point in the middle of the circle.",
+      "source": "steps.js · select-center · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "9685875aaca1e5ec90613b85ec0d385482e5865f62679ef8acb8afe7583bc512",
+      "seconds": 2.75,
+      "chunks": 1,
+      "renderKey": "e65ab094734ca77440dc9217e1cbb60b50be7b94a5f96ab6abfe9df4839de5c3"
+    },
+    {
+      "path": "audio/select-center.ogg",
+      "text": "Fixing just the center keeps its location steady while the diameter continues to control size.",
+      "source": "steps.js · select-center · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "85ef7e456f83500c31bf204f76efb492c2e8762a277c303464ed35c77b3e7011",
+      "seconds": 6.225,
+      "chunks": 1,
+      "renderKey": "1b90bb880ee1c5749c0dcbbaad298e38afd6b8917c627f15e0686c724d348a30"
+    },
+    {
+      "path": "audio/tasks/fix-center.ogg",
+      "text": "If the center can move, choose Fix or Unfix with only the center point selected. If it is already constrained, locate the point and choose “Center is constrained” in the lesson.",
+      "source": "steps.js · fix-center · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "21cb00e886e2533faed0e08f8c68eadd1e9e8c585fff9e6e6b766279179ce899",
+      "seconds": 11.325,
+      "chunks": 1,
+      "renderKey": "af55341a307f08c0fc3a529554ec3b48f31f4d85ae10638989c909076c98afb9"
+    },
+    {
+      "path": "audio/fix-center.ogg",
+      "text": "The sketch is fully defined. Both the circle’s size and its location are constrained.",
+      "source": "steps.js · fix-center · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "f8aa2f58ace59e5ebad1d34e03ca8aae0a4a0175edc57314cda5d31b623b423e",
+      "seconds": 5.75,
+      "chunks": 1,
+      "renderKey": "6f8f4de459e88640acdb570ef4822c4b1ea74f3b132bf73ed5eaaa4d52ee985f"
+    },
+    {
+      "path": "audio/tasks/finish-circle.ogg",
+      "text": "Click Finish Sketch. If the sketch is already closed, find the finished profile in the viewport and confirm in the lesson.",
+      "source": "steps.js · finish-circle · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "c189429c5c8eea04a5a20e7c5fd68e1b5141434b2d7205134bfdfa852a8db600",
+      "seconds": 7.65,
+      "chunks": 1,
+      "renderKey": "ada7fea07ffa3105959d2c26dc0be78fab4384a3846d148862faf907af45f277"
+    },
+    {
+      "path": "audio/finish-circle.ogg",
+      "text": "The circular region is ready to become a hole.",
+      "source": "steps.js · finish-circle · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "f6f8d82a329cca0da91dc7979f8d530a6571e0541d21db7e1c278c872b01472e",
+      "seconds": 3.25,
+      "chunks": 1,
+      "renderKey": "6aefde8f011049c5bd6a47e632a33d391c26ea8072a3209bb1982a1a25157fcb"
+    },
+    {
+      "path": "audio/tasks/open-cut.ogg",
+      "text": "Open Extrude for the circular profile. If its panel is already open, locate the Distance field and confirm in the lesson.",
+      "source": "steps.js · open-cut · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "6b782c1e590e5956dd65b47615d928c651b5fe67f3cede83fe9c792ddaa96275",
+      "seconds": 8.375,
+      "chunks": 1,
+      "renderKey": "55dff46ded533db91096be6fef035c765777674c229b28ba2b04c3ab72a9c0cb"
+    },
+    {
+      "path": "audio/open-cut.ogg",
+      "text": "The same Extrude tool can remove material when its operation is Cut.",
+      "source": "steps.js · open-cut · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "48b311fff74f2ba8707724c561b31650267beb8b7f820eaa4565a46993e2d391",
+      "seconds": 4.9,
+      "chunks": 1,
+      "renderKey": "bbeffe659b0b9355f03c0cbe1535b6b850729123323abcf0bcd10f047aeaa6bd"
+    },
+    {
+      "path": "audio/tasks/disk.ogg",
+      "text": "If Profiles contains a selection, click the X beside Profiles to clear it. Click inside the circle, between its center and rim. Check that only the round disk is highlighted.",
+      "source": "steps.js · disk · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "86cdb1fad92ff956d14a092e735857ef1d526e1d84470467c5055b414a75a7ee",
+      "seconds": 11.525,
+      "chunks": 1,
+      "renderKey": "c89bdefa2b5298883902e9a4ddac8fa49400c62fa0018fb5cef8d625121f54b2"
+    },
+    {
+      "path": "audio/disk.ogg",
+      "text": "Only material inside the circular boundary should be removed.",
+      "source": "steps.js · disk · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "6e76bf38f541b906ba520afac85e2c7b62ed5d69920eb59a4e1772019f9b7d0a",
+      "seconds": 4.225,
+      "chunks": 1,
+      "renderKey": "93333b4f86011acb080f660b1801ce5068cb14f64f568282250a6dbde6967370"
+    },
+    {
+      "path": "audio/tasks/cut-op.ogg",
+      "text": "Set Operation to Cut.",
+      "source": "steps.js · cut-op · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "2c9d708975fc5756a8ea75443286ce83f00bebcdf1639bbf9dee3a772914a5ca",
+      "seconds": 2.1,
+      "chunks": 1,
+      "renderKey": "7fe1b7508971738441eb8cb1618720dc16bef29967894c9e09d79fe535ccaf61"
+    },
+    {
+      "path": "audio/cut-op.ogg",
+      "text": "Cut removes the selected profile from the existing solid.",
+      "source": "steps.js · cut-op · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "a3c06b53e3a8a7dd125315d7fc11435276559ffe7ab020bc2170a11e31412bff",
+      "seconds": 4.3,
+      "chunks": 1,
+      "renderKey": "faa6715b5dea3683bfa8489d5c6df8af201be3bcadb4cc4371a74ee433ca3027"
+    },
+    {
+      "path": "audio/tasks/extent.ogg",
+      "text": "Set Extent to All.",
+      "source": "steps.js · extent · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "d7f202b01ea044a1dded534de42abcdadbaa7e9eeb2fcb7135c19cdf638988f1",
+      "seconds": 1.75,
+      "chunks": 1,
+      "renderKey": "43a643560d9dd1a92571acebb2cd9acfaf78229ea5130d65dad92722a90b4d8c"
+    },
+    {
+      "path": "audio/extent.ogg",
+      "text": "All extends the cut through the full thickness of the cube.",
+      "source": "steps.js · extent · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "419768de4611a72773ff7ed14945b92b1a185f17d561a6677f03e0cefd7585aa",
+      "seconds": 3.825,
+      "chunks": 1,
+      "renderKey": "1a26bbc27a16fe3ab81bc45c62b278ac48c43ca942f5dd7f39d28407d444768a"
+    },
+    {
+      "path": "audio/tasks/direction.ogg",
+      "text": "Look at the preview. If the cut points away from the cube, use Flip to aim into the material.",
+      "source": "steps.js · direction · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "67168d1a22bb0a4d7af468d9a6c791e2c8038d713dc52763597c903bf56dede5",
+      "seconds": 5.775,
+      "chunks": 1,
+      "renderKey": "f86f3b195d0af6edcdcdcad445925e7b3b6eb32505465e618dd69c2fd653e8ab"
+    },
+    {
+      "path": "audio/direction.ogg",
+      "text": "The preview should show one circular opening and material around it.",
+      "source": "steps.js · direction · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "aff7792d13bf08c279a59b96dd98afb84e0e50747875c79fbec26a811c4c545b",
+      "seconds": 4.4,
+      "chunks": 1,
+      "renderKey": "42916130d5f7cc44222e0ffde1d0916da5b8caa4737b6baeab8bd6f9b4cc3e9b"
+    },
+    {
+      "path": "audio/tasks/commit-cut.ogg",
+      "text": "Click Okay.",
+      "source": "steps.js · commit-cut · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "c1866cb25a5cf3ec4749dba6be10b38d0ced432121951b9767e89f0236f846d8",
+      "seconds": 1.55,
+      "chunks": 1,
+      "renderKey": "c5bf6412bdb3f3d0bd1ba4016366929950f46cd5a308d4450cba63d054ec5492"
+    },
+    {
+      "path": "audio/commit-cut.ogg",
+      "text": "Your model has one solid body and a ten-millimeter hole through its side. The second extrusion removed material from the first.",
+      "source": "steps.js · commit-cut · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "57c4a87209cd0451decddb4f693c2ccf344babe360f5852022e6eb995eb692e7",
+      "seconds": 8.775,
+      "chunks": 1,
+      "renderKey": "e2bc720649b0b0e088147e87b58f316460cb746342550eea2e668efe943c1971"
+    },
+    {
+      "path": "audio/tasks/home.ogg",
+      "text": "Run Home view to inspect your finished cube.",
+      "source": "steps.js · home · text",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "c613ca06df83092fce90c2633a3b8525d84c4f507f56fdd10d6b1ef9ef2be704",
+      "seconds": 3.15,
+      "chunks": 1,
+      "renderKey": "ca2273d9a61c65e24c62607cadaece1a936268fcd09c9a86abf9a07be4601fc9"
+    },
+    {
+      "path": "audio/home.ogg",
+      "text": "You built a part from two fully defined sketches. Orbit around it to see the hole open on both sides.",
+      "source": "steps.js · home · review",
+      "sourcePath": "tutorials/meet-mitcad/steps.js",
+      "sha256": "70879e1c793b7eb7284ab514d16bb7884f43f262b0c788096f583ada9c034f6b",
+      "seconds": 6.725,
+      "chunks": 1,
+      "renderKey": "86c2b5ebb0a7848b71b7788891c1fc850f5bf17d945015dfedfd44d7cac9f901"
+    }
+  ]
+}

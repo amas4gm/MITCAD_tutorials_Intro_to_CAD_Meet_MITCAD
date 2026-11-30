@@ -3,6 +3,12 @@
 window.RectangleDimensions = (() => {
   const near = (a, b, tolerance = .001) => Number.isFinite(a) && Math.abs(a - b) < tolerance;
 
+  function placementProblem(x, y) {
+    if (!(x > 0 && y > 0)) return "Place the opposite corner above and to the right of the origin.";
+    if (x <= y || near(x,y)) return "Move farther to the right than up so the rough rectangle is wider than it is tall.";
+    return "";
+  }
+
   async function check(stage, query) {
     const sketch = await query({query:"sketch"});
     if (sketch.plane !== "xy" || !sketch.solved || sketch.error || sketch.curves.line !== 4 || sketch.profiles.length !== 1)
@@ -14,6 +20,14 @@ window.RectangleDimensions = (() => {
     if (horizontal.size !== 2 || vertical.size !== 2)
       return "Use 2-Point Rectangle so that both pairs of sides stay horizontal or vertical.";
     if (stage === "rectangle") {
+      const points = (feature.def.entities || []).filter(e => e.type === "point").map(e => e.at);
+      if (!points.length || points.some(p => !p || !Number.isFinite(p[0]) || !Number.isFinite(p[1])))
+        return "MITCAD could not verify the corners of the rough rectangle.";
+      const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+      if (!near(Math.min(...xs),0) || !near(Math.min(...ys),0))
+        return "Place the opposite corner above and to the right of the origin.";
+      const placement = placementProblem(Math.max(...xs),Math.max(...ys));
+      if (placement) return placement;
       return sketch.dof === 2 ? "" : "Start the rectangle at the origin and click in empty space for its other corner. Leave both sizes free.";
     }
     // The sketch summary gives the solved measure and the feature definition

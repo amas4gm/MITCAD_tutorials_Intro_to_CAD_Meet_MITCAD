@@ -8,6 +8,10 @@ const stageStart = index => index < indexOf("browser") ? 0 : indexOf("browser");
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 let index = 0, revision = 0, device, phase = "welcome", hintTimer, demo, busyHint = false;
 let pendingStep, nativeCompletion, skippedReason, soundContext;
+const toolExits = new Set(["end-rectangle","end-width","end-tool"]);
+const guardedPicks = new Set(["width-edge","select-center"]);
+const undoHeight = "undo-premature-height";
+const undoRectangle = "undo-misplaced-rectangle";
 const speech = el("narration");
 const recording = name => "data:audio/ogg;base64," + window.lessonRecordings[name];
 el("welcome-audio").src = recording("welcome.ogg");
@@ -126,6 +130,75 @@ async function watchDimension(step, token) {
     } catch { /* The learner can also use Check to see a verification error. */ }
   }
 }
+// The sketch stays in "sketch" mode both before and after Esc. A completed
+// native hold blocks new drawing clicks while letting MITCAD handle Esc.
+async function keepSketchHold(step, token) {
+  const state = await cad.state();
+  if (state.mode !== "sketch") throw new Error("The sketch is closed. Restart this section to return to it.");
+  if (token !== revision) return;
+  if (state.guide?.holding) {
+    pendingStep = state.guide.step.id;
+  } else {
+    pendingStep = "hold-"+step.id;
+    await cad.startStep({id:pendingStep,text:step.text,target:{view:true},done:{mode:"sketch"},hold:true,navigation:false});
+  }
+  nativeCompletion = true;
+}
+async function watchSketchPick(step, token, previouslySelected) {
+  let clearFirst = previouslySelected;
+  while (token === revision && phase === "task") {
+    await pause(160);
+    if (token !== revision || phase !== "task") return;
+    try {
+      const state = await cad.state();
+      if (token !== revision || phase !== "task") return;
+      const picked = state.picked || [];
+      if (clearFirst) {
+        if (!picked.includes(step.done.pick)) clearFirst = false;
+        continue;
+      }
+      if (picked.length === 1 && picked[0] === step.done.pick) {
+        // Our native done condition guards drawing. This separate check is
+        // the evidence that MITCAD actually made a selection after Esc.
+        nativeCompletion = false;
+        await completeStep();
+        return;
+      }
+    } catch (err) {
+      if (token === revision) retry("MITCAD could not read the selection. " + String(err));
+      return;
+    }
+  }
+}
+async function extraDimension(token) {
+  const sketch = await query({query:"sketch"});
+  if (revision !== token || sketch.dimensions.length <= 1) return false;
+  await guideUndo(undoHeight,"An extra dimension was added while selecting the side.","Use Undo to remove the extra dimension.");
+  return true;
+}
+async function guideUndo(id, reason, instruction) {
+  const token = ++revision;
+  phase = "repair";
+  clearHints(); stopSpeech();
+  el("confirm").hidden = el("resume").hidden = true;
+  recovery.hidden = false;
+  status(reason + " " + instruction);
+  pendingStep = id;
+  try {
+    await cad.startStep({id,text:instruction,target:{command:"edit.undo"},
+      done:{command:"edit.undo"},hold:true,navigation:false});
+  } catch (err) {
+    if (revision === token) retry("MITCAD could not start the Undo guide. " + String(err));
+  }
+}
+async function watchHeightEdge(token) {
+  while (phase === "task" && revision === token) {
+    await pause(650);
+    if (phase !== "task" || revision !== token) return;
+    try { if (await extraDimension(token)) return; }
+    catch (err) { if (phase === "repair") retry("The correction guide could not start. " + String(err)); }
+  }
+}
 function retry(message, allowCheck = false) {
   phase = "retry";
   clearHints();
@@ -143,9 +216,31 @@ async function completeStep() {
   el("confirm").hidden = el("resume").hidden = recovery.hidden = true;
   clearTimeout(hintTimer);
   try {
+    if (step.id === "height-edge" && await extraDimension(token)) return;
+    if (toolExits.has(step.id)) {
+      const state = await cad.state();
+      if (token !== revision) return;
+      if (state.mode !== "sketch") {
+        retry("The sketch has closed. Restart this section to return to it.",false);
+        return;
+      }
+    }
+    if (!["make-cube","commit-cut"].includes(step.id)) {
+      const closed = await LessonRecovery.inspectPanel(step.id,{cad,check,query});
+      if (token !== revision) return;
+      if (closed) { closedPanel(closed); return; }
+    }
     const problem = await check(step.test);
     if (token !== revision) return;
-    if (problem) { playCue(false); retry(problem + " If you need to redraw, restart this section.",true); return; }
+    if (problem) {
+      playCue(false);
+      if (step.id === "opposite-corner") {
+        await guideUndo(undoRectangle,problem,"Use Undo to remove this rectangle and try its two corners again.");
+      } else {
+        retry(problem + " If you need to redraw, restart this section.",true);
+      }
+      return;
+    }
     phase = "observing";
     clearHints();
     if (!skippedReason) { playCue(true); narrate(step,true); }
@@ -176,6 +271,27 @@ async function completeStep() {
     el("review-title").focus();
   } catch (err) { if (token === revision) retry("MITCAD could not verify this step. " + String(err),true); }
 }
+function closedPanel(result) {
+  ++revision;
+  stopSpeech();
+  retry(result.message);
+  const button = el("resume");
+  if (result.kind === "reopen") {
+    button.textContent = "Return to Open Extrude";
+    button.onclick = () => show(indexOf(result.open));
+  } else if (result.kind === "committed") {
+    button.textContent = "Review the verified result";
+    button.onclick = async () => {
+      if (phase !== "retry") return;
+      index = indexOf(result.commit);
+      nativeCompletion = false;
+      await completeStep();
+    };
+  } else {
+    button.textContent = "Check the current design";
+    button.onclick = () => show(index);
+  }
+}
 async function show(next) {
   const token = ++revision;
   try {
@@ -197,6 +313,10 @@ async function show(next) {
     drawInstruction(step.text, []);
     await cad.place(step.place || "left");
     await cad.setProgress({step:index+1,steps:steps.length});
+    const panelApi = {cad,check,query,pause};
+    const closed = await LessonRecovery.inspectPanel(step.id,panelApi);
+    if (token !== revision) return;
+    if (closed) { closedPanel(closed); return; }
     // MITCAD evaluates mode and open-panel conditions against current state.
     // When already satisfied, first give the learner time to locate the result.
     if (step.done?.mode || step.done?.started) {
@@ -216,6 +336,19 @@ async function show(next) {
     const watchForEdit = dimensionStep && Boolean(await check(step.test));
     const help = await LessonHints.prepare(cad,step,device);
     if (token !== revision) return;
+    if (toolExits.has(step.id)) {
+      // Keep the previous step's post-completion filter installed. Starting
+      // an ordinary view guide here would re-enable the current sketch tool.
+      await keepSketchHold(step,token);
+      if (token !== revision) return;
+      drawInstruction(help.instruction,help.keys);
+      phase = "task";
+      el("confirm").textContent = step.button;
+      el("confirm").hidden = recovery.hidden = false;
+      narrate(step,false);
+      console.log("mitcad:tutorial:ready " + step.id);
+      return;
+    }
     // A typed dimension may have been committed with Enter during the previous guide.
     if (step.id === "place-circle" && !(await check(step.test))) {
       help.instruction = "MITCAD already placed the shape. Check its dimensions below.";
@@ -223,6 +356,15 @@ async function show(next) {
     }
     const guide = {id:step.id,text:help.instruction.slice(0,400),target:step.target,hold:true};
     if (step.done && !step.confirmBefore && !help.unavailable) guide.done = step.done;
+    let alreadySelected = false;
+    if (guardedPicks.has(step.id)) {
+      // A sketch-curve target alone still admits points from a running
+      // drawing tool. There are no body vertices in the first sketch.
+      // On the cube, a matching origin point trips the hold on the FIRST
+      // point; it never counts as selection or completes the learner task.
+      guide.done = {point:step.id === "width-edge" ? "body_vertex" : "origin"};
+      alreadySelected = (await cad.state()).picked?.includes(step.done.pick) || false;
+    }
     if (help.unavailable) skippedReason = help.instruction + " This exercise was skipped.";
     drawInstruction(help.instruction,help.keys);
     demo = help.demo;
@@ -259,11 +401,38 @@ async function show(next) {
     hintTimer = setTimeout(showHint,8000);
     narrate(step,false);
     if (watchForEdit) void watchDimension(step,token);
+    if (step.id === "height-edge") {
+      status("The line should highlight when selected. If a measurement follows the pointer, press Esc until it disappears, then select the line.");
+      void watchHeightEdge(token);
+    }
+    void LessonRecovery.watchPanel(step.id,panelApi,() => token === revision && phase === "task",closedPanel);
+    if (guardedPicks.has(step.id)) {
+      if (alreadySelected) status("Clear the previous selection in empty space, then select the highlighted kind of geometry.");
+      void watchSketchPick(step,token,alreadySelected);
+    }
     console.log("mitcad:tutorial:ready " + step.id);
   } catch (err) { if (token === revision) retry("This guide could not start. " + String(err)); }
 }
 function eventReceived(event) {
+  if (phase === "repair" && event.step === undoRectangle && event.event === "step_done") {
+    void show(indexOf("rectangle"));
+    return;
+  }
+  if (phase === "repair" && event.step === undoHeight && event.event === "step_done") {
+    void show(indexOf("end-width"));
+    return;
+  }
   if (phase !== "task" || event.step !== pendingStep) return;
+  const id = steps[index].id;
+  if (toolExits.has(id)) {
+    if (event.event === "held" || event.event === "refused") status("That input was held. With the sketch focused, press Esc to put down the tool.");
+    return;
+  }
+  if (guardedPicks.has(id) && ["mismatch","step_done"].includes(event.event)) {
+    if (event.event === "step_done") retry("The drawing tool was still active. With the sketch focused, press Esc to cancel the point and again if needed to end the tool. Then show this selection step again.");
+    else status("The drawing tool is still active. Press Esc in the sketch, then select the requested geometry.");
+    return;
+  }
   if (event.event === "step_done") {
     if (!nativeCompletion) return;
     if (steps[index].confirmAfter) {
@@ -274,8 +443,7 @@ function eventReceived(event) {
     } else void completeStep();
   }
   else if (event.event === "step_left" && event.reason === "escape") {
-    if (["end-tool","end-rectangle","end-width"].includes(pendingStep)) void completeStep();
-    else retry("Guide paused. Show this step again when you are ready.");
+    retry("Guide paused. Show this step again when you are ready.");
   }
   else if (["refused","held","mismatch"].includes(event.event)) {
     status("Try the highlighted action. " + el("instruction").textContent);
@@ -283,23 +451,21 @@ function eventReceived(event) {
   }
 }
 async function checkpoint(start) {
-  const path = start ? "designs/cube.mitcad" : "designs/blank.mitcad";
-  await cad.endStep();
-  await cad.openDesign(path);
-  // openDesign is queued; a user may still be answering MITCAD's save prompt.
-  for (let i = 0; i < 90; i++) {
-    await pause(400);
-    const state = await cad.state();
-    if (state.mode !== "idle" || !state.design.toLowerCase().startsWith(start ? "cube" : "blank")) continue;
-    if (start ? !(await check("cube")) : (await query({query:"bodies"})).count === 0) return;
-  }
-  throw new Error("The practice copy did not open. Finish the MITCAD save dialog and try again.");
+  return LessonRecovery.checkpoint(start,{cad,check,query,pause});
 }
 recovery.onclick = async () => {
   if (restarting) return;
   if (phase !== "restart-confirm") {
-    phase = "restart-confirm"; ++revision; clearHints();
+    if (phase === "preparing-restart") return;
+    phase = "preparing-restart"; ++revision; clearHints(); stopSpeech();
     el("confirm").hidden = true;
+    try {
+      const state = await cad.state();
+      if (!state.guide?.holding)
+        await cad.startStep({id:"restart-confirm",text:"Choose whether to reopen the practice copy.",
+          target:{view:true},done:{mode:state.mode},hold:true,navigation:false});
+    } catch (err) { retry("MITCAD could not pause this step. " + String(err)); return; }
+    phase = "restart-confirm";
     el("resume").hidden = false; el("resume").textContent = "Keep working"; el("resume").onclick = () => show(index);
     status(index < indexOf("browser") ? "Restart with an empty practice design?" : "Restart from a fully defined practice cube?");
     recovery.textContent = "Open practice copy";
@@ -324,6 +490,7 @@ el("next").onclick = async () => {
 el("leave").onclick = () => cad.call("show_tutorials").catch(err => status(String(err)));
 el("sound").onchange = () => {
   const enabled = el("sound").checked;
+  el("welcome-audio").muted = !enabled;
   el("playback").hidden = !enabled || !clip;
   if (enabled) playNarration();
   else {
