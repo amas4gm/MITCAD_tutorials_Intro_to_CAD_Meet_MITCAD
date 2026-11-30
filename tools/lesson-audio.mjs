@@ -20,7 +20,7 @@ if (operation === "pack") {
     if (bytes.toString("ascii",0,4) !== "OggS") throw new Error("Expected Ogg audio in " + relative);
     groups[group][relative] = bytes.toString("base64");
   }
-  add("welcome.ogg",0);
+  for (const file of ["welcome.ogg","retry.ogg","undo.ogg"]) add(file,0);
   const instructionFiles = readdirSync(join(directory,"audio","tasks")).filter(name => name.endsWith(".ogg")).sort();
   for (const name of instructionFiles) {
     if (!/^[a-z0-9-]+\.ogg$/.test(name)) throw new Error("Unexpected recording name " + name);
@@ -37,7 +37,7 @@ if (operation === "pack") {
     if (!source.startsWith(prefix) || !source.endsWith(");")) throw new Error("Invalid bank " + i);
     const group = JSON.parse(source.slice(prefix.length,-2));
     for (const [name, data] of Object.entries(group)) {
-      if (name !== "welcome.ogg" && !/^audio\/(tasks\/)?[a-z0-9-]+\.ogg$/.test(name)) throw new Error("Unexpected path in bank");
+      if (!["welcome.ogg","retry.ogg","undo.ogg"].includes(name) && !/^audio\/(tasks\/)?[a-z0-9-]+\.ogg$/.test(name)) throw new Error("Unexpected path in bank");
       const path = join(directory,name);
       mkdirSync(dirname(path),{recursive:true});
       writeFileSync(path,Buffer.from(data,"base64"));

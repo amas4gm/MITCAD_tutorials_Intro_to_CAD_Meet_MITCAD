@@ -13,11 +13,12 @@
   --track: #dce5f0;
   --disabled: #e4ebf3;
   color-scheme: light;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 12px;
   color: var(--ink);
   background: var(--page);
   font-synthesis: none;
-  line-height: 1.55;
+  line-height: 1.35;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -33,21 +34,21 @@ button:focus-visible, input:focus-visible, summary:focus-visible {
   display: flex;
   align-items: center;
   gap: .7rem;
-  padding: .7rem clamp(.65rem, 4vw, 1.4rem);
+  padding: .35rem .65rem;
   background: white;
   border-bottom: 1px solid var(--border);
 }
 .course-title { color: var(--ink); font-size: .95rem; font-weight: 700; }
-#playback { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-bottom: .5rem; }
-#playback button { padding: .25rem .65rem; font-size: .82rem; }
-#audio-status { font-size: .82rem; }
+#playback { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; }
+#playback button { padding: .25rem .65rem; font-size: 1rem; }
+#audio-status { font-size: 1rem; }
 .sound-control {
   display: inline-flex;
   gap: .35rem;
   align-items: center;
   margin-inline-start: auto;
   padding: .25rem .45rem;
-  font-size: .8rem;
+  font-size: 1rem;
   white-space: nowrap;
   color: var(--copy);
   border: 1px solid var(--control-border);
@@ -55,24 +56,24 @@ button:focus-visible, input:focus-visible, summary:focus-visible {
   background: var(--pale);
 }
 .sound-control input { margin: 0; accent-color: var(--blue); }
-main { max-width: 42rem; margin: auto; padding: clamp(.6rem, 3vw, 1.5rem); }
+main { max-width: 42rem; margin: auto; padding: .5rem; }
 .lesson-panel {
-  padding: clamp(1rem, 4vw, 2rem);
+  padding: .65rem;
   border: 1px solid var(--border);
   border-radius: 13px;
   background: white;
   overflow-wrap: anywhere;
 }
 h1, h2 { margin: 0 0 .85rem; line-height: 1.16; letter-spacing: -.025em; }
-h1 { font-size: clamp(1.9rem, 5vw, 2.5rem); }
-h2 { font-size: clamp(1.4rem, 4vw, 1.65rem); }
+h1 { font-size: 1.25rem; }
+h2 { font-size: 1.1rem; }
 #welcome h2 { font-size: 1.15rem; margin-top: 1.4rem; }
 p { margin: 0 0 1rem; }
 .lesson-panel > p { color: var(--copy); }
-.lead, .review-explanation { font-size: 1.08rem; line-height: 1.6; }
+.lead, .review-explanation { font-size: 1rem; line-height: 1.4; }
 .lesson-panel .eyebrow, .task-label {
   color: var(--blue);
-  font-size: .67rem;
+  font-size: .85rem;
   font-weight: 800;
   letter-spacing: .115em;
   text-transform: uppercase;
@@ -86,10 +87,10 @@ audio { display: block; width: min(100%, 23rem); margin-block: .7rem; }
 .device p { margin: .2rem 0 .85rem; font-size: .9rem; color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .primary, .secondary {
-  padding: .7rem .85rem;
+  padding: .25rem .6rem;
   border: 1px solid transparent;
   border-radius: 7px;
-  min-height: 2.7rem;
+  min-height: 1.9rem;
   font-weight: 650;
   line-height: 1.3;
 }
@@ -103,13 +104,13 @@ audio { display: block; width: min(100%, 23rem); margin-block: .7rem; }
 .secondary:disabled { color: var(--muted); background: var(--disabled); }
 summary:hover { text-decoration: underline; }
 .full { width: 100%; }
-.lesson-progress { display: flex; justify-content: space-between; gap: .6rem; color: var(--muted); font-size: .78rem; font-weight: 650; }
-progress { display: block; appearance: none; width: 100%; height: 5px; border: 0; border-radius: 6px; overflow: hidden; margin: .7rem 0 1.5rem; background: var(--track); }
+.lesson-progress { display: flex; justify-content: space-between; gap: .6rem; color: var(--muted); font-size: .95rem; font-weight: 650; }
+progress { display: block; appearance: none; width: 100%; height: 5px; border: 0; border-radius: 6px; overflow: hidden; margin: .35rem 0 .55rem; background: var(--track); }
 progress::-webkit-progress-bar { background: var(--track); }
 progress::-webkit-progress-value { background: var(--blue); }
 progress::-moz-progress-bar { background: var(--blue); }
 #concept { font-size: .94rem; line-height: 1.65; }
-.task-box { margin: 1rem 0; padding: .8rem; background: var(--pale); border-left: 3px solid var(--blue); }
+.task-box { margin: .4rem 0; padding: .45rem; background: var(--pale); border-left: 3px solid var(--blue); }
 .task-label { margin: 0 0 .35rem; }
 #instruction { margin: 0; }
 .key-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .65rem; }

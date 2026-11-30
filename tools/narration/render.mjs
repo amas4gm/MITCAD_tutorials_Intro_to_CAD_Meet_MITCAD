@@ -60,7 +60,7 @@ const scriptChecksum = hashFile(scriptFile);
 const script = json(scriptFile).clips;
 const ids = vm.runInNewContext(readFileSync(join(repository,"tutorials/meet-mitcad/steps.js"),"utf8")+"\nsteps.map(s=>s.id)");
 if (new Set(ids).size!==ids.length || ids.some(id=>!/^[a-z0-9-]+$/.test(id))) throw Error("Lesson steps need distinct alphanumeric, hyphenated IDs.");
-const expected = new Set(["welcome.ogg",...ids.flatMap(id=>["audio/"+id+".ogg","audio/tasks/"+id+".ogg"])]);
+const expected = new Set(["welcome.ogg","retry.ogg","undo.ogg",...ids.flatMap(id=>["audio/"+id+".ogg","audio/tasks/"+id+".ogg"])]);
 if (!Array.isArray(script) || script.length !== expected.size) throw Error("The recording script must cover every lesson instruction, review, and welcome.");
 for (const clip of script) {
   if (!expected.delete(clip.path) || !clip.text?.trim() || !clip.source) throw Error("Invalid or repeated recording: "+clip.path);
@@ -132,7 +132,7 @@ for (const [i,clip] of script.entries()) {
     entry={sha256:hashFile(output),seconds:Number((samples/rules.rate).toFixed(4)),chunks:names.length};
     writeAtomic(receipt,JSON.stringify(entry));
   }
-  const sourcePath="tutorials/meet-mitcad/"+(clip.path==="welcome.ogg" ? "index.html" : "steps.js");
+  const sourcePath="tutorials/meet-mitcad/"+(clip.path==="welcome.ogg" ? "index.html" : ["retry.ogg","undo.ogg"].includes(clip.path) ? "lesson.js" : "steps.js");
   result.push({...clip,sourcePath,...entry,renderKey:key});
   console.log((i+1)+"/"+script.length+" "+clip.path+" "+entry.seconds+"s");
 }

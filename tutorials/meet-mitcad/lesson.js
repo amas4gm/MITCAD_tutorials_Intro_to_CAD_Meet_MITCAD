@@ -52,10 +52,19 @@ function playNarration() {
 function narrate(step, review) {
   stopSpeech();
   if (skippedReason) return;
-  clip = "audio/" + (review ? "" : "tasks/") + step.id + ".ogg";
+  speak("audio/" + (review ? "" : "tasks/") + step.id + ".ogg", review ? "Replay explanation" : "Replay instruction");
+}
+function correction(undo = false) {
+  const file = undo ? "undo.ogg" : "retry.ogg";
+  if (clip === file && !speech.paused && !speech.ended) return;
+  stopSpeech();
+  speak(file,"Replay feedback");
+}
+function speak(file,label) {
+  clip = file;
   speech.src = recording(clip);
   speech.load();
-  el("replay").textContent = review ? "Replay explanation" : "Replay instruction";
+  el("replay").textContent = label;
   el("playback").hidden = !el("sound").checked;
   playNarration();
 }
@@ -183,6 +192,7 @@ async function guideUndo(id, reason, instruction) {
   el("confirm").hidden = el("resume").hidden = true;
   recovery.hidden = false;
   status(reason + " " + instruction);
+  correction(true);
   pendingStep = id;
   try {
     await cad.startStep({id,text:instruction,target:{command:"edit.undo"},
@@ -238,6 +248,7 @@ async function completeStep() {
         await guideUndo(undoRectangle,problem,"Use Undo to remove this rectangle and try its two corners again.");
       } else {
         retry(problem + " If you need to redraw, restart this section.",true);
+        correction();
       }
       return;
     }
@@ -275,6 +286,7 @@ function closedPanel(result) {
   ++revision;
   stopSpeech();
   retry(result.message);
+  if (result.kind === "invalid" || result.kind === "reopen") correction();
   const button = el("resume");
   if (result.kind === "reopen") {
     button.textContent = "Return to Open Extrude";
@@ -425,10 +437,14 @@ function eventReceived(event) {
   if (phase !== "task" || event.step !== pendingStep) return;
   const id = steps[index].id;
   if (toolExits.has(id)) {
-    if (event.event === "held" || event.event === "refused") status("That input was held. With the sketch focused, press Esc to put down the tool.");
+    if (event.event === "held" || event.event === "refused") {
+      status("That input was held. With the sketch focused, press Esc to put down the tool.");
+      correction();
+    }
     return;
   }
   if (guardedPicks.has(id) && ["mismatch","step_done"].includes(event.event)) {
+    correction();
     if (event.event === "step_done") retry("The drawing tool was still active. With the sketch focused, press Esc to cancel the point and again if needed to end the tool. Then show this selection step again.");
     else status("The drawing tool is still active. Press Esc in the sketch, then select the requested geometry.");
     return;
@@ -447,7 +463,7 @@ function eventReceived(event) {
   }
   else if (["refused","held","mismatch"].includes(event.event)) {
     status("Try the highlighted action. " + el("instruction").textContent);
-    playCue(false); void showHint();
+    correction(); void showHint();
   }
 }
 async function checkpoint(start) {
