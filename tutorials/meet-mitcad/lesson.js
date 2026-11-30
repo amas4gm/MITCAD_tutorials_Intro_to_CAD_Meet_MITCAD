@@ -181,11 +181,12 @@ async function show(next) {
   try {
     clearHints(); stopSpeech();
     index = next;
-    const step = steps[index];
+    let step = steps[index];
     phase = "starting";
     recovery.textContent = "Restart this section";
     panel("task");
     el("resume").hidden = el("confirm").hidden = recovery.hidden = true;
+    el("confirm").onclick = completeStep;
     skippedReason = "";
     status("");
     el("chapter").textContent = step.chapter;
@@ -196,7 +197,23 @@ async function show(next) {
     drawInstruction(step.text, []);
     await cad.place(step.place || "left");
     await cad.setProgress({step:index+1,steps:steps.length});
-    if (step.skipIfFixed && !(await check("circle"))) { await show(index+1); return; }
+    // MITCAD evaluates mode and open-panel conditions against current state.
+    // When already satisfied, first give the learner time to locate the result.
+    if (step.done?.mode || step.done?.started) {
+      const state = await cad.state();
+      if (step.done.mode && step.done.mode === state.mode) {
+        const label = state.mode === "idle" ? "I found the finished profile" :
+          step.id === "start-circle" ? "I found the front face" : "I found the planes";
+        step = {...step,target:{view:true},confirmBefore:label};
+      } else if (step.done.started && step.done.started === state.command) {
+        step = {...step,target:{input:"distance"},confirmBefore:"I found Distance"};
+      }
+    }
+    if (step.id === "fix-center" && !(await check("circle"))) {
+      step = {...step,target:{view:"sketch_point"},done:null,button:"Center is constrained"};
+    }
+    const dimensionStep = step.id === "width" || step.id === "height";
+    const watchForEdit = dimensionStep && Boolean(await check(step.test));
     const help = await LessonHints.prepare(cad,step,device);
     if (token !== revision) return;
     // A typed dimension may have been committed with Enter during the previous guide.
@@ -205,7 +222,7 @@ async function show(next) {
       help.keys = []; help.demo = null;
     }
     const guide = {id:step.id,text:help.instruction.slice(0,400),target:step.target,hold:true};
-    if (step.done && !help.unavailable) guide.done = step.done;
+    if (step.done && !step.confirmBefore && !help.unavailable) guide.done = step.done;
     if (help.unavailable) skippedReason = help.instruction + " This exercise was skipped.";
     drawInstruction(help.instruction,help.keys);
     demo = help.demo;
@@ -216,6 +233,7 @@ async function show(next) {
     catch (err) {
       if (!["workspaces","design"].includes(step.id) || !/selector|workspace/i.test(String(err))) throw err;
       delete guide.done;
+      step = {...step,confirmBefore:null,button:step.confirmBefore || "I found the workspaces"};
       nativeCompletion = false;
       guide.target = {view:true};
       guide.text = "Find the workspace names in the title bar. Design contains the tools for building a part.";
@@ -224,19 +242,37 @@ async function show(next) {
     }
     if (token !== revision || phase !== "task") return;
     if (!guide.done) {
-      el("confirm").textContent = help.unavailable ? "Skip unbound gesture" : step.button || "Continue";
+      el("confirm").textContent = help.unavailable ? "Skip unbound gesture" : step.confirmBefore || step.button || "Continue";
       el("confirm").hidden = false;
+      if (step.confirmBefore) el("confirm").onclick = async () => {
+        if (phase !== "task" || revision !== token || el("confirm").hidden) return;
+        el("confirm").hidden = true;
+        const verification = {...guide,id:"verify-"+step.id,done:step.done,text:step.verifyText || guide.text};
+        pendingStep = verification.id;
+        nativeCompletion = true;
+        if (step.verifyText) drawInstruction(step.verifyText,[]);
+        try { await cad.startStep(verification); }
+        catch (err) { if (revision === token) retry("MITCAD could not check this control. " + String(err)); }
+      };
     }
     recovery.hidden = false;
     hintTimer = setTimeout(showHint,8000);
     narrate(step,false);
-    if (step.id === "width" || step.id === "height") void watchDimension(step,token);
+    if (watchForEdit) void watchDimension(step,token);
     console.log("mitcad:tutorial:ready " + step.id);
   } catch (err) { if (token === revision) retry("This guide could not start. " + String(err)); }
 }
 function eventReceived(event) {
   if (phase !== "task" || event.step !== pendingStep) return;
-  if (event.event === "step_done") void completeStep();
+  if (event.event === "step_done") {
+    if (!nativeCompletion) return;
+    if (steps[index].confirmAfter) {
+      el("confirm").textContent = steps[index].confirmAfter;
+      el("confirm").hidden = false;
+      demo = null;
+      status("MITCAD recognizes the value. Confirm it when you’re ready.");
+    } else void completeStep();
+  }
   else if (event.event === "step_left" && event.reason === "escape") {
     if (["end-tool","end-rectangle","end-width"].includes(pendingStep)) void completeStep();
     else retry("Guide paused. Show this step again when you are ready.");

@@ -3,9 +3,9 @@
 // Each lesson step reads the current configuration. Users can rebind a key or
 // change navigation schemes while the tutorial is open.
 window.LessonHints = (() => {
-  const ink = "#173d2b";
-  const green = "#107545";
-  const pale = "#d5f3df";
+  const ink = "#182f4b";
+  const blue = "#205fa9";
+  const pale = "#d8e9fc";
 
   function html(value) {
     return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -42,13 +42,13 @@ window.LessonHints = (() => {
     const label = keys.join(" + ");
     const width = Math.max(30, Math.min(146, 12 + label.length * 7));
     return '<rect x="' + (80 - width / 2) + '" y="' + (centerY - 11) + '" width="' + width +
-      '" height="22" rx="4" fill="' + (pressed ? green : "white") + '" stroke="' + ink + '" stroke-width="1.6"/>' +
+      '" height="22" rx="4" fill="' + (pressed ? blue : "white") + '" stroke="' + ink + '" stroke-width="1.6"/>' +
       '<text x="80" y="' + (centerY + 4) + '" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="' +
       (pressed ? "white" : ink) + '">' + html(label) + '</text>';
   }
 
   function mouse(input, active) {
-    const highlight = active ? green : pale;
+    const highlight = active ? blue : pale;
     const buttons = {
       left: '<path d="M58 65V51a22 22 0 0 1 22-22v36Z"/>',
       right: '<path d="M80 29a22 22 0 0 1 22 22v14H80Z"/>',
@@ -59,19 +59,19 @@ window.LessonHints = (() => {
       '<g fill="' + highlight + '">' + (buttons[input] || "") + '</g>' +
       '<path d="M58 65h44M80 30v9" fill="none" stroke="' + ink + '" stroke-width="2"/>' +
       '<rect x="76" y="39" width="8" height="21" rx="4" fill="' + (input === "middle" || input === "wheel" ? highlight : "white") + '" stroke="' + ink + '"/>';
-    if (input === "wheel") drawing += '<path d="M112 61V38m-5 6 5-6 5 6m-10 11 5 6 5-6" fill="none" stroke="' + green + '" stroke-width="2.5"/>';
+    if (input === "wheel") drawing += '<path d="M112 61V38m-5 6 5-6 5 6m-10 11 5 6 5-6" fill="none" stroke="' + blue + '" stroke-width="2.5"/>';
     return drawing;
   }
 
   function touchpad(input, phase, fingers) {
     const spread = input === "pinch" ? 6 + 10 * phase : 8;
     const travel = input === "slide" || input === "drag" || input === "move" ? phase * 13 : 0;
-    const tip = x => '<ellipse cx="' + x + '" cy="' + (56 - travel) + '" rx="5" ry="9" fill="' + green + '" stroke="white" stroke-width="1.5"/>';
+    const tip = x => '<ellipse cx="' + x + '" cy="' + (56 - travel) + '" rx="5" ry="9" fill="' + blue + '" stroke="white" stroke-width="1.5"/>';
     let drawing = '<rect x="40" y="29" width="80" height="61" rx="9" fill="white" stroke="' + ink + '" stroke-width="3"/>' +
       '<rect x="46" y="35" width="68" height="49" rx="5" fill="' + pale + '"/>';
     if (fingers === 2) drawing += tip(80 - spread) + tip(80 + spread);
     else drawing += tip(80 + travel / 2);
-    if (input === "click" && phase) drawing += '<circle cx="80" cy="56" r="15" stroke="' + green + '" stroke-width="2" fill="none"/>';
+    if (input === "click" && phase) drawing += '<circle cx="80" cy="56" r="15" stroke="' + blue + '" stroke-width="2" fill="none"/>';
     return drawing;
   }
 

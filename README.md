@@ -16,6 +16,8 @@ Choose **Sources → Update** if the source was already installed. Start **Intro
 
 The introduction explains CAD before the workspace tour. Learners choose the mouse or touchpad they are using. MITCAD supplies the active shortcuts and gestures for that device. The lesson shows keycaps and native overlay hints on supported targets. A gesture missing from the current configuration can be skipped. The workspace tour accommodates layouts without a workspace selector.
 
+The blue lesson panels use the same accent as the input illustrations. During the toolbar tour, the workspace selector, Design workspace and Solid tab stay highlighted until the learner confirms finding each one. MITCAD then verifies the selection. An already-active tab still gets its full instruction and discovery step.
+
 Each task plays its instruction when it opens. A successful step starts its spoken explanation, leaves the result visible for three seconds, then moves the lesson to the center for review. Replay repeats the current instruction or explanation. Sound can be muted throughout. Modeling instructions sit on the left and the Browser exercise moves to the right.
 
 Learners anchor one corner of a rough rectangle at the origin, then use Sketch Dimension on its horizontal and vertical edges to set each side to 30 mm. The sketch must be fully constrained before extrusion.
