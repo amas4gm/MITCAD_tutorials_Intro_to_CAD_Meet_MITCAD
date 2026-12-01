@@ -367,6 +367,11 @@ async function show(next) {
       help.keys = []; help.demo = null;
     }
     const guide = {id:step.id,text:help.instruction.slice(0,400),target:step.target,hold:true};
+    if (step.id === "browser") {
+      const bodies = await query({query:"bodies"});
+      if (bodies.count !== 1) throw new Error("This exercise requires one cube. Restart this section to restore it.");
+      guide.target = {browser:bodies.bodies[0].name || step.target.browser};
+    }
     if (step.done && !step.confirmBefore && !help.unavailable) guide.done = step.done;
     let alreadySelected = false;
     if (guardedPicks.has(step.id)) {
@@ -383,7 +388,12 @@ async function show(next) {
     pendingStep = step.id;
     nativeCompletion = Boolean(guide.done);
     phase = "task"; // A chosen workspace or active tab may complete during startStep.
-    try { await cad.startStep(guide); }
+    try {
+      // An immediate hold removes the native callout that covers the first
+      // timeline features. Keep the observation and its confirmation in the pane.
+      await cad.startStep(step.id === "timeline" ? {...guide,target:{view:true},done:{mode:"idle"}} : guide);
+      if (step.id === "browser") void watchBodyRow(token,guide.target.browser);
+    }
     catch (err) {
       if (!["workspaces","design"].includes(step.id) || !/selector|workspace/i.test(String(err))) throw err;
       delete guide.done;
@@ -424,6 +434,17 @@ async function show(next) {
     }
     console.log("mitcad:tutorial:ready " + step.id);
   } catch (err) { if (token === revision) retry("This guide could not start. " + String(err)); }
+}
+async function watchBodyRow(token,name) {
+  while (revision === token && phase === "task") {
+    try {
+      const {guide} = await cad.state();
+      if (revision !== token || phase !== "task") return;
+      const visible = guide?.target?.width > 0 && guide.target.height > 0;
+      status(visible ? "Select " + name + " in the Browser." : "Reveal " + name + " in the Browser: open its component and Bodies folder, or scroll the tree.");
+    } catch { return; }
+    await pause(300);
+  }
 }
 function eventReceived(event) {
   if (phase === "repair" && event.step === undoRectangle && event.event === "step_done") {

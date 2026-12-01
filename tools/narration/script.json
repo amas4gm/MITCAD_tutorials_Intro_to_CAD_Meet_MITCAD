@@ -259,7 +259,7 @@
     },
     {
       "path": "audio/tasks/browser.ogg",
-      "text": "Look at the Browser tree on the left. Expand Bodies if needed and find the body you just made.",
+      "text": "In the Browser on the left, click the body row for your cube beneath Bodies.",
       "source": "steps.js · browser · text"
     },
     {
@@ -269,7 +269,7 @@
     },
     {
       "path": "audio/tasks/timeline.ogg",
-      "text": "Find the sketch and Extrude icons in the Timeline at the bottom.",
+      "text": "Find the sketch and Extrude icons in the Timeline at the bottom left.",
       "source": "steps.js · timeline · text"
     },
     {

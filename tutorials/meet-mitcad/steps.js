@@ -65,9 +65,9 @@ task("base-op", "Choose New Body", "Check the Operation field. Choose New Body i
 task("make-cube", "Commit the cube", "Click OK in the Extrude panel.", "The result is one solid cube with thirty-millimeter edges.", {input:"distance"}, {command:"solid.extrude"}, {test:"cube"});
 
 chapter = "Explore your part";
-task("browser", "Find your body in the Browser", "Look at the Browser tree on the left. Expand Bodies if needed and find the body you just made.",
-  "The Browser organizes what is in the design. One solid body represents the whole cube.", {browser:"Bodies"}, null, {place:"right",button:"I found the body"});
-task("timeline", "Read the Timeline", "Find the sketch and Extrude icons in the Timeline at the bottom.", "The Timeline shows how the part was built, in order. The sketch came first and Extrude used it.", {timeline:true}, null, {button:"I found both features"});
+task("browser", "Select the cube in the Browser", "In the Browser on the left, click the cube’s body row beneath Bodies.",
+  "The Browser organizes what is in the design. One solid body represents the whole cube.", {browser:"Body1"}, {pick:"body"}, {place:"right"});
+task("timeline", "Read the Timeline", "Find the sketch and Extrude icons in the Timeline at the bottom left.", "The Timeline shows how the part was built, in order. The sketch came first and Extrude used it.", {timeline:true}, null, {place:"right",button:"I found both features"});
 for (const [action,title,review] of [
   ["zoom","Zoom in or out","Zoom changes how large the cube looks on screen. Its measured size stays the same."],
   ["pan","Pan the view","Pan slides the view across the screen while the cube keeps the same orientation."],

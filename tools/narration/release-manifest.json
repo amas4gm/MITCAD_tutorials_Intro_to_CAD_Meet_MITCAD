@@ -1,5 +1,5 @@
 {
-  "courseVersion": "0.4.1",
+  "courseVersion": "0.4.2",
   "engine": {
     "package": "kokoro-js",
     "version": "1.2.1",
@@ -29,7 +29,7 @@
   "provenance": {
     "text": "Original AMAS4GM Meet MITCAD tutorial instructions, review explanations, and welcome transcript, with speech pronunciation edits.",
     "script": "tools/narration/script.json",
-    "scriptSha256": "45962cf8f1204a6f8e1c7833f076b07285c4943085bf12976dd714c17f46cdc0",
+    "scriptSha256": "18fbbce59d023aa8ae50cfe8b45332f5aa26bad278cefb3a9a4f7a16e627db44",
     "modelPage": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
     "originalModel": "https://huggingface.co/hexgrad/Kokoro-82M",
     "voiceAsset": "https://unpkg.com/kokoro-js@1.2.1/voices/af_heart.bin",
@@ -572,13 +572,13 @@
     },
     {
       "path": "audio/tasks/browser.ogg",
-      "text": "Look at the Browser tree on the left. Expand Bodies if needed and find the body you just made.",
+      "text": "In the Browser on the left, click the body row for your cube beneath Bodies.",
       "source": "steps.js · browser · text",
       "sourcePath": "tutorials/meet-mitcad/steps.js",
-      "sha256": "c5571ac0551d5e43a512c5a0322d46cf7a207aef58e59f6cc19cf177760372ea",
-      "seconds": 6.275,
+      "sha256": "5e684cfe00a00fff59cb1f2498f844ae26ccd1f3aaf2570e3e471015ac2a2e67",
+      "seconds": 4.825,
       "chunks": 1,
-      "renderKey": "465cb73d78889c36089fe6297d14895287769ea6fad56926246c81945300f36b"
+      "renderKey": "7349cc6238f444004314fdce4f19b778a21da8a014d777e0071b5202b91b9562"
     },
     {
       "path": "audio/browser.ogg",
@@ -592,13 +592,13 @@
     },
     {
       "path": "audio/tasks/timeline.ogg",
-      "text": "Find the sketch and Extrude icons in the Timeline at the bottom.",
+      "text": "Find the sketch and Extrude icons in the Timeline at the bottom left.",
       "source": "steps.js · timeline · text",
       "sourcePath": "tutorials/meet-mitcad/steps.js",
-      "sha256": "6ea9ef31f9811fabb7bf140944a3ca22f7cf67ce421765bd880b426df571bdfe",
-      "seconds": 4.4,
+      "sha256": "74d5842dd2346ac9eaefceda7347dad53cb63dc07f2f6defab7d9a9497c65527",
+      "seconds": 4.725,
       "chunks": 1,
-      "renderKey": "f60c10b2935a3a8bc77ccf7c00a7213fb75e5b3fa68686a3283f1f6d31daa6cc"
+      "renderKey": "9f95e826a359a60aa4a15cce8677665b731d5f738e5148a7127dc2aed0ce17d4"
     },
     {
       "path": "audio/timeline.ogg",
