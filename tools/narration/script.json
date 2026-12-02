@@ -1,21 +1,16 @@
 {
   "clips": [
-    {"path":"retry.ogg","text":"Oops, that action didn’t follow the instructions. Try again.","source":"lesson.js · incorrect action"},
-    {"path":"undo.ogg","text":"Oops, that action didn’t follow the instructions. Use Undo to try again.","source":"lesson.js · guided Undo"},
+    {"path":"retry.ogg","text":"Oops, that action didn’t follow the instructions. Try again.","source":"runtime/lesson.js · incorrect action"},
+    {"path":"undo.ogg","text":"Oops, that action didn’t follow the instructions. Use Undo to try again.","source":"runtime/lesson.js · guided Undo"},
     {
       "path": "welcome.ogg",
       "text": "Welcome to Meet M I T Cad. You’ll learn to move around the design, draw and constrain a square, and extrude it into a cube. Then you’ll sketch a circle on a side face and cut a hole through the cube. Follow the highlighted controls and check the result after each step.",
-      "source": "index.html#welcome-audio (transcript)"
+      "source": "course.js · intro.narration (transcript)"
     },
     {
       "path": "audio/tasks/viewport.ogg",
-      "text": "Look at the large drawing area beside this lesson. Select “I found it” below when you can see it.",
+      "text": "The three D viewport is where you build and view your part. You’ll sketch on the grid and turn the view to see your cube from different sides.",
       "source": "steps.js · viewport · text"
-    },
-    {
-      "path": "audio/viewport.ogg",
-      "text": "This area is your view into a three-dimensional design. It is empty because you haven’t drawn your part yet.",
-      "source": "steps.js · viewport · review"
     },
     {
       "path": "audio/tasks/workspaces.ogg",

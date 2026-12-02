@@ -1,0 +1,84 @@
+"use strict";
+
+// Build the same accessible controls for every course without network access.
+// Text fields are plain text, including text read from the learner's settings.
+(() => {
+  const course = window.TutorialCourse;
+  if (!course) throw new Error("Load course.js before runtime/shell.js.");
+  const intro = course.intro || {}, finish = course.finish || {};
+  const recordings = window.lessonRecordings || {};
+  const escape = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;")
+    .replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+  document.title = course.title;
+  document.body.insertAdjacentHTML("beforeend", `
+  <header class="course-header">
+    <span class="course-title">${escape(course.shortTitle || course.title)}</span>
+    <div id="playback" hidden>
+      <button id="replay" class="secondary" type="button">Replay instruction</button>
+      <span id="audio-status" role="status"></span>
+    </div>
+    <label class="sound-control"><input id="sound" type="checkbox" checked> Sound</label>
+  </header>
+  <main>
+    <audio id="narration" preload="auto"></audio>
+    <section id="welcome" class="lesson-panel presentation" aria-labelledby="welcome-title">
+      <p class="eyebrow">Getting started</p>
+      <h1 id="welcome-title">${escape(intro.title || course.title)}</h1>
+      ${intro.image ? `<img class="result-image" src="${escape(intro.image.src)}" alt="${escape(intro.image.alt)}" width="${Number(intro.image.width) || 480}" height="${Number(intro.image.height) || 320}">` : ""}
+      ${intro.lead ? `<p class="lead">${escape(intro.lead)}</p>` : ""}
+      ${(intro.sections || []).map(section => (section.heading ? `<h2>${escape(section.heading)}</h2>` : "") + `<p>${escape(section.text)}</p>`).join("")}
+      <details class="welcome-audio" ${recordings["welcome.ogg"] ? "" : "hidden"}>
+        <summary>Listen to the introduction</summary>
+        <audio id="welcome-audio" controls preload="none" aria-label="Welcome narration"></audio>
+        <p>${escape(intro.narration || intro.lead || "")}</p>
+      </details>
+      <fieldset class="device">
+        <legend>What are you using today?</legend>
+        <p>Your lesson will show the gestures for this device.</p>
+        ${intro.resumeNote ? `<p>${escape(intro.resumeNote)}</p>` : ""}
+        <div class="actions">
+          <button id="start-mouse" class="primary" type="button">Start with a mouse</button>
+          <button id="start-trackpad" class="primary" type="button">Start with a touchpad</button>
+        </div>
+      </fieldset>
+    </section>
+
+    <section id="task" class="lesson-panel" hidden aria-labelledby="heading">
+      <div class="lesson-progress"><span id="chapter"></span><span id="count"></span></div>
+      <progress id="progress" max="1" value="0" aria-label="Lesson progress"></progress>
+      <h2 id="heading" tabindex="-1"></h2>
+      <p id="concept"></p>
+      <div id="task-box" class="task-box">
+        <p class="task-label">Your task</p>
+        <p id="instruction"></p>
+        <div id="keys" class="key-row"></div>
+      </div>
+      <div class="actions">
+        <button id="confirm" class="primary" type="button" hidden>Confirm step</button>
+        <button id="resume" class="secondary" type="button" hidden>Show this step again</button>
+      </div>
+      <div id="review-countdown" hidden>
+        <p role="status" aria-atomic="true">Good! Opening overview in <span id="seconds-left"></span></p>
+        <progress id="review-timer" max="1" value="0" aria-label="Time before the overview opens"></progress>
+      </div>
+    </section>
+
+    <section id="review" class="lesson-panel review-panel presentation" hidden aria-labelledby="review-title">
+      <p class="eyebrow">Step complete</p>
+      <h2 id="review-title" tabindex="-1"></h2>
+      <p id="review-text" class="review-explanation"></p>
+      <button id="next" class="primary full" type="button">Continue</button>
+    </section>
+
+    <section id="complete" class="lesson-panel review-panel presentation" hidden aria-labelledby="finish-title">
+      <p class="eyebrow">Tutorial complete</p>
+      <h2 id="finish-title" tabindex="-1">${escape(finish.title || "Lesson complete")}</h2>
+      <p class="review-explanation">${escape(finish.text || "")}</p>
+      ${finish.note ? `<p>${escape(finish.note)}</p>` : ""}
+      <button id="leave" class="primary full" type="button">Back to tutorials</button>
+    </section>
+
+    <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+  </main>
+`);
+})();

@@ -3,6 +3,7 @@
 // Each row describes one interaction. The page confirms observation steps;
 // native done conditions confirm actions, and model checks confirm geometry.
 const steps = [];
+const inspectResult = {duration:3000, navigation:false};
 let chapter;
 function task(id, title, text, review, target, done, options = {}) {
   steps.push({ id, chapter, title, text, review, target, done, ...options });
@@ -15,8 +16,8 @@ function check(id, title, text, review, target, test, options = {}) {
 }
 
 chapter = "Find your way around";
-task("viewport", "Find the viewport", "Look at the large drawing area beside this lesson. Select “I found it” below when you can see it.",
-  "This area is your view into a three-dimensional design. It is empty because you haven’t drawn your part yet.", {view:true}, null, {button:"I found it"});
+task("viewport", "The 3D viewport", "The 3D viewport is where you build and view your part. You’ll sketch on the grid and turn the view to see your cube from different sides.",
+  null, {view:true}, null, {button:"OK"});
 task("workspaces", "Open the workspace selector", "A workspace groups tools for one kind of job. Find the workspace selector on the toolbar. Choose “I found the selector” in the lesson, then open the selector.",
   "Design is for building shapes. Make prepares manufacturing work, Render makes pictures, and Drawing creates technical sheets.", {workspace_selector:true}, {opened:"workspace_selector"}, {confirmBefore:"I found the selector",verifyText:"Open the highlighted workspace selector."});
 task("design", "Choose Design", "Find Design in the workspace selector. Choose it if needed. When you can point to the Design workspace, choose “I found Design” in the lesson.",
@@ -54,7 +55,7 @@ task("height-label", "Place the height label", "Click in empty space just to the
   "This box controls the height. The width you set earlier stays at thirty millimeters.", {view:true}, null, {button:"I see the height box"});
 check("height", "Give the rectangle a 30 mm height", "In the height box, replace the current value with 30 mm and press Enter.",
   "Both dimensions are thirty millimeters and the sketch has zero degrees of freedom. Its size and position are fully defined.", {view:true}, "square", {keys:["Enter"],button:"Check square"});
-task("finish-square", "Finish the sketch", "Click Finish Sketch. If the sketch is already closed, find the finished profile in the viewport and confirm in the lesson.", "The four lines enclose a profile. That filled region is what you will extrude.", {command:"sketch.finish"}, {mode:"idle"});
+task("finish-square", "Finish the sketch", "Click Finish Sketch. If the sketch is already closed, find the finished profile in the viewport and confirm in the lesson.", "The four lines enclose a profile. That filled region is what you will extrude.", {command:"sketch.finish"}, {mode:"idle"}, {reviewPause:inspectResult});
 
 chapter = "Build the cube";
 task("open-extrude", "Open Extrude", "Find Extrude on the Solid toolbar and open it. If its panel is already open, locate the Distance field and confirm in the lesson.", "Extrude gives a flat profile depth. The command panel lets you choose its distance and operation.", {command:"solid.extrude"}, {started:"solid.extrude"});
@@ -62,7 +63,7 @@ task("square-profile", "Check the square profile", "Find Profiles in the Extrude
   "The selected region supplies the cross-section of the cube.", {input:"profiles"}, null, {button:"One profile is selected"});
 task("depth", "Set the depth", "Find Distance in the Extrude panel and set it to 30 mm. Choose “Check distance” in the lesson while the panel is still open.", "The square now extends thirty millimeters in the third direction.", {input:"distance"}, {input:"distance",value:"30 mm"}, {confirmBefore:"Check distance",verifyText:"Set Distance to 30 mm in the open Extrude panel."});
 task("base-op", "Choose New Body", "Check the Operation field. Choose New Body if needed.", "This first extrusion adds material and creates one body.", {input:"operation"}, null, {button:"New Body is selected"});
-task("make-cube", "Commit the cube", "Click OK in the Extrude panel.", "The result is one solid cube with thirty-millimeter edges.", {input:"distance"}, {command:"solid.extrude"}, {test:"cube"});
+task("make-cube", "Commit the cube", "Click OK in the Extrude panel.", "The result is one solid cube with thirty-millimeter edges.", {input:"distance"}, {command:"solid.extrude"}, {test:"cube",reviewPause:inspectResult});
 
 chapter = "Explore your part";
 task("browser", "Select the cube in the Browser", "In the Browser on the left, click the cube’s body row beneath Bodies.",
@@ -86,12 +87,12 @@ check("place-circle", "Place the circle", "Press Enter to accept the circle. Sel
 task("end-tool", "End the circle tool", "With the sketch focused, press Esc once to leave the circle tool.", "You can now select the circle’s center point to constrain its position.", {view:true}, null, {keys:["Esc"],button:"Circle tool ended"});
 task("select-center", "Select the center point", "Click the point in the middle of the circle.", "Fixing just the center keeps its location steady while the diameter continues to control size.", {view:"sketch_point"}, {pick:"sketch_point"});
 command("fix-center", "Fix the center", "If the center can move, choose Fix/Unfix with only the center point selected. If it is already constrained, locate the point and choose “Center is constrained” in the lesson.", "The sketch is fully defined. Both the circle’s size and its location are constrained.", "sketch.constraint.fix", {test:"circle"});
-task("finish-circle", "Finish the circle sketch", "Click Finish Sketch. If the sketch is already closed, find the finished profile in the viewport and confirm in the lesson.", "The circular region is ready to become a hole.", {command:"sketch.finish"}, {mode:"idle"});
+task("finish-circle", "Finish the circle sketch", "Click Finish Sketch. If the sketch is already closed, find the finished profile in the viewport and confirm in the lesson.", "The circular region is ready to become a hole.", {command:"sketch.finish"}, {mode:"idle"}, {reviewPause:inspectResult});
 chapter = "Cut the through-hole";
 task("open-cut", "Open the second Extrude", "Open Extrude for the circular profile. If its panel is already open, locate the Distance field and confirm in the lesson.", "The same Extrude tool can remove material when its operation is Cut.", {command:"solid.extrude"}, {started:"solid.extrude"});
 task("disk", "Select the disk", "If Profiles contains a selection, click the × beside Profiles to clear it. Click inside the circle, between its center and rim. Check that only the round disk is highlighted.", "Only material inside the circular boundary should be removed.", {input:"profiles"}, null, {button:"Only the disk is selected"});
 task("cut-op", "Choose Cut", "Set Operation to Cut.", "Cut removes the selected profile from the existing solid.", {input:"operation"}, null, {button:"Cut is selected"});
 task("extent", "Cut all the way through", "Set Extent to All.", "All extends the cut through the full thickness of the cube.", {input:"extent"}, null, {button:"All is selected"});
 task("direction", "Check the cut direction", "Look at the preview. If the cut points away from the cube, use Flip to aim into the material.", "The preview should show one circular opening and material around it.", {input:"flip"}, null, {button:"The cut points inward"});
-task("commit-cut", "Make the through-hole", "Click OK.", "Your model has one solid body and a ten-millimeter hole through its side. The second extrusion removed material from the first.", {input:"operation"}, {command:"solid.extrude"}, {test:"cut"});
-command("home", "Inspect the finished part", "Run Home view to inspect your finished cube.", "You built a part from two fully defined sketches. Orbit around it to see the hole open on both sides.", "view.home");
+task("commit-cut", "Make the through-hole", "Click OK.", "Your model has one solid body and a ten-millimeter hole through its side. The second extrusion removed material from the first.", {input:"operation"}, {command:"solid.extrude"}, {test:"cut",reviewPause:inspectResult});
+command("home", "Inspect the finished part", "Run Home view to inspect your finished cube.", "You built a part from two fully defined sketches. Orbit around it to see the hole open on both sides.", "view.home", {reviewPause:{duration:3000,navigation:true}});

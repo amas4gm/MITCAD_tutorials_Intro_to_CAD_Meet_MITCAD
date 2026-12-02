@@ -110,6 +110,9 @@ progress::-webkit-progress-bar { background: var(--track); }
 progress::-webkit-progress-value { background: var(--blue); }
 progress::-moz-progress-bar { background: var(--blue); }
 #concept { font-size: .94rem; line-height: 1.65; }
+#review-countdown { margin-top: .6rem; color: var(--blue); }
+#review-countdown p { margin: 0; font-weight: 650; }
+#review-countdown progress { margin-bottom: 0; }
 .task-box { margin: .4rem 0; padding: .45rem; background: var(--pale); border-left: 3px solid var(--blue); }
 .task-label { margin: 0 0 .35rem; }
 #instruction { margin: 0; }
@@ -138,3 +141,5 @@ kbd {
   .presentation { margin-block-start: clamp(.5rem, 4vh, 2.5rem); }
   .review-panel { max-width: 34rem; margin-inline: auto; box-shadow: 0 12px 40px #172d4b1a; }
 }
+
+.result-image { max-width: 100%; height: auto; border-radius: 8px; }
