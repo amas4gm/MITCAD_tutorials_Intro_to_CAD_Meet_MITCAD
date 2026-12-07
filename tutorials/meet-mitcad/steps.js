@@ -81,8 +81,17 @@ chapter = "Sketch the hole";
 task("start-circle", "Start the second sketch", "Click Create Sketch. If MITCAD is already asking for a plane or face, find the cube’s front face and confirm in the lesson.", "This time an existing flat face will support the sketch.", {command:"sketch.create"}, {mode:"pick_plane"});
 task("side", "Choose the front face", "Click inside the square face facing you, away from its edges.", "This sketch is attached to a vertical face. Its circle will define what the second extrusion removes.", {plane:"face"}, {plane:"face"}, {test:"side"});
 command("circle", "Choose Center Diameter Circle", "Select Center Diameter Circle.", "The first point locates the center. Diameter controls the distance across the circle.", "sketch.circle");
-task("center", "Place the circle center", "Click near the middle of the face. Leave room for a 10 mm circle on every side.", "The circle now has a center. Next you will give it a precise size.", {view:true}, {point:["grid","free","origin","x_axis","y_axis","body_center","intersection"]});
-task("diameter", "Set the diameter", "Move the pointer away from the center to reveal the Diameter box. Select the whole number in the box and replace it with 10. Choose “Confirm diameter” when it appears in the lesson.", "The diameter is ten millimeters. The radius is half that distance.", {field:"diameter"}, {field:"diameter",value:"10 mm"}, {confirmAfter:"Confirm diameter"});
+// Esc inside Circle takes back its center; a second Esc ends the tool. A page
+// can't block Esc, so these steps send the learner back to redo what was lost.
+const circleLost = {tool:"sketch.circle", toolStep:"circle", pointStep:"center",
+  toolText:"The Circle tool ended, so the unfinished circle is gone. Choose Center Diameter Circle again.",
+  pointText:"Esc took back the circle’s center. Place the center again, then type the diameter.",
+  pointButton:"Place the center again"};
+task("center", "Place the circle center", "Click near the middle of the face. Leave room for a 10 mm circle on every side.", "The circle now has a center. Next you will give it a precise size.", {view:true}, {point:["grid","free","origin","x_axis","y_axis","body_center","intersection"]},
+  {lostInput:{tool:circleLost.tool, toolStep:"circle", toolText:circleLost.toolText}});
+task("diameter", "Set the diameter", "Without clicking, type 10. The Diameter box beside the pointer takes what you type. Choose “Confirm diameter” when it appears in the lesson.", "The diameter is ten millimeters. The radius is half that distance.", {field:"diameter"}, {field:"diameter",value:"10 mm"},
+  {confirmAfter:"Confirm diameter", lostInput:circleLost,
+   mismatchText:"Don’t click yet: a click would place the circle. Type 10 on the keyboard first."});
 check("place-circle", "Place the circle", "Press Enter to accept the circle. Select Check circle below.", "The sketch now contains a circle with a ten-millimeter driving dimension.", {view:true}, "diameter", {keys:["Enter"],button:"Check circle"});
 task("end-tool", "End the circle tool", "With the sketch focused, press Esc once to leave the circle tool.", "You can now select the circle’s center point to constrain its position.", {view:true}, null, {keys:["Esc"],button:"Circle tool ended"});
 task("select-center", "Select the center point", "Click the point in the middle of the circle.", "Fixing just the center keeps its location steady while the diameter continues to control size.", {view:"sketch_point"}, {pick:"sketch_point"});

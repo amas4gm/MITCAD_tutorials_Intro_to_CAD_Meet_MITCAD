@@ -221,6 +221,14 @@ window.LessonHints = (() => {
     // Finish/OK lives in panel chrome, not at a field used as a guide target.
     // A click hint at Distance or Operation would teach the wrong action.
     if (step.hintKind === "observe" || step.target?.timeline || (step.target?.input && step.done?.command)) return result;
+    // A drawing tool's value box follows the pointer and takes typed keys;
+    // clicking it would place the point. Show the value being typed instead.
+    if (step.done?.field && step.done.value) {
+      const typed = String(step.done.value).replace(/\s*mm$/i, "").split("");
+      result.demo = demonstration(device, "", [typed[0]], result.instruction, "keys");
+      for (const key of typed.slice(1)) result.demo.frames.push(...demonstration(device, "", [key], result.instruction, "keys").frames);
+      return result;
+    }
     const teachKeys = fixedKeys.length > 0 || (result.keys.length > 0 &&
       (step.hintKind === "keys" || step.target?.view || command === "view.front" || command === "view.home"));
     if (teachKeys) {

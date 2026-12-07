@@ -446,12 +446,43 @@
         void watchUnexpectedEdit(step,token);
       }
       if (course.panelRecovery) void course.panelRecovery.watchPanel(step.id,panelApi,() => token === revision && phase === "task",closedPanel);
+      if (step.lostInput) void watchLostInput(step,token);
       if (step.guardPick) {
         if (alreadySelected) status("Clear the previous selection in empty space, then select the highlighted kind of geometry.");
         void watchSketchPick(step,token,alreadySelected);
       }
       console.log("mitcad:tutorial:ready " + step.id);
     } catch (err) { if (token === revision) retry("This guide could not start. " + String(err)); }
+  }
+  // Esc inside a drawing tool takes back the point in progress, and a second
+  // Esc ends the tool. A page can't block Esc, so a step that needs that
+  // point watches for it going: the tool ending sends the learner back to the
+  // tool step; the step's value box vanishing offers to place the point again.
+  async function watchLostInput(step,token) {
+    const lost = step.lostInput;
+    let missing = 0;
+    while (revision === token && phase === "task") {
+      await pause(300);
+      if (revision !== token || phase !== "task") return;
+      let state;
+      try { state = await cad.state(); } catch { return; }
+      if (revision !== token || phase !== "task" || state.mode !== "sketch") continue;
+      if (state.tool !== lost.tool && lost.toolStep) {
+        await show(indexOf(lost.toolStep));
+        status(lost.toolText || "The tool ended, so its unfinished shape is gone. Start the tool again.");
+        return;
+      }
+      const shown = state.guide?.target?.width > 0 && state.guide.target.height > 0;
+      missing = shown ? 0 : missing + 1;
+      if (lost.pointStep && missing === 3) {
+        status(lost.pointText || "Esc took back the point you placed. Place it again.");
+        el("resume").textContent = lost.pointButton || "Place the point again";
+        el("resume").onclick = () => show(indexOf(lost.pointStep));
+        el("resume").hidden = false;
+      } else if (shown && !el("resume").hidden && el("resume").textContent === (lost.pointButton || "Place the point again")) {
+        el("resume").hidden = true; status("");
+      }
+    }
   }
   async function watchBodyRow(token,name) {
     while (revision === token && phase === "task") {
@@ -497,7 +528,7 @@
       retry("Guide paused. Show this step again when you are ready.");
     }
     else if (["refused","held","mismatch"].includes(event.event)) {
-      status("Try the highlighted action. " + el("instruction").textContent);
+      status(steps[index].mismatchText || "Try the highlighted action. " + el("instruction").textContent);
       correction(); void showHint();
     }
   }
