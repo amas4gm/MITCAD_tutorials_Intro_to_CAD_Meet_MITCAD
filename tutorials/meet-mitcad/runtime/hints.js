@@ -63,15 +63,78 @@ window.LessonHints = (() => {
     return drawing;
   }
 
+  // A right hand over a landscape touchpad, drawn as one solid silhouette and
+  // tilted so it enters from the lower right, the usual way gesture icons show
+  // touch. The touching finger(s) are extended; the other fingers are visibly
+  // curled into the fist with the thumb showing, so the pose never reads as a
+  // raised single finger. Pinch uses the thumb and index finger. Touching
+  // fingertips get a blue ring; a press fills it; motion leaves a faint trail
+  // so a single still frame (reduced motion) still shows the direction.
+  // Original geometry for this toolkit (CC0), in hand units: index fingertip
+  // at the top, wrist at the bottom.
   function touchpad(input, phase, fingers) {
-    const spread = input === "pinch" ? 6 + 10 * phase : 8;
-    const travel = input === "slide" || input === "drag" || input === "move" ? phase * 13 : 0;
-    const tip = x => '<ellipse cx="' + x + '" cy="' + (56 - travel) + '" rx="5" ry="9" fill="' + blue + '" stroke="white" stroke-width="1.5"/>';
-    let drawing = '<rect x="40" y="29" width="80" height="61" rx="9" fill="white" stroke="' + ink + '" stroke-width="3"/>' +
-      '<rect x="46" y="35" width="68" height="49" rx="5" fill="' + pale + '"/>';
-    if (fingers === 2) drawing += tip(80 - spread) + tip(80 + spread);
-    else drawing += tip(80 + travel / 2);
-    if (input === "click" && phase) drawing += '<circle cx="80" cy="56" r="15" stroke="' + blue + '" stroke-width="2" fill="none"/>';
+    const two = fingers === 2 && input !== "pinch";
+    const pinch = input === "pinch";
+    const moving = input === "slide" || input === "drag" || input === "move";
+    const pressed = input === "drag" || (input === "click" && phase > 0);
+    const scale = 0.62, tilt = -24;
+    const rad = v => v * Math.PI / 180;
+    // A finger is a capsule from its base, pointing up at its angle.
+    const finger = (x, base, length, width, angle) => ({x, base, length, width, angle,
+      tip: [x + Math.sin(rad(angle)) * (length - width / 2), base - Math.cos(rad(angle)) * (length - width / 2)]});
+    const index = finger(6, 46, 46, 12, pinch ? 6 * phase : 0);
+    const middle = finger(20, 46, 48, 12, 0);
+    // The thumb grows out of a fleshy pad on the side of the palm; in a pinch it
+    // opens from beside the index finger to a wide V, never past horizontal.
+    const thumb = pinch ? finger(0, 62, 36, 13, -22 - 22 * phase) : finger(1, 64, 26, 12, -38);
+    const extended = two ? [index, middle] : [index];
+    const touching = pinch ? [index, thumb] : extended;
+    // Curled fingers: knuckles stacked down and to the right of the extended ones.
+    const curled = two ? [[25, 36, 34, 52], [33, 40, 41, 55]] : [[12, 32, 24, 50], [23, 36, 33, 53], [32, 40, 41, 56]];
+    const anchor = index.tip;
+    const target = moving ? [64 + 18 * phase, 58 - 18 * phase] : pinch ? [84, 45] : [two ? 78 : 82, 46];
+    const place = (p, t = target) => {
+      const dx = (p[0] - anchor[0]) * scale, dy = (p[1] - anchor[1]) * scale, c = Math.cos(rad(tilt)), sn = Math.sin(rad(tilt));
+      return [t[0] + dx * c - dy * sn, t[1] + dx * sn + dy * c];
+    };
+    const capsule = f => '<rect x="' + (f.x - f.width / 2) + '" y="' + (f.base - f.length) + '" width="' + f.width + '" height="' + (f.length + 8) +
+      '" rx="' + f.width / 2 + '" transform="rotate(' + f.angle + " " + f.x + " " + f.base + ')"/>';
+    const thenar = '<ellipse cx="5" cy="68" rx="9" ry="16" transform="rotate(-18 5 68)"/>';
+    let drawing = '<rect x="30" y="27" width="100" height="66" rx="10" fill="white" stroke="' + ink + '" stroke-width="3"/>' +
+      '<rect x="36" y="33" width="88" height="54" rx="6" fill="' + pale + '"/>';
+    if (moving && phase > 0) {
+      const start = [64, 58];
+      for (const f of touching) {
+        const a = place(f.tip, start), b = place(f.tip);
+        drawing += '<path d="M' + a[0] + " " + a[1] + "L" + b[0] + " " + b[1] + '" stroke="' + blue +
+          '" stroke-width="4" stroke-linecap="round" stroke-opacity=".4" fill="none"/>';
+      }
+    }
+    if (pinch && phase > 0) {
+      // Outward arrows beyond the two fingertips.
+      const [i, t] = [place(index.tip), place(thumb.tip)];
+      const ux = (i[0] - t[0]) / Math.hypot(i[0] - t[0], i[1] - t[1]), uy = (i[1] - t[1]) / Math.hypot(i[0] - t[0], i[1] - t[1]);
+      for (const [p, sgn] of [[i, 1], [t, -1]]) {
+        const q = [p[0] + sgn * ux * 8, p[1] + sgn * uy * 8], r = [p[0] + sgn * ux * 13, p[1] + sgn * uy * 13];
+        const ang = Math.atan2(sgn * uy, sgn * ux) * 180 / Math.PI;
+        drawing += '<path d="M' + q[0] + " " + q[1] + "L" + r[0] + " " + r[1] + '" stroke="' + blue + '" stroke-width="2" stroke-linecap="round"/>' +
+          '<path d="M-3.5-3.5L0 0-3.5 3.5" transform="translate(' + r[0] + " " + r[1] + ") rotate(" + ang + ')" stroke="' + blue +
+          '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+      }
+    }
+    const o = place([0, 0]);
+    drawing += '<g transform="translate(' + o[0] + " " + o[1] + ") rotate(" + tilt + ") scale(" + scale + ')" fill="' + ink + '">' +
+      thenar + capsule(thumb) + extended.map(capsule).join("") +
+      curled.map(([x1, y1, x2, y2]) => '<rect x="' + x1 + '" y="' + y1 + '" width="' + (x2 - x1) + '" height="' + (y2 - y1 + 10) + '" rx="' + (x2 - x1) / 2 + '"/>').join("") +
+      // Back of the hand and wrist, running off the bottom of the frame.
+      '<path d="M0 44H41V66C41 76 38 82 36 86V120H6V86C3 80 0 72 0 64Z"/>' +
+      // Gaps between fingers, in the pad colour.
+      '<path d="' + (two ? "M13 24V44M26 40V52M33 44V56" : "M12 34V46M23 38V52M32 42V56") + '" stroke="' + pale + '" stroke-width="1.6" stroke-linecap="round" fill="none"/>' +
+      "</g>";
+    for (const f of touching) {
+      const [x, y] = place(f.tip);
+      drawing += '<circle cx="' + x + '" cy="' + y + '" r="5.5" stroke="' + blue + '" stroke-width="2.2" fill="' + (pressed ? blue : "none") + '" fill-opacity=".35"/>';
+    }
     return drawing;
   }
 

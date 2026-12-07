@@ -373,6 +373,7 @@
         await keepSketchHold(step,token);
         if (token !== revision) return;
         drawInstruction(help.instruction,help.keys);
+        setDemo(help.demo); // Offered on demand only; the held tool keeps its own cue.
         phase = "task";
         el("confirm").textContent = step.button;
         el("confirm").hidden = false;
