@@ -72,6 +72,7 @@ for (const [id,ref,sketch] of [
   assert.deepEqual(plain(step.target),{entity:ref},id);
   assert.deepEqual(plain(step.done),{pick:ref},id);
   assert.equal(step.guardPick,undefined,id);
+  if (id === "circle-edge") assert.deepEqual(plain(step.demoAt),[.854,.146],"aim at the outline");
   const distractor = {...ref,curve:"bottom"};
   for (const [selection,holding,expected] of [
     [[ref],true,null], [[ref],false,"review"], [[distractor],true,"retry"],

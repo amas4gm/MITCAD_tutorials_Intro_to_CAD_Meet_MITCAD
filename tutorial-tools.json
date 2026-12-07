@@ -1,10 +1,10 @@
 {
   "id": "meet-mitcad",
   "toolkit": "https://github.com/amas4gm/MitCAD-tutorial-tools.git",
-  "revision": "778d2323390ee13f51499be3274050e12b51bfff",
+  "revision": "892e33ab97ef4e8159a8df2644d8a4a10e7efa54",
   "assets": {
     "glossary.js": "9a3728a0f959789380931b19ab2d7439d04cd1f768ac0dfde79868c87db2feba",
-    "hints.js": "a3022a1fc0d09ee62e601b995297e42beb5c72c5e929cc24084c5abdf68b929f",
+    "hints.js": "c60c46047f950b3e09e07745750be65a0c31f313fe1a1baab98b15321981e33c",
     "lesson.css": "eec26a0267b647fa69e3f999b975063856decabd3618da973c2a00c40fa58258",
     "lesson.js": "134d2396b1c1bf3e0e0b23f4ffd93c51e9691d57d57f20b95f1d8993e6370c4d",
     "recovery.js": "16bad7c2597ba0a8b3c9d8cc4db66236dcf0341d7489d7da07d19449114c9131",

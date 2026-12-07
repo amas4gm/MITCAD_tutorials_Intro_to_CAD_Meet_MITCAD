@@ -255,6 +255,10 @@ window.LessonHints = (() => {
     }
     else if (step.target && !step.target.view && !step.target.plane) {
       result.demo = demonstration(device, device === "trackpad" ? "click" : "left", [], result.instruction);
+      // MITCAD centres a demonstration on the target's rectangle. A circle's
+      // middle is inside the disk, not on the outline the learner must click,
+      // so a step can say where in the rectangle the click goes.
+      if (step.demoAt) for (const frame of result.demo.frames) frame.at = [...step.demoAt];
     }
     return result;
   }

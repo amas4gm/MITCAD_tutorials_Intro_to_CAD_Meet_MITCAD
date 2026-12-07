@@ -178,7 +178,8 @@ window.TutorialCourse = (() => {
       const pick = sketchPicks[step.id];
       const entity = sketchReference(await query({query:"sketch"}),pick);
       if (!entity) throw new Error("Could not identify " + pick.label + ". Restart this section if its geometry changed.");
-      return {...step,target:{entity},done:{pick:entity}};
+      // Aim the click demonstration at a circle's outline, not its middle.
+      return {...step,target:{entity},done:{pick:entity},...(pick.circle ? {demoAt:[.854,.146]} : {})};
     }
     if (step.id === "browser") {
       const bodies = await query({query:"bodies"});
