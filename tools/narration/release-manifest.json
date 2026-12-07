@@ -35,7 +35,7 @@
   },
   "provenance": {
     "script": "tools/narration/script.json",
-    "scriptSha256": "9b78496cccd4ec5facb5aac7f728104cd81e92b53e017cd6ea258b239df8a537",
+    "scriptSha256": "b5dc2fdd76482719f06b3e78b85a50e58d777c948983e68b10a1a17e19b6e440",
     "modelPage": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231",
     "originalModel": "https://huggingface.co/hexgrad/Kokoro-82M",
     "voiceAsset": "https://unpkg.com/kokoro-js@1.2.1/voices/af_heart.bin",
@@ -663,16 +663,12 @@
     },
     {
       "path": "audio/tasks/base-op.ogg",
-      "text": "Check the Operation field. Choose New Body if needed.",
+      "text": "Scroll down in the Extrude panel to the Operation field. Choose New Body if needed.",
       "source": "steps.js · base-op · text",
-      "sha256": "43174c808d2a2233178d03d8d24f6884c6e9325fce66a48de3f8c848600ab8a7",
-      "seconds": 3.7,
+      "sha256": "c706e2078119a9d5f1a4e898dd764263a774fef2072b5c7e4b4619da1a1f7f34",
+      "seconds": 5.525,
       "chunks": 1,
-      "renderKey": "c9e336c6ad098195772e9b310a3e2a5aeba74066097c74c8560eb5b0f50d9726",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
+      "renderKey": "74a3fcba4d3912b70a212d1ee405e5c94e631c1f26cbaa9024d3779cda0ac939"
     },
     {
       "path": "audio/base-op.ogg",
@@ -1253,16 +1249,12 @@
     },
     {
       "path": "audio/tasks/cut-op.ogg",
-      "text": "Set Operation to Cut.",
+      "text": "Scroll down in the Extrude panel to the Operation field and set it to Cut.",
       "source": "steps.js · cut-op · text",
-      "sha256": "c9b12219a8c8ab8f23e868afb4098ad5ad0a71154e4145069e475af21b79fb93",
-      "seconds": 2.1,
+      "sha256": "9baef6d51c0b90ee03a143eb556b462a21c7a6d6d50f2869f075bb0a3dad1805",
+      "seconds": 4.925,
       "chunks": 1,
-      "renderKey": "b86cbc57de535a0c51fcc5e076333f462f1c8258efef4d03eef5246d4b794e2d",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
+      "renderKey": "0e32024515bdff6faaa78155906f90fe414186e46c8590cfaf88ba9fa8cb1708"
     },
     {
       "path": "audio/cut-op.ogg",

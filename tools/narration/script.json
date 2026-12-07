@@ -234,7 +234,7 @@
     },
     {
       "path": "audio/tasks/base-op.ogg",
-      "text": "Check the Operation field. Choose New Body if needed.",
+      "text": "Scroll down in the Extrude panel to the Operation field. Choose New Body if needed.",
       "source": "steps.js · base-op · text"
     },
     {
@@ -484,7 +484,7 @@
     },
     {
       "path": "audio/tasks/cut-op.ogg",
-      "text": "Set Operation to Cut.",
+      "text": "Scroll down in the Extrude panel to the Operation field and set it to Cut.",
       "source": "steps.js · cut-op · text"
     },
     {

@@ -64,7 +64,7 @@ task("open-extrude", "Open Extrude", "Find Extrude on the Solid toolbar and open
 task("square-profile", "Check the square profile", "Find Profiles in the Extrude panel. If it is empty, click inside the square. When Profiles lists one region, choose “One profile is selected” in the lesson.",
   "The selected region supplies the cross-section of the cube.", {input:"profiles"}, null, {button:"One profile is selected", test:"square-profile"});
 task("depth", "Set the depth", "Find Distance in the Extrude panel and set it to 30 mm. Choose “Check distance” in the lesson while the panel is still open.", "The square now extends thirty millimeters in the third direction.", {input:"distance"}, {input:"distance",value:"30 mm"}, {confirmBefore:"Check distance",verifyText:"Set Distance to 30 mm in the open Extrude panel."});
-task("base-op", "Choose New Body", "Check the Operation field. Choose New Body if needed.", "This first extrusion adds material and creates one body.", {input:"operation"}, null, {button:"New Body is selected"});
+task("base-op", "Choose New Body", "Scroll down in the Extrude panel to the Operation field. Choose New Body if needed.", "This first extrusion adds material and creates one body.", {input:"operation"}, null, {button:"New Body is selected"});
 task("make-cube", "Commit the cube", "Click OK in the Extrude panel.", "The result is one solid cube with thirty-millimeter edges.", {input:"distance"}, {command:"solid.extrude"}, {test:"cube",reviewPause:inspectResult});
 
 chapter = "Explore your part";
@@ -109,8 +109,12 @@ task("finish-circle", "Finish the circle sketch", "Click Finish Sketch. If the s
 chapter = "Cut the through-hole";
 task("open-cut", "Open the second Extrude", "Open Extrude for the circular profile. If its panel is already open, locate the Distance field and confirm in the lesson.", "The same Extrude tool can remove material when its operation is Cut.", {command:"solid.extrude"}, {started:"solid.extrude"});
 task("disk", "Select the disk", "If Profiles contains a selection, click the × beside Profiles to clear it. Click inside the circle, between its center and rim. Check that only the round disk is highlighted.", "Only material inside the circular boundary should be removed.", {input:"profiles"}, null, {button:"Only the disk is selected", test:"disk-profile"});
-task("cut-op", "Choose Cut", "Set Operation to Cut.", "Cut removes the selected profile from the existing solid.", {input:"operation"}, null, {button:"Cut is selected"});
+task("cut-op", "Choose Cut", "Scroll down in the Extrude panel to the Operation field and set it to Cut.", "Cut removes the selected profile from the existing solid.", {input:"operation"}, null, {button:"Cut is selected"});
 task("extent", "Cut all the way through", "Set Extent to All.", "All extends the cut through the full thickness of the cube.", {input:"extent"}, null, {button:"All is selected"});
 task("direction", "Check the cut direction", "Look at the preview. If the cut points away from the cube, use Flip to aim into the material.", "The preview should show one circular opening and material around it.", {input:"flip"}, null, {button:"The cut points inward"});
 task("commit-cut", "Make the through-hole", "Click OK.", "Your model has one solid body and a ten-millimeter hole through its side. The second extrusion removed material from the first.", {input:"operation"}, {command:"solid.extrude"}, {test:"cut",reviewPause:inspectResult});
 command("home", "Inspect the finished part", "Run Home view to inspect your finished cube.", "You built a part from two fully defined sketches. Orbit around it to see the hole open on both sides.", "view.home", {reviewPause:{duration:3000,navigation:true}});
+
+// Every panel field in this lesson is in the Extrude panel; the runtime names
+// it when a field has to be scrolled into view.
+steps.forEach(step => { if (step.target?.input) step.panel ??= "Extrude"; });

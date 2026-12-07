@@ -400,6 +400,7 @@
         // Keep the bottom-left feature icons visible while the learner reads the Timeline.
         await cad.startStep(step.timelineObservation ? {...guide,target:{view:true},done:{mode:"idle"}} : guide);
         if (step.watchBrowser) void watchBodyRow(token,guide.target.browser);
+        else if (guide.target?.input) void watchPanelField(step,token);
       }
       catch (err) {
         if (!step.workspaceFallback || !/selector|workspace/i.test(String(err))) throw err;
@@ -497,6 +498,25 @@
         return;
       }
       await pause(200);
+    }
+  }
+  // A panel field can be scrolled out of a tall panel (Operation, below
+  // Distance in Extrude). MITCAD then has nothing to highlight, so say how to
+  // reveal it, and clear the advice once the field is in view.
+  async function watchPanelField(step,token) {
+    const field = step.fieldLabel || step.target.input.replace(/[-_]/g," ").replace(/^./,c => c.toUpperCase());
+    const advice = step.revealText || "Scroll down in the " + (step.panel || "command") + " panel to show " + field + ".";
+    let hidden = 0;
+    while (revision === token && phase === "task") {
+      try {
+        const {guide} = await cad.state();
+        if (revision !== token || phase !== "task") return;
+        const shown = guide?.target?.width > 0 && guide.target.height > 0;
+        hidden = shown ? 0 : hidden + 1;
+        if (hidden === 2) status(advice);
+        else if (shown && el("status").textContent === advice) status("");
+      } catch { return; }
+      await pause(300);
     }
   }
   async function watchBodyRow(token,name) {
