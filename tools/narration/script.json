@@ -254,7 +254,7 @@
     },
     {
       "path": "audio/tasks/browser.ogg",
-      "text": "In the Browser on the left, click the body row for your cube beneath Bodies.",
+      "text": "In the Browser on the left, click the name Body 1 beneath Bodies. Click the name itself, not the eye icon beside it, which hides the cube.",
       "source": "steps.js · browser · text"
     },
     {

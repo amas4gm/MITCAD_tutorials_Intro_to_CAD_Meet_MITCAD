@@ -438,6 +438,7 @@
       if (course.panelRecovery) void course.panelRecovery.watchPanel(step.id,panelApi,() => token === revision && phase === "task",closedPanel);
       if (step.lostInput) void watchLostInput(step,token);
       if (step.keepsSelection && nativeCompletion) void watchKeptSelection(step,token);
+      if (nativeCompletion) void watchHiddenBodies(step,token);
       if (step.guardPick) {
         if (alreadySelected) status("Clear the previous selection in empty space, then select the highlighted kind of geometry.");
         void watchSketchPick(step,token,alreadySelected);
@@ -519,13 +520,40 @@
       await pause(300);
     }
   }
+  // The eye icon on a body's Browser row hides the body. MITCAD 0.83 lets
+  // that click through on a Browser-row step and whenever a sketch or panel
+  // is open, and a hidden body can't be picked or seen changing. So every
+  // action step watches for a body the learner hid and says how to show it.
+  async function hiddenBodies() {
+    try { return ((await cad.query({query:"bodies"})).bodies || []).filter(body => body.visible === false).map(body => body.name); }
+    catch { return null; } // Refused while the design computes: ask again.
+  }
+  function hiddenText(names,then) {
+    return "The eye icon beside " + names.join(", ") + " in the Browser hid " + (names.length > 1 ? "them" : "it") +
+      ". Click the eye again to show " + (names.length > 1 ? "them" : "it") + (then ? ", then " + then : "") + ".";
+  }
+  async function watchHiddenBodies(step,token) {
+    if (!cad.query || step.watchBrowser || step.allowHiddenBodies) return;
+    let shown = "";
+    while (revision === token && phase === "task") {
+      const names = await hiddenBodies();
+      if (revision !== token || phase !== "task") return;
+      if (names?.length) { shown = hiddenText(names); status(shown); }
+      else if (names && shown && el("status").textContent === shown) { status(""); shown = ""; }
+      await pause(700);
+    }
+  }
   async function watchBodyRow(token,name) {
     while (revision === token && phase === "task") {
       try {
         const {guide} = await cad.state();
         if (revision !== token || phase !== "task") return;
+        const names = cad.query ? await hiddenBodies() : null;
+        if (revision !== token || phase !== "task") return;
         const visible = guide?.target?.width > 0 && guide.target.height > 0;
-        status(visible ? "Select " + name + " in the Browser." : "Reveal " + name + " in the Browser: open its component and Bodies folder, or scroll the tree.");
+        status(names?.length ? hiddenText(names,"click the name " + name + " to select it") :
+          visible ? "Select " + name + " in the Browser: click its name, not the eye icon." :
+          "Reveal " + name + " in the Browser: open its component and Bodies folder, or scroll the tree.");
       } catch { return; }
       await pause(300);
     }

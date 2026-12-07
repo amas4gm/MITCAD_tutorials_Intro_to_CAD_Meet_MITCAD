@@ -68,7 +68,7 @@ task("base-op", "Choose New Body", "Scroll down in the Extrude panel to the Oper
 task("make-cube", "Commit the cube", "Click OK in the Extrude panel.", "The result is one solid cube with thirty-millimeter edges.", {input:"distance"}, {command:"solid.extrude"}, {test:"cube",reviewPause:inspectResult});
 
 chapter = "Explore your part";
-task("browser", "Select the cube in the Browser", "In the Browser on the left, click the cube’s body row beneath Bodies.",
+task("browser", "Select the cube in the Browser", "In the Browser on the left, click the name Body1 beneath Bodies. Click the name itself, not the eye icon beside it, which hides the cube.",
   "The Browser organizes what is in the design. One solid body represents the whole cube.", {browser:"Body1"}, {pick:"body"}, {place:"right"});
 task("timeline", "Read the Timeline", "Find the sketch and Extrude icons in the Timeline at the bottom left.", "The Timeline shows how the part was built, in order. The sketch came first and Extrude used it.", {timeline:true}, null, {place:"right",button:"I found both features"});
 for (const [action,title,review] of [

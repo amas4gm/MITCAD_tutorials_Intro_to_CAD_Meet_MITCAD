@@ -35,7 +35,7 @@
   },
   "provenance": {
     "script": "tools/narration/script.json",
-    "scriptSha256": "b5dc2fdd76482719f06b3e78b85a50e58d777c948983e68b10a1a17e19b6e440",
+    "scriptSha256": "94fa1f6d3abcf6c61eb74ffc1ed06fdb41c8eccc77ebad7695c670b96863f6af",
     "modelPage": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231",
     "originalModel": "https://huggingface.co/hexgrad/Kokoro-82M",
     "voiceAsset": "https://unpkg.com/kokoro-js@1.2.1/voices/af_heart.bin",
@@ -711,16 +711,12 @@
     },
     {
       "path": "audio/tasks/browser.ogg",
-      "text": "In the Browser on the left, click the body row for your cube beneath Bodies.",
+      "text": "In the Browser on the left, click the name Body 1 beneath Bodies. Click the name itself, not the eye icon beside it, which hides the cube.",
       "source": "steps.js · browser · text",
-      "sha256": "8a17e613e3660df00d8445e7fe878919d79be3efd619540c67c9623801dc99ae",
-      "seconds": 4.825,
+      "sha256": "69ac598a9847d2b58bb4c7a5a0a6b4bacb92ceadb9b3e3bc8811edf892d379fa",
+      "seconds": 9.325,
       "chunks": 1,
-      "renderKey": "1056cd3590719abd653b10044e674f6991c3b5de7f45bc7959d6035e17311147",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
+      "renderKey": "cc346e286c71d20b5b62cca079fbf3d4a79ad04e7ac1a9ec6775e3857ee41722"
     },
     {
       "path": "audio/browser.ogg",
