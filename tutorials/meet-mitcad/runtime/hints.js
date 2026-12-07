@@ -194,6 +194,15 @@ window.LessonHints = (() => {
       const nav = await read(cad, "navigation");
       const gestures = nav[device]?.[action] || [];
       const gesture = gestures.find(item => gestureWords(item));
+      // Without an orbit gesture (a touchpad in a mouse scheme), dragging the
+      // orientation cube still orbits, and a navigate step counts it.
+      if (!gesture && action === "orbit") {
+        const drag = device === "trackpad" ? "press the touchpad and drag with one finger" : "drag with the left mouse button held";
+        result.instruction = "Point at the orientation cube in the corner of the view, then " + drag + " to orbit the view.";
+        result.keys = [];
+        result.demo = demonstration(device, device === "trackpad" ? "drag" : "left", [], result.instruction, "drag", 1);
+        return result;
+      }
       if (!gesture) {
         result.unavailable = true;
         result.instruction = "MITCAD reports no " + action + " gesture for this " + (device === "trackpad" ? "touchpad" : "mouse") + " in the current navigation scheme.";
