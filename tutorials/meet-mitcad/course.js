@@ -54,7 +54,7 @@ window.TutorialCourse = (() => {
     }
     if (test === "sketch-tool-ended") {
       const state = await cad.state();
-      return state.mode === "sketch" && state.tool === "selection" ? "" : "Focus the sketch and press Esc until the tool ends. Keep the sketch open.";
+      return state.mode === "sketch" && state.tool === "selection" ? "" : "Focus the sketch and press Esc, or right-click, until the tool ends. Keep the sketch open.";
     }
     if (["rectangle","width","square"].includes(test)) return RectangleDimensions.check(test,query);
     if (test === "cube" || test === "cut") {

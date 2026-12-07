@@ -35,7 +35,7 @@
   },
   "provenance": {
     "script": "tools/narration/script.json",
-    "scriptSha256": "87d421267ee0a32ea5942b2b94bd76e47ea479738a501e36db67422f8be73325",
+    "scriptSha256": "9b78496cccd4ec5facb5aac7f728104cd81e92b53e017cd6ea258b239df8a537",
     "modelPage": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231",
     "originalModel": "https://huggingface.co/hexgrad/Kokoro-82M",
     "voiceAsset": "https://unpkg.com/kokoro-js@1.2.1/voices/af_heart.bin",
@@ -307,16 +307,12 @@
     },
     {
       "path": "audio/tasks/end-rectangle.ogg",
-      "text": "With the sketch focused, press Escape once. The four lines should stay on screen.",
+      "text": "With the sketch focused, press Escape once, or right-click, to put down the Rectangle tool. The four lines should stay on screen.",
       "source": "steps.js · end-rectangle · text",
-      "sha256": "53ccb75493ad61d6fb03e79fe1fa382b5b07d30804160d25bbc9af19ff94fda0",
-      "seconds": 5.375,
+      "sha256": "7c180cbad55024bd9440e5cfa8e0c7be124e064b3de30184339dea7b519508a5",
+      "seconds": 8.125,
       "chunks": 1,
-      "renderKey": "c6a1a5e722b16592719e6a936321af575b53d9647eef91db4a295c27ba7b04ee",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
+      "renderKey": "2e1c09e956e2e6c5ac6dd4fd16d48e942eee0bb50bc2c5213b67640654880092"
     },
     {
       "path": "audio/end-rectangle.ogg",
@@ -437,16 +433,12 @@
     },
     {
       "path": "audio/tasks/end-width.ogg",
-      "text": "With the sketch focused, press Escape once to end Sketch Dimension.",
+      "text": "With the sketch focused, press Escape once, or right-click, to end Sketch Dimension.",
       "source": "steps.js · end-width · text",
-      "sha256": "48411cf3674514b2204e6fb4c62e3b0e8dc2d572b247e7f61ad119f0141da738",
-      "seconds": 4.375,
+      "sha256": "d19f642a8acdfad4c1d116c0ff770452533a4a73b9e4a4026bfeacc7072bae88",
+      "seconds": 5.325,
       "chunks": 1,
-      "renderKey": "a8218e2d857ca60e16bd126a95a479f52440f8575ef9d56c22c599d1f4869022",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
+      "renderKey": "68fa832d39574134afed648401072ec780ad8ea7b041197aa2388f4b0de9888a"
     },
     {
       "path": "audio/end-width.ogg",
@@ -1023,16 +1015,12 @@
     },
     {
       "path": "audio/tasks/end-tool.ogg",
-      "text": "With the sketch focused, press Escape once to leave the circle tool.",
+      "text": "With the sketch focused, press Escape once, or right-click, to leave the circle tool.",
       "source": "steps.js · end-tool · text",
-      "sha256": "790acbd6eb967a8317b7a4ebba8adadbac8497eada157dcb38f9c3b1f724dafb",
-      "seconds": 4.3,
+      "sha256": "b0ff72fe8c20f94a16898d8bd5e08e657aab5fa1dcfda884458c29a26d7d9103",
+      "seconds": 5.375,
       "chunks": 1,
-      "renderKey": "ce55bdbd518b3e65499865b611bb791053a3fc6f27bb8c02bf0fd220430e9e24",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
+      "renderKey": "99de353712ddd2be6ddf8db93919e8a417170268ec052aa6b58f85581da22706"
     },
     {
       "path": "audio/end-tool.ogg",
@@ -1117,12 +1105,12 @@
     },
     {
       "path": "audio/tasks/end-diameter.ogg",
-      "text": "With the sketch focused, press Escape once to end Sketch Dimension.",
+      "text": "With the sketch focused, press Escape once, or right-click, to end Sketch Dimension.",
       "source": "steps.js · end-diameter · text",
-      "sha256": "fc844dd3b5d0e4d99c05996c59b21e720b9af3c3038f731b418dbba5b6c7bd0a",
-      "seconds": 4.35,
+      "sha256": "d19f642a8acdfad4c1d116c0ff770452533a4a73b9e4a4026bfeacc7072bae88",
+      "seconds": 5.325,
       "chunks": 1,
-      "renderKey": "db9835c66c3995eef1e60ac78a27c8a093831563424314cd86a370ee18039269"
+      "renderKey": "68fa832d39574134afed648401072ec780ad8ea7b041197aa2388f4b0de9888a"
     },
     {
       "path": "audio/end-diameter.ogg",

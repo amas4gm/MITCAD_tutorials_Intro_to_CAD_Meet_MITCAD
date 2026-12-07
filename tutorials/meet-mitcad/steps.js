@@ -35,7 +35,7 @@ task("corner", "Anchor the first corner", "Click where the sketch axes cross. Wa
   "The first corner is tied to the origin. It will stay there when you change the dimensions.", {view:true}, {point:"origin"});
 task("opposite-corner", "Place the opposite corner", "Click in empty space above and to the right of the origin. Make the rectangle visibly wider than it is tall. An approximate size is fine.",
   "Four connected lines enclose a flat region. You’ll set its exact size with dimensions.", {view:true}, {point:["grid","free"]}, {test:"rectangle"});
-task("end-rectangle", "Put down the Rectangle tool", "With the sketch focused, press Esc once. The four lines should stay on screen.",
+task("end-rectangle", "Put down the Rectangle tool", "With the sketch focused, press Esc once, or right-click, to put down the Rectangle tool. The four lines should stay on screen.",
   "The rectangle stays in the sketch. You can now select an individual side.", {view:true}, null, {keys:["Esc"],button:"Rectangle tool ended"});
 task("width-edge", "Select the horizontal side", "Click the middle of the top horizontal line, away from its corners. Look for the line running parallel to the X axis.",
   "The selected horizontal line spans the width of the rectangle.", {view:"sketch_curve"}, {pick:"sketch_curve"});
@@ -45,7 +45,7 @@ task("width-label", "Place the width label", "Click in empty space just above th
   "The box contains the current length of the horizontal side. You can replace that length with an exact measurement.", {view:true}, null, {button:"I see the width box"});
 check("width", "Give the rectangle a 30 mm width", "In the width box, replace the current value with 30 mm and press Enter.",
   "The horizontal side now has a driving dimension of thirty millimeters.", {view:true}, "width", {keys:["Enter"],button:"Check width"});
-task("end-width", "Put down the Dimension tool", "With the sketch focused, press Esc once to end Sketch Dimension.",
+task("end-width", "Put down the Dimension tool", "With the sketch focused, press Esc once, or right-click, to end Sketch Dimension.",
   "The width is recorded. You can now select a different side to set the height.", {view:true}, null, {keys:["Esc"],button:"Dimension tool ended"});
 task("height-edge", "Select the vertical side", "Click the middle of the right vertical line, away from its corners. Look for the line running parallel to the Y axis.",
   "The selected vertical line spans the height of the rectangle.", {view:"sketch_curve"}, {pick:"sketch_curve"});
@@ -94,12 +94,12 @@ task("center", "Place the circle center", "Click near the middle of the face. Le
   {lostInput:circleEnded});
 task("rim", "Draw the circle", "Move the pointer a little away from the center, then click on the face. Any size that stays inside the face is fine.", "The circle is drawn. Next you will give it an exact diameter.", {view:true}, {point:circlePoint},
   {test:"circle-drawn", lostInput:circleEnded});
-task("end-tool", "End the circle tool", "With the sketch focused, press Esc once to leave the circle tool.", "The circle stays in the sketch. You can now select it to set its size.", {view:true}, null, {keys:["Esc"],button:"Circle tool ended"});
+task("end-tool", "End the circle tool", "With the sketch focused, press Esc once, or right-click, to leave the circle tool.", "The circle stays in the sketch. You can now select it to set its size.", {view:true}, null, {keys:["Esc"],button:"Circle tool ended"});
 task("circle-edge", "Select the circle", "Click the circle’s outline, away from its center.", "The selected circle is what the dimension will measure.", {view:"sketch_curve"}, {pick:"sketch_curve"});
 command("diameter-tool", "Start a dimension for the diameter", "With the circle selected, choose Sketch Dimension.", "For a circle, Sketch Dimension measures the diameter: the distance across through the center.", "sketch.dimension");
 task("diameter-label", "Place the diameter label", "Click in empty space just outside the circle. A box opens where you clicked.", "The box contains the circle’s current diameter. You can replace it with an exact measurement.", {view:true}, null, {button:"I see the diameter box"});
 check("diameter", "Give the circle a 10 mm diameter", "In the diameter box, replace the current value with 10 mm and press Enter.", "The circle now has a driving diameter of ten millimeters. The radius is half that distance.", {view:true}, "diameter", {keys:["Enter"],button:"Check diameter"});
-task("end-diameter", "Put down the Dimension tool", "With the sketch focused, press Esc once to end Sketch Dimension.", "The diameter is recorded. You can now select the circle’s center point to fix its position.", {view:true}, null, {keys:["Esc"],button:"Dimension tool ended"});
+task("end-diameter", "Put down the Dimension tool", "With the sketch focused, press Esc once, or right-click, to end Sketch Dimension.", "The diameter is recorded. You can now select the circle’s center point to fix its position.", {view:true}, null, {keys:["Esc"],button:"Dimension tool ended"});
 task("select-center", "Select the center point", "Click the point in the middle of the circle.", "Fixing just the center keeps its location steady while the diameter continues to control size.", {view:"sketch_point"}, {pick:"sketch_point"});
 command("fix-center", "Fix the center", "If the center can move, choose Fix/Unfix with only the center point selected. If it is already constrained, locate the point and choose “Center is constrained” in the lesson.", "The sketch is fully defined. Both the circle’s size and its location are constrained.", "sketch.constraint.fix", {test:"circle"});
 task("finish-circle", "Finish the circle sketch", "Click Finish Sketch. If the sketch is already closed, find the finished profile in the viewport and confirm in the lesson.", "The circular region is ready to become a hole.", {command:"sketch.finish"}, {mode:"idle"}, {reviewPause:inspectResult});

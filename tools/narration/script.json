@@ -94,7 +94,7 @@
     },
     {
       "path": "audio/tasks/end-rectangle.ogg",
-      "text": "With the sketch focused, press Escape once. The four lines should stay on screen.",
+      "text": "With the sketch focused, press Escape once, or right-click, to put down the Rectangle tool. The four lines should stay on screen.",
       "source": "steps.js · end-rectangle · text"
     },
     {
@@ -144,7 +144,7 @@
     },
     {
       "path": "audio/tasks/end-width.ogg",
-      "text": "With the sketch focused, press Escape once to end Sketch Dimension.",
+      "text": "With the sketch focused, press Escape once, or right-click, to end Sketch Dimension.",
       "source": "steps.js · end-width · text"
     },
     {
@@ -374,7 +374,7 @@
     },
     {
       "path": "audio/tasks/end-tool.ogg",
-      "text": "With the sketch focused, press Escape once to leave the circle tool.",
+      "text": "With the sketch focused, press Escape once, or right-click, to leave the circle tool.",
       "source": "steps.js · end-tool · text"
     },
     {
@@ -424,7 +424,7 @@
     },
     {
       "path": "audio/tasks/end-diameter.ogg",
-      "text": "With the sketch focused, press Escape once to end Sketch Dimension.",
+      "text": "With the sketch focused, press Escape once, or right-click, to end Sketch Dimension.",
       "source": "steps.js · end-diameter · text"
     },
     {
