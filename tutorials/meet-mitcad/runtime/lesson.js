@@ -129,18 +129,6 @@
   }
   // The sketch stays in "sketch" mode both before and after Esc. A completed
   // native hold blocks new drawing clicks while letting MITCAD handle Esc.
-  async function keepSketchHold(step, token) {
-    const state = await cad.state();
-    if (state.mode !== "sketch") throw new Error("The sketch is closed. Restart this section to return to it.");
-    if (token !== revision) return;
-    if (state.guide?.holding) {
-      pendingStep = state.guide.step.id;
-    } else {
-      pendingStep = "hold-"+step.id;
-      await cad.startStep({id:pendingStep,text:step.text,target:{view:true},done:{mode:"sketch"},hold:true,navigation:false});
-    }
-    nativeCompletion = true;
-  }
   async function watchSketchPick(step, token, previouslySelected) {
     let clearFirst = previouslySelected;
     while (token === revision && phase === "task") {
@@ -372,19 +360,13 @@
       const help = await LessonHints.prepare(cad,step,device);
       if (token !== revision) return;
       if (step.exitSketchTool) {
-        // Keep the previous step's post-completion filter installed. Starting
-        // an ordinary view guide here would re-enable the current sketch tool.
-        await keepSketchHold(step,token);
+        // Done when no tool is on, however the learner ends it: Esc, a
+        // right-click, or the tool already off as the step starts. Waiting
+        // for the Esc key alone left a right-click stuck.
+        const {mode} = await cad.state();
         if (token !== revision) return;
-        drawInstruction(help.instruction,help.keys);
-        setDemo(help.demo); // Offered on demand only; the held tool keeps its own cue.
-        phase = "task";
-        el("confirm").textContent = step.button;
-        el("confirm").hidden = false;
-        recovery.hidden = !course.restart;
-        narrate(step,false);
-        console.log("mitcad:tutorial:ready " + step.id);
-        return;
+        if (mode !== "sketch") { retry("The sketch has closed. Restart this section to return to it.",false); return; }
+        step = {...step,done:{tool_entered:"selection"}};
       }
       // A typed dimension may have been committed with Enter during the previous guide.
       if (step.alreadyValidText && !(await check(step.test))) {
@@ -506,11 +488,9 @@
     }
     if (phase !== "task" || event.step !== pendingStep) return;
     const step = steps[index];
-    if (step.exitSketchTool) {
-      if (event.event === "held" || event.event === "refused") {
-        status("That input was held. With the sketch focused, press Esc to put down the tool.");
-        correction();
-      }
+    if (step.exitSketchTool && (event.event === "held" || event.event === "refused")) {
+      status("That input was held. Put down the tool: press Esc in the sketch, or right-click there.");
+      correction();
       return;
     }
     if (step.guardPick && ["mismatch","step_done"].includes(event.event)) {

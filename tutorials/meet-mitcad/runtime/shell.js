@@ -23,8 +23,8 @@
       <span id="audio-status" role="status"></span>
     </div>
     <div id="device-switch" class="device-switch" role="group" aria-label="Show inputs for" hidden>
-      <button id="use-mouse" type="button" aria-pressed="false" aria-label="Mouse" title="Mouse"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="5.5"/><path d="M12 2.5V10M6.5 10H17.5M12 5.5V7.5"/></svg></button>
-      <button id="use-trackpad" type="button" aria-pressed="false" aria-label="Touchpad" title="Touchpad"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3.5"/><path d="M2.5 14.5H21.5M12 14.5V20"/></svg></button>
+      <button id="use-mouse" type="button" aria-pressed="false" aria-label="Mouse" data-hint="Show the steps for a mouse"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="5.5"/><path d="M12 2.5V10M6.5 10H17.5M12 5.5V7.5"/></svg></button>
+      <button id="use-trackpad" type="button" aria-pressed="false" aria-label="Touchpad" data-hint="Show the steps for a touchpad"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3.5"/><path d="M2.5 14.5H21.5M12 14.5V20"/></svg></button>
     </div>
     <label class="sound-control"><input id="sound" type="checkbox" checked> Sound</label>
   </header>

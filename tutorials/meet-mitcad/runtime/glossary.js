@@ -105,18 +105,25 @@ window.LessonGlossary = (() => {
     return entries.filter(entry => terms.has(entry.term)).sort((a, b) => a.term.localeCompare(b.term, undefined, {sensitivity:"base"}));
   }
 
-  // One shared tooltip. Hover and focus show it; a click or tap pins it until
-  // the next click elsewhere or Esc. Moving onto the tooltip keeps it open.
+  // One shared tooltip for glossary words and for icon-only controls, which
+  // carry their hint in data-hint. Hover and focus show it; a click or tap
+  // pins a word's entry until the next click elsewhere or Esc. Moving onto
+  // the tooltip keeps it open.
   let pinned = null, hideTimer = 0;
   const tip = () => document.getElementById("glossary-tip");
-  const termAt = target => target?.closest?.(".term");
+  const termAt = target => target?.closest?.(".term, [data-hint]");
+  const isWord = element => element?.classList?.contains("term");
   function show(term) {
-    const box = tip(), entry = byTerm.get(term?.getAttribute("data-term")?.toLowerCase());
-    if (!box || !entry) return;
+    const box = tip(), hint = term?.getAttribute("data-hint");
+    const entry = hint ? null : byTerm.get(term?.getAttribute("data-term")?.toLowerCase());
+    if (!box || (!hint && !entry)) return;
     clearTimeout(hideTimer);
-    const name = document.createElement("strong");
-    name.textContent = entry.term;
-    box.replaceChildren(name, " " + entry.definition);
+    if (hint) box.replaceChildren(hint);
+    else {
+      const name = document.createElement("strong");
+      name.textContent = entry.term;
+      box.replaceChildren(name, " " + entry.definition);
+    }
     box.hidden = false;
     const rect = term.getBoundingClientRect(), width = box.offsetWidth, height = box.offsetHeight;
     const below = rect.bottom + 6 + height <= window.innerHeight;
@@ -141,12 +148,12 @@ window.LessonGlossary = (() => {
     document.addEventListener("focusout", event => { if (termAt(event.target) && pinned !== event.target) hide(false); });
     document.addEventListener("click", event => {
       const term = termAt(event.target);
-      if (term && pinned !== term) { pinned = term; show(term); }
+      if (term && isWord(term) && pinned !== term) { pinned = term; show(term); }
       else if (!event.target?.closest?.("#glossary-tip")) { pinned = null; hide(false); }
     });
     document.addEventListener("keydown", event => {
       if (event.key === "Escape" && tip() && !tip().hidden) { pinned = null; hide(false); }
-      else if ((event.key === "Enter" || event.key === " ") && termAt(event.target)) {
+      else if ((event.key === "Enter" || event.key === " ") && isWord(termAt(event.target))) {
         event.preventDefault();
         pinned = pinned === event.target ? null : event.target;
         if (pinned) show(pinned); else hide(false);
