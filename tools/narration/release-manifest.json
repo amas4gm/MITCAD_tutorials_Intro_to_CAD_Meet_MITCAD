@@ -35,7 +35,7 @@
   },
   "provenance": {
     "script": "tools/narration/script.json",
-    "scriptSha256": "94fa1f6d3abcf6c61eb74ffc1ed06fdb41c8eccc77ebad7695c670b96863f6af",
+    "scriptSha256": "fed2076538880afdcff5804655c55f49d7722aa56f021f2d37e30f8b75bf07bf",
     "modelPage": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231",
     "originalModel": "https://huggingface.co/hexgrad/Kokoro-82M",
     "voiceAsset": "https://unpkg.com/kokoro-js@1.2.1/voices/af_heart.bin",
@@ -1106,64 +1106,120 @@
     },
     {
       "path": "audio/end-diameter.ogg",
-      "text": "The diameter is recorded. You can now select the circle’s center point to fix its position.",
+      "text": "The diameter is recorded. Next you will place the circle’s center by measuring from two edges of the face.",
       "source": "steps.js · end-diameter · review",
-      "sha256": "7496d6e7bb31afa70953455b23f414bc34fdb468cecc85af21b7cd06f81a5a66",
-      "seconds": 6.05,
+      "sha256": "1b06dae23351cbaa77d201213a832643486ab648b7c985a8b83ad8b42c17f321",
+      "seconds": 6.8,
       "chunks": 1,
-      "renderKey": "8b54f77628fccab22c6598f8de01d5baa1d87f1585d79459e25ce1fe83e266f5"
+      "renderKey": "3558cb935b353227d10342714bc5942dc2ce47acb977090fcc5838d7c19c8e6d"
     },
     {
-      "path": "audio/tasks/select-center.ogg",
-      "text": "Click the point in the middle of the circle.",
-      "source": "steps.js · select-center · text",
-      "sha256": "a0123ba625e33a9d797ebb531c3379d5f21ae9eee771cf953523dc990a6d899f",
-      "seconds": 2.75,
+      "path": "audio/tasks/center-x-tool.ogg",
+      "text": "Choose Sketch Dimension again. Nothing needs to be selected first.",
+      "source": "steps.js · center-x-tool · text",
+      "sha256": "b99a5ddd680ec207999a8f8b18a8fc871bf993512deb0471cdd18eabd2795c37",
+      "seconds": 4.45,
       "chunks": 1,
-      "renderKey": "ac70060820215fae65daf1259a57e5d4d5d57dd344efd5daa41f21702f3c9442",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
+      "renderKey": "65c5732aee4b6858f05d8c9bbd3203e00931148f29ac24b963b7735deb33c945"
     },
     {
-      "path": "audio/select-center.ogg",
-      "text": "Fixing just the center keeps its location steady while the diameter continues to control size.",
-      "source": "steps.js · select-center · review",
-      "sha256": "8d6eb473b13a0508b23a9b261a382aa68c9d9e4dd18dcfbfafda38556048ab35",
+      "path": "audio/center-x-tool.ogg",
+      "text": "Sketch Dimension can also measure from an edge of the cube to a point in your sketch.",
+      "source": "steps.js · center-x-tool · review",
+      "sha256": "6e2578d34570b5c14946b7d510177339a87750e6e0b2ff6223577f694699787a",
+      "seconds": 5.3,
+      "chunks": 1,
+      "renderKey": "a63cc69f8e11bb0c245128e5be976338d1fd122e1665516753b8d7de1c53e0b9"
+    },
+    {
+      "path": "audio/tasks/center-x-picks.ogg",
+      "text": "Click the circle’s center point, then the left edge of the face. Then click in empty space below the face to place the label. A box opens where you clicked.",
+      "source": "steps.js · center-x-picks · text",
+      "sha256": "28e9bc030c43ea8b7ea0e0b2e908ac34363d2ae8e97a4268c92edda8000947e2",
+      "seconds": 9.975,
+      "chunks": 1,
+      "renderKey": "167a1e73c974c4db006457c04a43ce7ad14efba127d2ce7a9e6a847cceb73408"
+    },
+    {
+      "path": "audio/center-x-picks.ogg",
+      "text": "The box shows how far the center is from the left edge.",
+      "source": "steps.js · center-x-picks · review",
+      "sha256": "48d411b1c46071a0089eb70718bf9241ff7e1b71787e1ec1cc3c52e14a39df1b",
+      "seconds": 3.3,
+      "chunks": 1,
+      "renderKey": "7b46cb645cd4611786080ad56b3fd8acfb2a40a965e22eed97e6ce0380772496"
+    },
+    {
+      "path": "audio/tasks/center-x.ogg",
+      "text": "In the distance box, replace the current value with fifteen millimeters and press Enter.",
+      "source": "steps.js · center-x · text",
+      "sha256": "0abd71e08b0f974f7756e5b30c14d029cefe7ee0461682ae0b5d055e07497552",
+      "seconds": 5.55,
+      "chunks": 1,
+      "renderKey": "ec0d61a66f33d509950fca6b8f83a3d26309084f5698f0897207ff24c63c8acc"
+    },
+    {
+      "path": "audio/center-x.ogg",
+      "text": "The center is now fifteen millimeters from the left edge: halfway across the thirty millimeter face.",
+      "source": "steps.js · center-x · review",
+      "sha256": "40437a15627bcfe7494c23c3fce25fe4c42b28bfdf68f05c28faaccb0efcdee0",
       "seconds": 6.225,
       "chunks": 1,
-      "renderKey": "d4a745eeef00eeef5912d0cc8e919c13e34d8687566740dd1694258db9e5ae9e",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
+      "renderKey": "341a817f1b1b86d079f7fe52904e2f943d228676ea1c17328d5411505eff9dd0"
     },
     {
-      "path": "audio/tasks/fix-center.ogg",
-      "text": "If the center can move, choose Fix or Unfix with only the center point selected. If it is already constrained, locate the point and choose “Center is constrained” in the lesson.",
-      "source": "steps.js · fix-center · text",
-      "sha256": "043314b0e6001018de8527c3ad833534e6512c1b167ca221d102c98b20207154",
-      "seconds": 11.325,
+      "path": "audio/tasks/center-y-picks.ogg",
+      "text": "Still in Sketch Dimension, click the center point again, then the bottom edge of the face. Then click in empty space to the left of the face to place the label.",
+      "source": "steps.js · center-y-picks · text",
+      "sha256": "9b179864f0f31b3c3a168891638107d5ee6783a3b2d8a9d390cdddfa9a4cbdec",
+      "seconds": 9.875,
       "chunks": 1,
-      "renderKey": "df3cb6d8a51541d56488224f2683369b7a623bf2a2d11520f0d6aadcc88b718d",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
+      "renderKey": "f8f38ba8fcc3277ce8ab7b866d97ef49956b5c3ceab742a50f732136a30963d9"
     },
     {
-      "path": "audio/fix-center.ogg",
-      "text": "The sketch is fully defined. Both the circle’s size and its location are constrained.",
-      "source": "steps.js · fix-center · review",
-      "sha256": "1302e732e0251d9213b14f54ca32102cd361cd8ce5868cb9763bf3b6f95eba40",
-      "seconds": 5.75,
+      "path": "audio/center-y-picks.ogg",
+      "text": "This box shows how far the center is from the bottom edge.",
+      "source": "steps.js · center-y-picks · review",
+      "sha256": "7ab379f215edd51ffb119ae2d16b605e4c3b1d2f684790907058d7d89999311f",
+      "seconds": 3.55,
       "chunks": 1,
-      "renderKey": "710f6b3d7fe3cd264dcdde944362fa8a3b675f2977491ff7cc9f9cf0135dfc5d",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
+      "renderKey": "1ab0d14fc8c7efcb37ebc138496a31fe211d18e668e52db55ea841ae3d7184be"
+    },
+    {
+      "path": "audio/tasks/center-y.ogg",
+      "text": "In the distance box, replace the current value with fifteen millimeters and press Enter.",
+      "source": "steps.js · center-y · text",
+      "sha256": "0abd71e08b0f974f7756e5b30c14d029cefe7ee0461682ae0b5d055e07497552",
+      "seconds": 5.55,
+      "chunks": 1,
+      "renderKey": "ec0d61a66f33d509950fca6b8f83a3d26309084f5698f0897207ff24c63c8acc"
+    },
+    {
+      "path": "audio/center-y.ogg",
+      "text": "The center is fifteen millimeters from two edges, so it sits in the middle of the face. With its diameter, the circle is fully defined.",
+      "source": "steps.js · center-y · review",
+      "sha256": "9c42a091af5594925069aaeae7b2eaafb0bd729c4368928c2d83054c1d1b182e",
+      "seconds": 8.575,
+      "chunks": 1,
+      "renderKey": "b604d542d723fe1a10acb26363e483de8cc8b45aaef982f013fb4c3f6153ddb6"
+    },
+    {
+      "path": "audio/tasks/end-center.ogg",
+      "text": "With the sketch focused, press Escape once, or right-click, to end Sketch Dimension.",
+      "source": "steps.js · end-center · text",
+      "sha256": "d19f642a8acdfad4c1d116c0ff770452533a4a73b9e4a4026bfeacc7072bae88",
+      "seconds": 5.325,
+      "chunks": 1,
+      "renderKey": "68fa832d39574134afed648401072ec780ad8ea7b041197aa2388f4b0de9888a"
+    },
+    {
+      "path": "audio/end-center.ogg",
+      "text": "The circle is centered on the face and can’t move.",
+      "source": "steps.js · end-center · review",
+      "sha256": "31b2f2fb7b2d62a92442760ef069f8780357c1122bb751d0933fc99317ee4af6",
+      "seconds": 3.3,
+      "chunks": 1,
+      "renderKey": "d25d978415931221b06058081632cfbdf97a61c2aaf6bd4564b2525a2f7d92f6"
     },
     {
       "path": "audio/tasks/finish-circle.ogg",
@@ -1190,6 +1246,24 @@
         "node": "v24.22.3",
         "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
       }
+    },
+    {
+      "path": "audio/tasks/cut-view.ogg",
+      "text": "Run Home view so you can see the cube at an angle while you cut.",
+      "source": "steps.js · cut-view · text",
+      "sha256": "46c55f51db04e6ad95c8894447f4784e576b148c15076f0d63d1d0e51ec7a7e7",
+      "seconds": 4.05,
+      "chunks": 1,
+      "renderKey": "1a22bb5329a45cca46034f90af2daf87c50314e870b864ad9f77c407faae047f"
+    },
+    {
+      "path": "audio/cut-view.ogg",
+      "text": "From this angle you can watch the cut go into the cube.",
+      "source": "steps.js · cut-view · review",
+      "sha256": "a9fd46d1fb4da7264fd73b9dcb2a6c1d25270e3e54a06675807e30b5e80c1ddb",
+      "seconds": 3.55,
+      "chunks": 1,
+      "renderKey": "d11e4e9bc7c514c2b350ecb043c8364990bfd582d222f21afee2dc477d2d5088"
     },
     {
       "path": "audio/tasks/open-cut.ogg",

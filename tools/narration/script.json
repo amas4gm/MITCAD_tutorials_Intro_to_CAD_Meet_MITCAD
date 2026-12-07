@@ -1,7 +1,15 @@
 {
   "clips": [
-    {"path":"retry.ogg","text":"Oops, that action didn’t follow the instructions. Try again.","source":"runtime/lesson.js · incorrect action"},
-    {"path":"undo.ogg","text":"Oops, that action didn’t follow the instructions. Use Undo to try again.","source":"runtime/lesson.js · guided Undo"},
+    {
+      "path": "retry.ogg",
+      "text": "Oops, that action didn’t follow the instructions. Try again.",
+      "source": "runtime/lesson.js · incorrect action"
+    },
+    {
+      "path": "undo.ogg",
+      "text": "Oops, that action didn’t follow the instructions. Use Undo to try again.",
+      "source": "runtime/lesson.js · guided Undo"
+    },
     {
       "path": "welcome.ogg",
       "text": "Welcome to Meet M I T Cad. You’ll learn to move around the design, draw and constrain a square, and extrude it into a cube. Then you’ll sketch a circle on a side face and cut a hole through the cube. Follow the highlighted controls and check the result after each step.",
@@ -429,28 +437,68 @@
     },
     {
       "path": "audio/end-diameter.ogg",
-      "text": "The diameter is recorded. You can now select the circle’s center point to fix its position.",
+      "text": "The diameter is recorded. Next you will place the circle’s center by measuring from two edges of the face.",
       "source": "steps.js · end-diameter · review"
     },
     {
-      "path": "audio/tasks/select-center.ogg",
-      "text": "Click the point in the middle of the circle.",
-      "source": "steps.js · select-center · text"
+      "path": "audio/tasks/center-x-tool.ogg",
+      "text": "Choose Sketch Dimension again. Nothing needs to be selected first.",
+      "source": "steps.js · center-x-tool · text"
     },
     {
-      "path": "audio/select-center.ogg",
-      "text": "Fixing just the center keeps its location steady while the diameter continues to control size.",
-      "source": "steps.js · select-center · review"
+      "path": "audio/center-x-tool.ogg",
+      "text": "Sketch Dimension can also measure from an edge of the cube to a point in your sketch.",
+      "source": "steps.js · center-x-tool · review"
     },
     {
-      "path": "audio/tasks/fix-center.ogg",
-      "text": "If the center can move, choose Fix or Unfix with only the center point selected. If it is already constrained, locate the point and choose “Center is constrained” in the lesson.",
-      "source": "steps.js · fix-center · text"
+      "path": "audio/tasks/center-x-picks.ogg",
+      "text": "Click the circle’s center point, then the left edge of the face. Then click in empty space below the face to place the label. A box opens where you clicked.",
+      "source": "steps.js · center-x-picks · text"
     },
     {
-      "path": "audio/fix-center.ogg",
-      "text": "The sketch is fully defined. Both the circle’s size and its location are constrained.",
-      "source": "steps.js · fix-center · review"
+      "path": "audio/center-x-picks.ogg",
+      "text": "The box shows how far the center is from the left edge.",
+      "source": "steps.js · center-x-picks · review"
+    },
+    {
+      "path": "audio/tasks/center-x.ogg",
+      "text": "In the distance box, replace the current value with fifteen millimeters and press Enter.",
+      "source": "steps.js · center-x · text"
+    },
+    {
+      "path": "audio/center-x.ogg",
+      "text": "The center is now fifteen millimeters from the left edge: halfway across the thirty millimeter face.",
+      "source": "steps.js · center-x · review"
+    },
+    {
+      "path": "audio/tasks/center-y-picks.ogg",
+      "text": "Still in Sketch Dimension, click the center point again, then the bottom edge of the face. Then click in empty space to the left of the face to place the label.",
+      "source": "steps.js · center-y-picks · text"
+    },
+    {
+      "path": "audio/center-y-picks.ogg",
+      "text": "This box shows how far the center is from the bottom edge.",
+      "source": "steps.js · center-y-picks · review"
+    },
+    {
+      "path": "audio/tasks/center-y.ogg",
+      "text": "In the distance box, replace the current value with fifteen millimeters and press Enter.",
+      "source": "steps.js · center-y · text"
+    },
+    {
+      "path": "audio/center-y.ogg",
+      "text": "The center is fifteen millimeters from two edges, so it sits in the middle of the face. With its diameter, the circle is fully defined.",
+      "source": "steps.js · center-y · review"
+    },
+    {
+      "path": "audio/tasks/end-center.ogg",
+      "text": "With the sketch focused, press Escape once, or right-click, to end Sketch Dimension.",
+      "source": "steps.js · end-center · text"
+    },
+    {
+      "path": "audio/end-center.ogg",
+      "text": "The circle is centered on the face and can’t move.",
+      "source": "steps.js · end-center · review"
     },
     {
       "path": "audio/tasks/finish-circle.ogg",
@@ -461,6 +509,16 @@
       "path": "audio/finish-circle.ogg",
       "text": "The circular region is ready to become a hole.",
       "source": "steps.js · finish-circle · review"
+    },
+    {
+      "path": "audio/tasks/cut-view.ogg",
+      "text": "Run Home view so you can see the cube at an angle while you cut.",
+      "source": "steps.js · cut-view · text"
+    },
+    {
+      "path": "audio/cut-view.ogg",
+      "text": "From this angle you can watch the cut go into the cube.",
+      "source": "steps.js · cut-view · review"
     },
     {
       "path": "audio/tasks/open-cut.ogg",

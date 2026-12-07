@@ -8,22 +8,14 @@ window.TutorialCourse = (() => {
   const sketchPicks = {
     "width-edge": {kind:"curve", axis:1, label:"the top horizontal line"},
     "height-edge": {kind:"curve", axis:0, label:"the right vertical line"},
-    "circle-edge": {kind:"curve", circle:true, label:"the circle"},
-    "select-center": {kind:"point", label:"the circle’s center point"}
+    "circle-edge": {kind:"curve", circle:true, label:"the circle"}
   };
-  const samePoint = (a,b) => a?.length === 2 && b?.length === 2 && a.every((v,i) => near(v,b[i],1e-6));
   function sketchReference(sketch, pick) {
     const entities = sketch.entities ?? [];
     if (!sketch.uid || !sketch.open) return null;
     if (pick.circle) {
       const circles = entities.filter(e => e.type === "circle" && !e.construction);
       return circles.length === 1 && circles[0].id ? {sketch:sketch.uid,curve:circles[0].id} : null;
-    }
-    if (pick.kind === "point") {
-      const circles = entities.filter(e => e.type === "circle" && !e.construction);
-      if (circles.length !== 1) return null;
-      const points = entities.filter(e => e.type === "point" && samePoint(e.at,circles[0].geometry?.center));
-      return points.length === 1 && points[0].id ? {sketch:sketch.uid,point:points[0].id} : null;
     }
     const axis = pick.axis;
     const lines = entities.filter(e => e.type === "line" && !e.construction &&
@@ -95,6 +87,13 @@ window.TutorialCourse = (() => {
       return "Check for one diameter-10 circle completely inside the face.";
     }
     if (!s.solved || s.error) return "The sketch solver reports a problem.";
+    // The face's sketch origin is a corner of the 30 mm face, so its middle
+    // is 15 mm from it along both sketch axes.
+    const center = (s.entities ?? []).find(e => e.type === "circle" && !e.construction)?.geometry?.center ?? [];
+    const placed = center.map(v => near(Math.abs(v),15,.01));
+    if (test === "center-x") return drives(15).length && placed.some(Boolean) ? "" :
+      "Measure from the circle’s center point to the left edge of the face, and enter 15 mm.";
+    if (!placed.every(Boolean) || placed.length !== 2) return "Put the circle’s center 15 mm from the left edge and 15 mm from the bottom edge of the face.";
     if (test !== "diameter" && !s.fully_constrained) return "The sketch can still move (" + s.dof + " degrees of freedom).";
     return "";
   }
@@ -123,7 +122,7 @@ window.TutorialCourse = (() => {
   async function resume(state,api) {
     const {check} = api;
     const saved = state.progress;
-    if (saved?.state === "in_progress" && [41,49,steps.length].includes(saved.steps) && saved.step > 1) {
+    if (saved?.state === "in_progress" && [41,49,53,steps.length].includes(saved.steps) && saved.step > 1) {
       let n = saved.step-1;
       // 0.2.0 taught in-tool rectangle dimensions at positions 9–11.
       if (saved.steps === 41 && n >= 8) n = n < 11 ? indexOf("start-square") : n - 11 + indexOf("finish-square");
@@ -162,13 +161,14 @@ window.TutorialCourse = (() => {
       }
     }},
     "make-cube":{commitsPanel:true}, "commit-cut":{commitsPanel:true},
-    diameter:{pollTest:true}, "end-diameter":{exitSketchTool:true}
+    diameter:{pollTest:true}, "end-diameter":{exitSketchTool:true},
+    "center-x":{pollTest:true}, "center-y":{pollTest:true}, "end-center":{exitSketchTool:true}
   };
   const drawingTools = {
     rectangle:"sketch.rectangle", circle:"sketch.circle",
-    "width-tool":"sketch.dimension", "height-tool":"sketch.dimension", "diameter-tool":"sketch.dimension"
+    "width-tool":"sketch.dimension", "height-tool":"sketch.dimension", "diameter-tool":"sketch.dimension", "center-x-tool":"sketch.dimension"
   };
-  const toolExitSteps = new Set(["end-rectangle","end-width","end-tool","end-diameter"]);
+  const toolExitSteps = new Set(["end-rectangle","end-width","end-tool","end-diameter","end-center"]);
   async function prepareStep(step,{query,check,cad}) {
     if (drawingTools[step.id]) return {...step,done:{tool_entered:drawingTools[step.id]}};
     if (sketchPicks[step.id]) {
@@ -180,8 +180,6 @@ window.TutorialCourse = (() => {
       if (!entity) throw new Error("Could not identify " + pick.label + ". Restart this section if its geometry changed.");
       return {...step,target:{entity},done:{pick:entity}};
     }
-    if (step.id === "fix-center" && !(await check("circle")))
-      return {...step,target:{view:"sketch_point"},done:null,button:"Center is constrained"};
     if (step.id === "browser") {
       const bodies = await query({query:"bodies"});
       if (bodies.count !== 1) throw new Error("This exercise requires one cube. Restart this section to restore it.");

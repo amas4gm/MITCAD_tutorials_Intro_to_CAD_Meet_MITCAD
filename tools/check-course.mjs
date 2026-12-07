@@ -65,15 +65,14 @@ const api = {
 for (const [id,ref,sketch] of [
   ["width-edge",{sketch:"F7",curve:"top"},rectangle],
   ["height-edge",{sketch:"F7",curve:"right"},rectangle],
-  ["circle-edge",{sketch:"F18",curve:"c3"},circle],
-  ["select-center",{sketch:"F18",point:"p42"},circle]
+  ["circle-edge",{sketch:"F18",curve:"c3"},circle]
 ]) {
   const local = {...api,query:async () => sketch};
   const step = await lesson.prepareStep(stepFor(id),local);
   assert.deepEqual(plain(step.target),{entity:ref},id);
   assert.deepEqual(plain(step.done),{pick:ref},id);
   assert.equal(step.guardPick,undefined,id);
-  const distractor = {...ref,...(ref.point ? {point:"origin"} : {curve:"bottom"})};
+  const distractor = {...ref,curve:"bottom"};
   for (const [selection,holding,expected] of [
     [[ref],true,null], [[ref],false,"review"], [[distractor],true,"retry"],
     [[{...ref,sketch:"F1"}],true,"retry"], [[distractor,ref],true,"retry"], [[],true,"retry"]
@@ -92,14 +91,27 @@ for (const [id,ref,sketch] of [
 await assert.rejects(lesson.prepareStep(stepFor("width-edge"),{...api,query:async () => ({...rectangle,entities:[]})}),/Could not identify/);
 await assert.rejects(lesson.prepareStep(stepFor("height-edge"),{...api,cad:{state:async () => ({mode:"sketch",tool:"sketch.dimension"})}}),/Leave the drawing tool/);
 assert.deepEqual(plain((await lesson.prepareStep(stepFor("rectangle"),api)).done),{tool_entered:"sketch.rectangle"});
-for (const id of ["end-rectangle","end-width","end-tool","end-diameter"]) {
+for (const id of ["end-rectangle","end-width","end-tool","end-diameter","end-center"]) {
   const step = stepFor(id);
   assert.equal(step.exitSketchTool,true,"Tool exit must preserve the modeling input hold.");
   assert.equal(await lesson.check(step.test,api),"");
   assert.match(await lesson.check(step.test,{cad:{state:async () => ({mode:"sketch",tool:"sketch.dimension"})}}),/until the tool ends/);
   assert.match(await lesson.check(step.test,{cad:{state:async () => ({mode:"idle",tool:"selection"})}}),/Keep the sketch open/);
 }
-assert.deepEqual(plain((await lesson.prepareStep(stepFor("diameter-tool"),api)).done),{tool_entered:"sketch.dimension"});
+for (const id of ["diameter-tool","center-x-tool"])
+  assert.deepEqual(plain((await lesson.prepareStep(stepFor(id),api)).done),{tool_entered:"sketch.dimension"},id);
+// The hole's center is measured 15 mm from two edges of the face, not fixed
+// wherever it was clicked.
+const holeSketch = (center, dims, constrained = true) => ({query:async () => ({solved:true,fully_constrained:constrained,dof:constrained ? 0 : 2,
+  curves:{circle:1},profiles:[{area:Math.PI*25}],
+  dimensions:[{type:"diameter",value:10,driven:false},...dims.map(value => ({type:"distance",value,driven:false}))],
+  entities:[{id:"c3",type:"circle",geometry:{center,radius:5}}]})});
+assert.equal(await lesson.check("center-x",holeSketch([15,9],[15],false)),"");
+assert.match(await lesson.check("center-x",holeSketch([9,9],[],false)),/15 mm/);
+assert.equal(await lesson.check("circle",holeSketch([-15,15],[15,15])),"");
+assert.match(await lesson.check("circle",holeSketch([15,9],[15],true)),/15 mm from the left edge and 15 mm from the bottom/);
+assert.equal(stepFor("center-y").test,"circle");
+assert.equal(steps.some(step => step.done?.command === "sketch.constraint.fix"),false,"Locate the hole with dimensions, not Fix.");
 // The circle is drawn by two clicks; one Esc between them leaves no circle.
 const drawn = entities => ({query:async () => ({solved:true,curves:{circle:entities.length},dimensions:[],profiles:[],entities})});
 assert.equal(await lesson.check("circle-drawn",drawn(circle.entities.filter(e => e.type === "circle"))),"");
@@ -110,7 +122,7 @@ assert.equal(stepFor("rim").lostInput.toolStep,"circle");
 assert.equal(stepFor("diameter").test,"diameter");
 assert.equal(steps.some(step => step.done?.field),false,"Don't ask for typing into a drawing tool's value box (MITCAD 0.83 sends the digits to view shortcuts).");
 // Selection-dependent steps go back to their pick when the selection is lost.
-for (const [id,pick] of [["width-tool","width-edge"],["height-tool","height-edge"],["diameter-tool","circle-edge"],["fix-center","select-center"]]) {
+for (const [id,pick] of [["width-tool","width-edge"],["height-tool","height-edge"],["diameter-tool","circle-edge"]]) {
   assert.equal(stepFor(id).keepsSelection,pick,id);
   assert.ok(stepFor(pick).done?.pick || stepFor(pick).test === pick,id);
 }
