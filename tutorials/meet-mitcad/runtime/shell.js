@@ -19,14 +19,14 @@
   <header class="course-header">
     <span class="course-title">${escape(course.shortTitle || course.title)}</span>
     <div id="playback" hidden>
-      <button id="replay" class="secondary" type="button">Replay instruction</button>
+      <button id="replay" class="icon-button" type="button" aria-label="Replay instruction" data-hint="Replay instruction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M5 3.8V8h4.2"/><path d="M10.2 9v6l4.8-3z" class="solid"/></svg></button>
       <span id="audio-status" role="status"></span>
     </div>
     <div id="device-switch" class="device-switch" role="group" aria-label="Show inputs for" hidden>
       <button id="use-mouse" type="button" aria-pressed="false" aria-label="Mouse" data-hint="Show the steps for a mouse"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="5.5"/><path d="M12 2.5V10M6.5 10H17.5M12 5.5V7.5"/></svg></button>
       <button id="use-trackpad" type="button" aria-pressed="false" aria-label="Touchpad" data-hint="Show the steps for a touchpad"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3.5"/><path d="M2.5 14.5H21.5M12 14.5V20"/></svg></button>
     </div>
-    <label class="sound-control"><input id="sound" type="checkbox" checked> Sound</label>
+    <label class="sound-control" data-hint="Sound on or off"><input id="sound" type="checkbox" checked aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true" class="sound-on"><path d="M3.5 9.5H7l4.5-4v13L7 14.5H3.5z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="sound-off"><path d="M3.5 9.5H7l4.5-4v13L7 14.5H3.5z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></label>
   </header>
   <main>
     <audio id="narration" preload="auto"></audio>

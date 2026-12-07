@@ -70,7 +70,8 @@
     clip = file;
     speech.src = "data:audio/ogg;base64," + data;
     speech.load();
-    el("replay").textContent = label;
+    el("replay").setAttribute("aria-label",label);
+    el("replay").setAttribute("data-hint",label);
     el("playback").hidden = !el("sound").checked;
     playNarration();
   }
