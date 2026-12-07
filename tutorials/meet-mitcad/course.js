@@ -178,7 +178,7 @@ window.TutorialCourse = (() => {
     return step;
   }
   return {
-    title:"Intro to CAD: Meet MITCAD", shortTitle:"Intro to CAD",
+    title:"Intro to CAD 01: Meet MITCAD", shortTitle:"Intro to CAD 01",
     intro:{
       title:"Meet MITCAD",
       image:{src:"result.png",alt:"The finished cube viewed from above, with a circular opening on its front side.",width:480,height:320},

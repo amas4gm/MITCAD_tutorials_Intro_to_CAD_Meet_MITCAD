@@ -1,4 +1,4 @@
-# Intro to CAD: Meet MITCAD
+# Intro to CAD 01: Meet MITCAD
 
 Build a 30 mm cube from a fully constrained square. Sketch a Ø10 mm circle on its front face, constrain its position, then use a second Extrude to cut through the part.
 
@@ -12,7 +12,7 @@ This package requires **MitCad 0.83.0 or newer** for exact geometry picks and na
 https://github.com/amas4gm/MITCAD_tutorials_Intro_to_CAD_Meet_MITCAD.git
 ```
 
-Choose **Sources → Update** if the source was already installed. Start **Intro to CAD: Meet MITCAD**. On Windows, macOS and Linux without a browser sandbox, MitCad requires you to trust an external tutorial source before opening it. Only trust sources whose authors you know. [MitCad tutorial source policy](https://github.com/mitcad/Mitcad/blob/v0.83.0/docs/tutorials.md#trusted-sources)
+Choose **Sources → Update** if the source was already installed. Start **Intro to CAD 01: Meet MITCAD**. On Windows, macOS and Linux without a browser sandbox, MitCad requires you to trust an external tutorial source before opening it. Only trust sources whose authors you know. [MitCad tutorial source policy](https://github.com/mitcad/Mitcad/blob/v0.83.0/docs/tutorials.md#trusted-sources)
 
 ## Lesson
 
