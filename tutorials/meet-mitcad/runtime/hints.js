@@ -6,6 +6,10 @@ window.LessonHints = (() => {
   const ink = "#182f4b";
   const blue = "#205fa9";
   const pale = "#d8e9fc";
+  // The pictures sit over MITCAD's own controls, so their fills are
+  // see-through: the learner can still read the control being demonstrated.
+  // Outlines, text and the highlighted parts stay solid.
+  const glass = ' fill-opacity=".5"';
 
   function html(value) {
     return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -42,7 +46,7 @@ window.LessonHints = (() => {
     const label = keys.join(" + ");
     const width = Math.max(30, Math.min(146, 12 + label.length * 7));
     return '<rect x="' + (80 - width / 2) + '" y="' + (centerY - 11) + '" width="' + width +
-      '" height="22" rx="4" fill="' + (pressed ? blue : "white") + '" stroke="' + ink + '" stroke-width="1.6"/>' +
+      '" height="22" rx="4" fill="' + (pressed ? blue : "white") + '" fill-opacity="' + (pressed ? ".8" : ".6") + '" stroke="' + ink + '" stroke-width="1.6"/>' +
       '<text x="80" y="' + (centerY + 4) + '" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="' +
       (pressed ? "white" : ink) + '">' + html(label) + '</text>';
   }
@@ -55,10 +59,10 @@ window.LessonHints = (() => {
       middle: '<rect x="76" y="39" width="8" height="21" rx="4"/>',
       wheel: '<rect x="76" y="39" width="8" height="21" rx="4"/>'
     };
-    let drawing = '<rect x="58" y="29" width="44" height="65" rx="22" fill="white" stroke="' + ink + '" stroke-width="3"/>' +
+    let drawing = '<rect x="58" y="29" width="44" height="65" rx="22" fill="white"' + glass + ' stroke="' + ink + '" stroke-width="3"/>' +
       '<g fill="' + highlight + '">' + (buttons[input] || "") + '</g>' +
       '<path d="M58 65h44M80 30v9" fill="none" stroke="' + ink + '" stroke-width="2"/>' +
-      '<rect x="76" y="39" width="8" height="21" rx="4" fill="' + (input === "middle" || input === "wheel" ? highlight : "white") + '" stroke="' + ink + '"/>';
+      '<rect x="76" y="39" width="8" height="21" rx="4" ' + (input === "middle" || input === "wheel" ? 'fill="' + highlight + '"' : 'fill="white"' + glass) + ' stroke="' + ink + '"/>';
     if (input === "wheel") drawing += '<path d="M112 61V38m-5 6 5-6 5 6m-10 11 5 6 5-6" fill="none" stroke="' + blue + '" stroke-width="2.5"/>';
     return drawing;
   }
@@ -100,8 +104,8 @@ window.LessonHints = (() => {
     const capsule = f => '<rect x="' + (f.x - f.width / 2) + '" y="' + (f.base - f.length) + '" width="' + f.width + '" height="' + (f.length + 8) +
       '" rx="' + f.width / 2 + '" transform="rotate(' + f.angle + " " + f.x + " " + f.base + ')"/>';
     const thenar = '<ellipse cx="5" cy="68" rx="9" ry="16" transform="rotate(-18 5 68)"/>';
-    let drawing = '<rect x="30" y="27" width="100" height="66" rx="10" fill="white" stroke="' + ink + '" stroke-width="3"/>' +
-      '<rect x="36" y="33" width="88" height="54" rx="6" fill="' + pale + '"/>';
+    let drawing = '<rect x="30" y="27" width="100" height="66" rx="10" fill="white"' + glass + ' stroke="' + ink + '" stroke-width="3"/>' +
+      '<rect x="36" y="33" width="88" height="54" rx="6" fill="' + pale + '"' + glass + '/>';
     if (moving && phase > 0) {
       const start = [64, 58];
       for (const f of touching) {
@@ -136,7 +140,7 @@ window.LessonHints = (() => {
       drawing += '<circle cx="' + x + '" cy="' + y + '" r="10" stroke="' + blue + '" stroke-width="1.6" stroke-opacity=".45" fill="none"/>';
     }
     const o = place([0, 0], lifted ? [target[0] + 4, target[1] - 7] : target);
-    drawing += '<g transform="translate(' + o[0] + " " + o[1] + ") rotate(" + tilt + ") scale(" + handScale + ')" fill="' + ink + '">' +
+    drawing += '<g transform="translate(' + o[0] + " " + o[1] + ") rotate(" + tilt + ") scale(" + handScale + ')" fill="' + ink + '" fill-opacity=".8">' +
       thenar + capsule(thumb) + extended.map(capsule).join("") +
       curled.map(([x1, y1, x2, y2]) => '<rect x="' + x1 + '" y="' + y1 + '" width="' + (x2 - x1) + '" height="' + (y2 - y1 + 10) + '" rx="' + (x2 - x1) / 2 + '"/>').join("") +
       // Back of the hand and wrist, running off the bottom of the frame.
