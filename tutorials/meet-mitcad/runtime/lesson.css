@@ -38,7 +38,9 @@ button:focus-visible, input:focus-visible, summary:focus-visible {
   background: white;
   border-bottom: 1px solid var(--border);
 }
-.course-title { min-width: 0; overflow: hidden; color: var(--ink); font-size: .95rem; font-weight: 700; white-space: nowrap; text-overflow: ellipsis; }
+/* The title takes the left; the controls sit together on the right:
+   the device switch, then the audio pair Replay and Sound. */
+.course-title { min-width: 0; margin-inline-end: auto; overflow: hidden; color: var(--ink); font-size: .95rem; font-weight: 700; white-space: nowrap; text-overflow: ellipsis; }
 #playback { display: flex; align-items: center; gap: .3rem; }
 /* Header controls are icons of one size; each has a hover hint (data-hint). */
 .icon-button, .device-switch button, .sound-control { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 2.2rem; height: 2rem; padding: 0; }
@@ -50,7 +52,6 @@ button:focus-visible, input:focus-visible, summary:focus-visible {
 .sound-control {
   position: relative;
   flex: none;
-  margin-inline-start: auto;
   cursor: pointer;
   color: var(--copy);
   border: 1px solid var(--control-border);
@@ -58,8 +59,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible {
   background: var(--pale);
 }
 /* The learner can change device at any point; the chosen one is pressed. */
-.device-switch { display: inline-flex; flex: none; margin-inline-start: auto; border: 1px solid var(--control-border); border-radius: 6px; overflow: hidden; }
-.device-switch + .sound-control { margin-inline-start: 0; }
+.device-switch { display: inline-flex; flex: none; border: 1px solid var(--control-border); border-radius: 6px; overflow: hidden; }
 .device-switch button { height: calc(2rem - 2px); color: var(--copy); background: var(--pale); border: 0; border-radius: 0; }
 .device-switch button + button { border-inline-start: 1px solid var(--control-border); }
 .device-switch button:hover { color: var(--blue-hover); }
