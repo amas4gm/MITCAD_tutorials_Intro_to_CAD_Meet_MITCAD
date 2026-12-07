@@ -252,7 +252,7 @@
     },
     {
       "path": "audio/tasks/make-cube.ogg",
-      "text": "Click Okay in the Extrude panel.",
+      "text": "Click OK at the bottom of the Extrude panel.",
       "source": "steps.js · make-cube · text"
     },
     {
@@ -572,7 +572,7 @@
     },
     {
       "path": "audio/tasks/commit-cut.ogg",
-      "text": "Click Okay.",
+      "text": "Click OK at the bottom of the Extrude panel.",
       "source": "steps.js · commit-cut · text"
     },
     {

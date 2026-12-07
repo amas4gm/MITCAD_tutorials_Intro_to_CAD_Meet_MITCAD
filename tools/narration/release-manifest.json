@@ -35,7 +35,7 @@
   },
   "provenance": {
     "script": "tools/narration/script.json",
-    "scriptSha256": "fed2076538880afdcff5804655c55f49d7722aa56f021f2d37e30f8b75bf07bf",
+    "scriptSha256": "dc09ac33a283612f48531e80ae3c2934480f977aab66fe53b12c0e6bdb0f908c",
     "modelPage": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231",
     "originalModel": "https://huggingface.co/hexgrad/Kokoro-82M",
     "voiceAsset": "https://unpkg.com/kokoro-js@1.2.1/voices/af_heart.bin",
@@ -685,16 +685,12 @@
     },
     {
       "path": "audio/tasks/make-cube.ogg",
-      "text": "Click Okay in the Extrude panel.",
+      "text": "Click OK at the bottom of the Extrude panel.",
       "source": "steps.js · make-cube · text",
-      "sha256": "7a7de7ce832574fd175601f4a188caa894bb715b4350565a952f4980b1a52ec6",
-      "seconds": 2.425,
+      "sha256": "606e3901dd663bff9a2b0bf539415d05c66848221118d3c6ad64670f8ef08cf1",
+      "seconds": 3.1,
       "chunks": 1,
-      "renderKey": "6ee49a6055368254b3e36bfe6abf6d9c62980696e1c5822b027ed0334d9858f1",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
+      "renderKey": "b13529c87ec2b113d2dc4ee2a62ba15e02585b3f27a80201d3509244b987b4f9"
     },
     {
       "path": "audio/make-cube.ogg",
@@ -1393,16 +1389,12 @@
     },
     {
       "path": "audio/tasks/commit-cut.ogg",
-      "text": "Click Okay.",
+      "text": "Click OK at the bottom of the Extrude panel.",
       "source": "steps.js · commit-cut · text",
-      "sha256": "e880a663d609e3d0deb6aec1731befe5c21a19f0f26462f50fe7561252f3d74a",
-      "seconds": 1.55,
+      "sha256": "606e3901dd663bff9a2b0bf539415d05c66848221118d3c6ad64670f8ef08cf1",
+      "seconds": 3.1,
       "chunks": 1,
-      "renderKey": "0ba22053d2492e254a74faf300647155e87a665aceccf12fb9b85b0c1069ff0b",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
+      "renderKey": "b13529c87ec2b113d2dc4ee2a62ba15e02585b3f27a80201d3509244b987b4f9"
     },
     {
       "path": "audio/commit-cut.ogg",
