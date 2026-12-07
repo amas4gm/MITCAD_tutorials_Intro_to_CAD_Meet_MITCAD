@@ -5,7 +5,7 @@
     "package": "kokoro-js",
     "version": "1.2.1",
     "packageLockSha256": "2f166d3ddd1692b294e4cd2c7db4d74a69f8e4f22b8cac37303f2e7f273f27c7",
-    "node": "v24.22.3",
+    "node": "v24.13.0",
     "platform": "win32",
     "arch": "x64",
     "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
@@ -31,11 +31,11 @@
     "quality": 2,
     "bitexact": true,
     "version": 2,
-    "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+    "ffmpegVersion": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
   },
   "provenance": {
     "script": "tools/narration/script.json",
-    "scriptSha256": "393d86d4b61348d54fce7b688dea3596fe528da8cbc50d5c77cc648710590b88",
+    "scriptSha256": "87d421267ee0a32ea5942b2b94bd76e47ea479738a501e36db67422f8be73325",
     "modelPage": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231",
     "originalModel": "https://huggingface.co/hexgrad/Kokoro-82M",
     "voiceAsset": "https://unpkg.com/kokoro-js@1.2.1/voices/af_heart.bin",
@@ -52,7 +52,11 @@
       "sha256": "ea03db6eb834bfc157f51b5ddaaf80a37583e7f7250b17403a9a9161eeffb882",
       "seconds": 4.15,
       "chunks": 1,
-      "renderKey": "71b0689c506257f724947ae70d1c1292286aaa6979bbb5e6529ab0ab0d52b524"
+      "renderKey": "71b0689c506257f724947ae70d1c1292286aaa6979bbb5e6529ab0ab0d52b524",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "undo.ogg",
@@ -61,7 +65,11 @@
       "sha256": "bdd55acae9d6962c627394e85a4a5a3a9c9294cb83f9c34deb1e17d74ad72a84",
       "seconds": 5.1,
       "chunks": 1,
-      "renderKey": "3eb12bb903306cb70149ab74c28c2fbd1561a8077113b7481daa6b8a026b527c"
+      "renderKey": "3eb12bb903306cb70149ab74c28c2fbd1561a8077113b7481daa6b8a026b527c",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "welcome.ogg",
@@ -70,7 +78,11 @@
       "sha256": "4f57a44403fdc6b7a5931731aab71851096be106622a727e7bfc66f726399c37",
       "seconds": 16.975,
       "chunks": 2,
-      "renderKey": "4222f0eaa7eb1efe855b65821d9413b769765d2bb1e3fac1156ead297f304d27"
+      "renderKey": "4222f0eaa7eb1efe855b65821d9413b769765d2bb1e3fac1156ead297f304d27",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/viewport.ogg",
@@ -79,7 +91,11 @@
       "sha256": "ae2d6a083c31a66ef2c956cdc7b0fd91feab1ba33642e99b55c538f36e782742",
       "seconds": 7.975,
       "chunks": 1,
-      "renderKey": "a768b4345f522dd1de1231c3490a76763433240e4616b6b1e24ce0deb8f0d6c1"
+      "renderKey": "a768b4345f522dd1de1231c3490a76763433240e4616b6b1e24ce0deb8f0d6c1",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/workspaces.ogg",
@@ -88,7 +104,11 @@
       "sha256": "c2869f28b05025ad711d9d6253a408311945108e32754158bcf0f49ae44fec47",
       "seconds": 10.3,
       "chunks": 1,
-      "renderKey": "f4a24c0b8eaad45733b0ef439eaf267b5ac03612b73303f87e5a35dcc2ebff04"
+      "renderKey": "f4a24c0b8eaad45733b0ef439eaf267b5ac03612b73303f87e5a35dcc2ebff04",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/workspaces.ogg",
@@ -97,7 +117,11 @@
       "sha256": "efb7f71b5ccaa3a64a96204d5f2a1c70e7c3ddb96d749f66533dfb2f9f564bb7",
       "seconds": 8.475,
       "chunks": 1,
-      "renderKey": "da9e9bafd71b4225a1fe79f3e493c16a75251cec5b253b200d1d5ece9867de7f"
+      "renderKey": "da9e9bafd71b4225a1fe79f3e493c16a75251cec5b253b200d1d5ece9867de7f",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/design.ogg",
@@ -106,7 +130,11 @@
       "sha256": "1b13e890e208962ba8d80c21951e4e12989be4ca3c6420494f4a262bbf14e763",
       "seconds": 8.95,
       "chunks": 1,
-      "renderKey": "6da78996bb27909be2255a34b5f8a6dfd3e955e4deb5398a44dfcb163237d321"
+      "renderKey": "6da78996bb27909be2255a34b5f8a6dfd3e955e4deb5398a44dfcb163237d321",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/design.ogg",
@@ -115,7 +143,11 @@
       "sha256": "3c08be73d902f0b16cbb73560d25fa4f2a15f2b22169b0898382dc4805eb92c3",
       "seconds": 6.625,
       "chunks": 1,
-      "renderKey": "d30fe2361a043c14d3aa1a6569fb7e1dc3ce5eb4a4b2b2668f856b5796d82373"
+      "renderKey": "d30fe2361a043c14d3aa1a6569fb7e1dc3ce5eb4a4b2b2668f856b5796d82373",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/solid.ogg",
@@ -124,7 +156,11 @@
       "sha256": "6e5c7fa9e583ff9e68e13791aff2423175b9e61cffc960870960667cc01ed99d",
       "seconds": 9.75,
       "chunks": 1,
-      "renderKey": "4ed6204331e140add48207a004f12e6226e9d642f68546c1152830c0d8420863"
+      "renderKey": "4ed6204331e140add48207a004f12e6226e9d642f68546c1152830c0d8420863",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/solid.ogg",
@@ -133,7 +169,11 @@
       "sha256": "8ad4a1bfc85f9b387d662e510e39df5410800b60dd5cb52eb5e6d6ee4ab5379d",
       "seconds": 6.4,
       "chunks": 1,
-      "renderKey": "d418262da40f47b3f655cd826fc79637b42d04ec0202588bd215b4bcfb8a8d4a"
+      "renderKey": "d418262da40f47b3f655cd826fc79637b42d04ec0202588bd215b4bcfb8a8d4a",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/start-square.ogg",
@@ -142,7 +182,11 @@
       "sha256": "f1db43149ccfcd3fa66634882326a8379d808f3d1a0c81e696f3203975615dcf",
       "seconds": 10.475,
       "chunks": 1,
-      "renderKey": "31eb0c9f942ed9894d7bca8e6615e9c7e84c54e017bcf1fb1077c6322c815c8e"
+      "renderKey": "31eb0c9f942ed9894d7bca8e6615e9c7e84c54e017bcf1fb1077c6322c815c8e",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/start-square.ogg",
@@ -151,7 +195,11 @@
       "sha256": "28f7038b49fe579b2db948982c2d24ad289c0828bc48dbc42bd5d0ade27e1a94",
       "seconds": 7.15,
       "chunks": 1,
-      "renderKey": "8626fb1541c329874c3e09ef2dd2fc214561a98eedd9a8fb5702a2f46dba6ab3"
+      "renderKey": "8626fb1541c329874c3e09ef2dd2fc214561a98eedd9a8fb5702a2f46dba6ab3",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/base-plane.ogg",
@@ -160,7 +208,11 @@
       "sha256": "dfba95f54b9cff8b8c423d636a3fe987987eaec64fee1ce04a531c5aeda761ab",
       "seconds": 5.25,
       "chunks": 1,
-      "renderKey": "bc9ff9382e82b88a7e8495c2133aa5e432363d8907c51bfd1563c2551ff61f6e"
+      "renderKey": "bc9ff9382e82b88a7e8495c2133aa5e432363d8907c51bfd1563c2551ff61f6e",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/base-plane.ogg",
@@ -169,7 +221,11 @@
       "sha256": "daca065815f7ed54ee85a9e1208c378215fb67496d1938bee69ee65fc3d8db1f",
       "seconds": 7.975,
       "chunks": 1,
-      "renderKey": "60f4380b788ee203169131adb427a6135927cb29934d741401dee6eb8b6d67d9"
+      "renderKey": "60f4380b788ee203169131adb427a6135927cb29934d741401dee6eb8b6d67d9",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/rectangle.ogg",
@@ -178,7 +234,11 @@
       "sha256": "64f7dfad861de5b2b55e17aa3e216c891a0df347d64fc430b0cb3df802fac69f",
       "seconds": 3.15,
       "chunks": 1,
-      "renderKey": "1bd2d0a71879ad13dd397abd21cd621ac799fcb3f4dd238e7969e9a6233e00e8"
+      "renderKey": "1bd2d0a71879ad13dd397abd21cd621ac799fcb3f4dd238e7969e9a6233e00e8",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/rectangle.ogg",
@@ -187,7 +247,11 @@
       "sha256": "1544ef679b8e1e2f21a4a2a904f2bfc7dd5db943c54c50f399d28daf4c9eeb0a",
       "seconds": 4.45,
       "chunks": 1,
-      "renderKey": "2aa93b5719f8668d90d3b33bf632fb81754c6aa058c72692d390341b589cc504"
+      "renderKey": "2aa93b5719f8668d90d3b33bf632fb81754c6aa058c72692d390341b589cc504",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/corner.ogg",
@@ -196,7 +260,11 @@
       "sha256": "972065294d8f45b168b4038fb2cdc3a983edaa7b4c9c3ca2d987864313c6bbb1",
       "seconds": 5,
       "chunks": 1,
-      "renderKey": "8b9f6cc94dbf8ac02c84033c608cc1075e6d05bf2ca3536f7a831e44c4949c9d"
+      "renderKey": "8b9f6cc94dbf8ac02c84033c608cc1075e6d05bf2ca3536f7a831e44c4949c9d",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/corner.ogg",
@@ -205,7 +273,11 @@
       "sha256": "fd26763ace681922b3106b12ddda8dbd96c1febc7ae731a34fbf6641bf12c092",
       "seconds": 5.525,
       "chunks": 1,
-      "renderKey": "0770c1699d17775b677e93ecf0ae91fe2688c8317400bb7ad117f983c8e9ad0b"
+      "renderKey": "0770c1699d17775b677e93ecf0ae91fe2688c8317400bb7ad117f983c8e9ad0b",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/opposite-corner.ogg",
@@ -214,7 +286,11 @@
       "sha256": "f313e5d801f738142adab69589b68788b493f34cd1069c7e0651f73dd28e43b5",
       "seconds": 9.45,
       "chunks": 1,
-      "renderKey": "83d019b7f784d79a8243e18b4bf51a8dd933351fcf676591bd34fb2322fafcf5"
+      "renderKey": "83d019b7f784d79a8243e18b4bf51a8dd933351fcf676591bd34fb2322fafcf5",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/opposite-corner.ogg",
@@ -223,7 +299,11 @@
       "sha256": "4e17068d50dc6df492d74ef043da7f22f95c4e1271091641a0126cc210f4a0cd",
       "seconds": 5.875,
       "chunks": 1,
-      "renderKey": "3cf745766cafcd532bf039d9e0283f324024af800423021f078b9bb2bb2db680"
+      "renderKey": "3cf745766cafcd532bf039d9e0283f324024af800423021f078b9bb2bb2db680",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/end-rectangle.ogg",
@@ -232,7 +312,11 @@
       "sha256": "53ccb75493ad61d6fb03e79fe1fa382b5b07d30804160d25bbc9af19ff94fda0",
       "seconds": 5.375,
       "chunks": 1,
-      "renderKey": "c6a1a5e722b16592719e6a936321af575b53d9647eef91db4a295c27ba7b04ee"
+      "renderKey": "c6a1a5e722b16592719e6a936321af575b53d9647eef91db4a295c27ba7b04ee",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/end-rectangle.ogg",
@@ -241,7 +325,11 @@
       "sha256": "4c89901edf35ffc9e84400746c22182be771d952cd86f153fe0dae5716965249",
       "seconds": 4.9,
       "chunks": 1,
-      "renderKey": "0c052e57230694a9f02c431c2ff4d914471ee9b50d76a07259be24bfd281da6a"
+      "renderKey": "0c052e57230694a9f02c431c2ff4d914471ee9b50d76a07259be24bfd281da6a",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/width-edge.ogg",
@@ -250,7 +338,11 @@
       "sha256": "f7c904bc6ba2608cc514abe638899a7b43b109057ac0a477b2c79fb0d845dcde",
       "seconds": 7.775,
       "chunks": 1,
-      "renderKey": "aab40299081181f6730d195a70450e9091536491b4b2cf3334a0211cd4e627ea"
+      "renderKey": "aab40299081181f6730d195a70450e9091536491b4b2cf3334a0211cd4e627ea",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/width-edge.ogg",
@@ -259,7 +351,11 @@
       "sha256": "239b7d692013d8ab93ab030da6382fb640d952b3b0de92473260abdfbbc03520",
       "seconds": 4.5,
       "chunks": 1,
-      "renderKey": "32652757a07557e7a38a34448a5f915574efcbd50aa323a9d32119030e1c2a56"
+      "renderKey": "32652757a07557e7a38a34448a5f915574efcbd50aa323a9d32119030e1c2a56",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/width-tool.ogg",
@@ -268,7 +364,11 @@
       "sha256": "df2b8af9f46e62e20099a2f18681aa9dc985a17378bce336489c84d3a7da4ad1",
       "seconds": 4.725,
       "chunks": 1,
-      "renderKey": "085a59b59e1f04e24f82d224ccd31307704b30ae8b965626763b5d9bbe622fbe"
+      "renderKey": "085a59b59e1f04e24f82d224ccd31307704b30ae8b965626763b5d9bbe622fbe",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/width-tool.ogg",
@@ -277,7 +377,11 @@
       "sha256": "4af66d92964c1e6d5081851a1c641e13cc56711335f116acf2c801fd9a8b821c",
       "seconds": 5.05,
       "chunks": 1,
-      "renderKey": "1d753a156034f659de15e6ae47c229a93977eec70923166f37d81bf17df9f97c"
+      "renderKey": "1d753a156034f659de15e6ae47c229a93977eec70923166f37d81bf17df9f97c",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/width-label.ogg",
@@ -286,7 +390,11 @@
       "sha256": "1a4d36db7d98cdee6d20b69b11a469903d0459af3b70be2769b10137db5ba1bd",
       "seconds": 5.8,
       "chunks": 1,
-      "renderKey": "8f7778e8f07d6dfc454605233d6c6d7d8512ca1656c29f65965af561097738cd"
+      "renderKey": "8f7778e8f07d6dfc454605233d6c6d7d8512ca1656c29f65965af561097738cd",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/width-label.ogg",
@@ -295,7 +403,11 @@
       "sha256": "cec03b15d930748aa511423904bf1eb3ccee862ec26e4feac4353982301bc236",
       "seconds": 6.875,
       "chunks": 1,
-      "renderKey": "c9c6a286c159e42d872c78987811978955711cffead3797e5be7113622ee7421"
+      "renderKey": "c9c6a286c159e42d872c78987811978955711cffead3797e5be7113622ee7421",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/width.ogg",
@@ -304,7 +416,11 @@
       "sha256": "1cf4d0bcc8b6821a9a190f41b8793adf2f3402c10e007266834030405b5ebfdd",
       "seconds": 5.2,
       "chunks": 1,
-      "renderKey": "04a4c4f4c05b8b77c87bd631fd37907665ee84da2eacc231507ff0e14453f761"
+      "renderKey": "04a4c4f4c05b8b77c87bd631fd37907665ee84da2eacc231507ff0e14453f761",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/width.ogg",
@@ -313,7 +429,11 @@
       "sha256": "6d6c541e2078b6e06836a296dd67c6829f28b4798a8e6d7b2b297831eb7d7a17",
       "seconds": 5,
       "chunks": 1,
-      "renderKey": "126cdc50fde4d60ae2a6414bf6b3b1d612eb81c061aa2dc982fd3941bda6bf7c"
+      "renderKey": "126cdc50fde4d60ae2a6414bf6b3b1d612eb81c061aa2dc982fd3941bda6bf7c",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/end-width.ogg",
@@ -322,7 +442,11 @@
       "sha256": "48411cf3674514b2204e6fb4c62e3b0e8dc2d572b247e7f61ad119f0141da738",
       "seconds": 4.375,
       "chunks": 1,
-      "renderKey": "a8218e2d857ca60e16bd126a95a479f52440f8575ef9d56c22c599d1f4869022"
+      "renderKey": "a8218e2d857ca60e16bd126a95a479f52440f8575ef9d56c22c599d1f4869022",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/end-width.ogg",
@@ -331,7 +455,11 @@
       "sha256": "08928aaf9775468c4288a6c2eb817296add62d4867673e2224cbf17fa3597054",
       "seconds": 4.95,
       "chunks": 1,
-      "renderKey": "e6cd97aefdab30360beab36244ccda001fd7c008b4a6cf2094435d071e478f61"
+      "renderKey": "e6cd97aefdab30360beab36244ccda001fd7c008b4a6cf2094435d071e478f61",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/height-edge.ogg",
@@ -340,7 +468,11 @@
       "sha256": "ea7d42877445e0486e904ace4728591a41153e8d82b4bdfe165a92e9fdc5e433",
       "seconds": 7.45,
       "chunks": 1,
-      "renderKey": "dc457573e12539ba4a94c3ceccca304d8ca71d5be3cb85988bb674a0a796104b"
+      "renderKey": "dc457573e12539ba4a94c3ceccca304d8ca71d5be3cb85988bb674a0a796104b",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/height-edge.ogg",
@@ -349,7 +481,11 @@
       "sha256": "39887e44f56cfed7e8cf23720e49146270f85ca0b5f68c2262057d116495c263",
       "seconds": 4.2,
       "chunks": 1,
-      "renderKey": "5dbece08596d66fc13690e0d3e6b07473f16613979e5146a4f56359b9e5a6f66"
+      "renderKey": "5dbece08596d66fc13690e0d3e6b07473f16613979e5146a4f56359b9e5a6f66",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/height-tool.ogg",
@@ -358,7 +494,11 @@
       "sha256": "34e03c6eeee0dbaf16ffbe3df6ebfa0f5d76797be026d634654a8f3a56b19653",
       "seconds": 3.775,
       "chunks": 1,
-      "renderKey": "ae3e99dfcd572f7bee37f4f605720ea5c6da59856bd6aef4ae53dc1ed6756833"
+      "renderKey": "ae3e99dfcd572f7bee37f4f605720ea5c6da59856bd6aef4ae53dc1ed6756833",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/height-tool.ogg",
@@ -367,7 +507,11 @@
       "sha256": "bf6de7cb37deca34f7993fb1a08dd58a62f81d5a7c786f1ac84a83e8c437345b",
       "seconds": 2.85,
       "chunks": 1,
-      "renderKey": "36ec0fb8cbc929ecb5fb0d5d275fe35b02f81387fb4cc6c42be8014b8498def0"
+      "renderKey": "36ec0fb8cbc929ecb5fb0d5d275fe35b02f81387fb4cc6c42be8014b8498def0",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/height-label.ogg",
@@ -376,7 +520,11 @@
       "sha256": "3a4c4099377861a95fb745cf3c13cc998a1f7adafcc7c9be352cb1e9fa745511",
       "seconds": 6.675,
       "chunks": 1,
-      "renderKey": "bb1e0a6b6cdcdf191de1dd0eef09905d2c65437c547c42b6efaa7259e50810bd"
+      "renderKey": "bb1e0a6b6cdcdf191de1dd0eef09905d2c65437c547c42b6efaa7259e50810bd",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/height-label.ogg",
@@ -385,7 +533,11 @@
       "sha256": "e375faf04aa8f5e0c64d239f44d129f6585a4f9473480863e9c08bc371dc5554",
       "seconds": 5.45,
       "chunks": 1,
-      "renderKey": "2f01593c3687e52b613331eccb100397b2b1f602559fba15b620ec2d9cce5738"
+      "renderKey": "2f01593c3687e52b613331eccb100397b2b1f602559fba15b620ec2d9cce5738",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/height.ogg",
@@ -394,7 +546,11 @@
       "sha256": "4df72b685bc522dd730a7e2f4be42d0841c19d512b7a63aaef535bc682683414",
       "seconds": 5.225,
       "chunks": 1,
-      "renderKey": "0fa8604578a29f5d6e63d01c10247729c8e3e62b45d57d7aed84ba6a30ab7300"
+      "renderKey": "0fa8604578a29f5d6e63d01c10247729c8e3e62b45d57d7aed84ba6a30ab7300",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/height.ogg",
@@ -403,7 +559,11 @@
       "sha256": "fb9c7a716fd5ae9670e6d898dfe7ab01f239f4561cf76e4d0c984ca6aa65f3e3",
       "seconds": 8.15,
       "chunks": 1,
-      "renderKey": "3e0b06251068cb19756dde836f0a35bfc9baaa6a436463bb11f5374e11a1b8ad"
+      "renderKey": "3e0b06251068cb19756dde836f0a35bfc9baaa6a436463bb11f5374e11a1b8ad",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/finish-square.ogg",
@@ -412,7 +572,11 @@
       "sha256": "ab0ea8c476a8c2d3a0fdd9ab4dd0e07d4dc2b3fadde1e38532b5de8c88331327",
       "seconds": 7.65,
       "chunks": 1,
-      "renderKey": "878e96f3cfcc8213982244f3ad31c56e5463ffdb625c01ce5f8cf8582b4e1b65"
+      "renderKey": "878e96f3cfcc8213982244f3ad31c56e5463ffdb625c01ce5f8cf8582b4e1b65",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/finish-square.ogg",
@@ -421,7 +585,11 @@
       "sha256": "b8700f087de607e431eeaaad76fc695342c66d46372c5573d8491575765df7d9",
       "seconds": 5.2,
       "chunks": 1,
-      "renderKey": "fc753a3a45801cbcdcc26b06f356103ed12050fa74b62fb6c78e041ee9c7c2c8"
+      "renderKey": "fc753a3a45801cbcdcc26b06f356103ed12050fa74b62fb6c78e041ee9c7c2c8",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/open-extrude.ogg",
@@ -430,7 +598,11 @@
       "sha256": "29cc27e8a2c0352994f94a01bce2bee48d44564a056dc73f8612f852d23234e2",
       "seconds": 8.85,
       "chunks": 1,
-      "renderKey": "3ffbfbdba449ded1eb157996b795072f667741ee9490a63fa538f37610ee066f"
+      "renderKey": "3ffbfbdba449ded1eb157996b795072f667741ee9490a63fa538f37610ee066f",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/open-extrude.ogg",
@@ -439,7 +611,11 @@
       "sha256": "5d99091fb491eaee52f307bff0671283e805968b179f1701a904c7c6b12835e6",
       "seconds": 6.4,
       "chunks": 1,
-      "renderKey": "8611e0f7833ac9f8fe77af75eaaa2d728fcb6d71b1aba8fa9fa95bf8907629f4"
+      "renderKey": "8611e0f7833ac9f8fe77af75eaaa2d728fcb6d71b1aba8fa9fa95bf8907629f4",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/square-profile.ogg",
@@ -448,7 +624,11 @@
       "sha256": "2b90b2f9bb2d594136e8266544f92c1852ea853c939c84eb86f7730525b820df",
       "seconds": 10.75,
       "chunks": 1,
-      "renderKey": "2df02a9bd1b650667adcdb76319604337ae29317c00fb7e34bb31698cba3558f"
+      "renderKey": "2df02a9bd1b650667adcdb76319604337ae29317c00fb7e34bb31698cba3558f",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/square-profile.ogg",
@@ -457,7 +637,11 @@
       "sha256": "dfc057e43b7250a23a69a8fb7f5c68c41e2ab9c9e16d3b71f688398fe50f2eb2",
       "seconds": 3.875,
       "chunks": 1,
-      "renderKey": "fc070b505bdd4b6440f8fbb6cb745a402f80820c6e7856f68ce1c89e56779727"
+      "renderKey": "fc070b505bdd4b6440f8fbb6cb745a402f80820c6e7856f68ce1c89e56779727",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/depth.ogg",
@@ -466,7 +650,11 @@
       "sha256": "f42b2721ad7c8fce2c2f182d1449e069c29143feb94da4c7852efae4ae87057b",
       "seconds": 8.675,
       "chunks": 1,
-      "renderKey": "a3bb71e88a5f4c91cc0d4aa547668f199aabcea71a8a3cb69bead620d022952e"
+      "renderKey": "a3bb71e88a5f4c91cc0d4aa547668f199aabcea71a8a3cb69bead620d022952e",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/depth.ogg",
@@ -475,7 +663,11 @@
       "sha256": "6393b8ddf410e7bb7fc53bcd0e458895e928b65c0dbb628fc734ee1545f5bca5",
       "seconds": 3.975,
       "chunks": 1,
-      "renderKey": "beeb2acea9d36f25aa6acb8b03ee5901e466fe1829bfcf37b37fabafe07c245d"
+      "renderKey": "beeb2acea9d36f25aa6acb8b03ee5901e466fe1829bfcf37b37fabafe07c245d",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/base-op.ogg",
@@ -484,7 +676,11 @@
       "sha256": "43174c808d2a2233178d03d8d24f6884c6e9325fce66a48de3f8c848600ab8a7",
       "seconds": 3.7,
       "chunks": 1,
-      "renderKey": "c9e336c6ad098195772e9b310a3e2a5aeba74066097c74c8560eb5b0f50d9726"
+      "renderKey": "c9e336c6ad098195772e9b310a3e2a5aeba74066097c74c8560eb5b0f50d9726",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/base-op.ogg",
@@ -493,7 +689,11 @@
       "sha256": "6ad024c4cf661ef497f768176f824ca461dcfbcc3389bf957db1d03576e5dbcc",
       "seconds": 4.075,
       "chunks": 1,
-      "renderKey": "3e1907617d3b256bfe46a3ab0cb198feaa6de2126621a281ef57aad382159816"
+      "renderKey": "3e1907617d3b256bfe46a3ab0cb198feaa6de2126621a281ef57aad382159816",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/make-cube.ogg",
@@ -502,7 +702,11 @@
       "sha256": "7a7de7ce832574fd175601f4a188caa894bb715b4350565a952f4980b1a52ec6",
       "seconds": 2.425,
       "chunks": 1,
-      "renderKey": "6ee49a6055368254b3e36bfe6abf6d9c62980696e1c5822b027ed0334d9858f1"
+      "renderKey": "6ee49a6055368254b3e36bfe6abf6d9c62980696e1c5822b027ed0334d9858f1",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/make-cube.ogg",
@@ -511,7 +715,11 @@
       "sha256": "86e63d94f7075cfa4c1cfbc08598f882bda04b748a71d6c9e61ebdd4f262b8bf",
       "seconds": 4.375,
       "chunks": 1,
-      "renderKey": "be57e6e9fef68ffe2581cdf8cc67ccb707a6dc32c29cb3b83ba9dcb6d969a917"
+      "renderKey": "be57e6e9fef68ffe2581cdf8cc67ccb707a6dc32c29cb3b83ba9dcb6d969a917",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/browser.ogg",
@@ -520,7 +728,11 @@
       "sha256": "8a17e613e3660df00d8445e7fe878919d79be3efd619540c67c9623801dc99ae",
       "seconds": 4.825,
       "chunks": 1,
-      "renderKey": "1056cd3590719abd653b10044e674f6991c3b5de7f45bc7959d6035e17311147"
+      "renderKey": "1056cd3590719abd653b10044e674f6991c3b5de7f45bc7959d6035e17311147",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/browser.ogg",
@@ -529,7 +741,11 @@
       "sha256": "c03164ec2556de8ae7dbcca1900d61ba713cb52c8cbbb55d131039b1aa5654c1",
       "seconds": 6.175,
       "chunks": 1,
-      "renderKey": "2d21a8336a0b8ac8fa5d855e7a6f804f75c5721ad2d8d14f80f85b7558cda65f"
+      "renderKey": "2d21a8336a0b8ac8fa5d855e7a6f804f75c5721ad2d8d14f80f85b7558cda65f",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/timeline.ogg",
@@ -538,7 +754,11 @@
       "sha256": "b1244ecd2562c59614f534b3dad52eca09f56b80881f8d6630ae164efef0a04e",
       "seconds": 4.725,
       "chunks": 1,
-      "renderKey": "e4b4ff44c221c25a9217e648308158faa124097f4f1ec26842fc67da022250b0"
+      "renderKey": "e4b4ff44c221c25a9217e648308158faa124097f4f1ec26842fc67da022250b0",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/timeline.ogg",
@@ -547,7 +767,11 @@
       "sha256": "a54b14916caecd9a99e63ac75147c25a08a74cab8c7b4afa279cbccaf278ad89",
       "seconds": 6.175,
       "chunks": 1,
-      "renderKey": "f80122b71ff18436c2d02e27e53391f5993026097ae38ea7e3c9d3ed681e2dce"
+      "renderKey": "f80122b71ff18436c2d02e27e53391f5993026097ae38ea7e3c9d3ed681e2dce",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/zoom.ogg",
@@ -556,7 +780,11 @@
       "sha256": "f0b2b29a5bcd369f30ad31a5bd3980128566b6861545b3e72329ab6218dd994e",
       "seconds": 4.6,
       "chunks": 1,
-      "renderKey": "85bbdda1a8bb13f11476bc246b330653bb29f73994c04ba6d1eeec0cde162b7e"
+      "renderKey": "85bbdda1a8bb13f11476bc246b330653bb29f73994c04ba6d1eeec0cde162b7e",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/zoom.ogg",
@@ -565,7 +793,11 @@
       "sha256": "dea467fd9ae9823fb0c18af9481608728419f273398a2f9fb8c599d6a84dbbc1",
       "seconds": 5.775,
       "chunks": 1,
-      "renderKey": "740be2c6a78cdedffe0d99d62de03dfe1b492a854b1623bad6dc54b1b39c9658"
+      "renderKey": "740be2c6a78cdedffe0d99d62de03dfe1b492a854b1623bad6dc54b1b39c9658",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/pan.ogg",
@@ -574,7 +806,11 @@
       "sha256": "d550e7601ba5de0c2c7a160af53afebefbfaea9b4805df5654a8e0e59db3eca7",
       "seconds": 5.775,
       "chunks": 1,
-      "renderKey": "9d04630e4e072481d5aa25ed626dc741adb4b1e374bac1a4c12cd53d613574a7"
+      "renderKey": "9d04630e4e072481d5aa25ed626dc741adb4b1e374bac1a4c12cd53d613574a7",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/pan.ogg",
@@ -583,7 +819,11 @@
       "sha256": "663afb062d52bd71b28e329fc4f795f9d73d4ae1417957524e18389ac0dc015f",
       "seconds": 5.275,
       "chunks": 1,
-      "renderKey": "fa5061ac79c8403be6c8e2d78b40abd8a0afccf3980b49dfa64790aa47559359"
+      "renderKey": "fa5061ac79c8403be6c8e2d78b40abd8a0afccf3980b49dfa64790aa47559359",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/orbit.ogg",
@@ -592,7 +832,11 @@
       "sha256": "f6c44efd77286e50ca2874ba9d14ad40c92b405520b7ed9f906bdd5005d5620c",
       "seconds": 6.025,
       "chunks": 1,
-      "renderKey": "581ef5f54d6d1a5ae59baf105798b5e9317632a63b750b94891722f28b564b69"
+      "renderKey": "581ef5f54d6d1a5ae59baf105798b5e9317632a63b750b94891722f28b564b69",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/orbit.ogg",
@@ -601,7 +845,11 @@
       "sha256": "c79c8f4dbd81e59d0492ef2364f68550da15bba36585a4e10369dde7f60abb79",
       "seconds": 4.5,
       "chunks": 1,
-      "renderKey": "8e4dd59156379f120d6539addca159b57b8cd0f4feea30ced3782a621313fe23"
+      "renderKey": "8e4dd59156379f120d6539addca159b57b8cd0f4feea30ced3782a621313fe23",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/fit.ogg",
@@ -610,7 +858,11 @@
       "sha256": "1e7a66ff6a2d7447b01f6a7197de0e708ee03ea96750c477b4cb9cf1b1e627d2",
       "seconds": 2.75,
       "chunks": 1,
-      "renderKey": "af5f85334f589deb3e67894bc240f797c43a74397971a4e2218f2b313fb51c56"
+      "renderKey": "af5f85334f589deb3e67894bc240f797c43a74397971a4e2218f2b313fb51c56",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/fit.ogg",
@@ -619,7 +871,11 @@
       "sha256": "48b10abc49684a9d7a5ae56ecf340f5166167d38807ff25f317b5d6b9c5c3533",
       "seconds": 2.925,
       "chunks": 1,
-      "renderKey": "7afa5f6ce30b14b33f0ae2dadd575f6ba7785327e1588211644a7a2185176296"
+      "renderKey": "7afa5f6ce30b14b33f0ae2dadd575f6ba7785327e1588211644a7a2185176296",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/front.ogg",
@@ -628,7 +884,11 @@
       "sha256": "3ac40a502f75fc35ff0d1f0794cd0855942df608418cf388b1dfeb1095d9edd5",
       "seconds": 4.225,
       "chunks": 1,
-      "renderKey": "412439613ec4c3e0fb2e3779e16027bf87ce23be5f971d957c10e98b7882b30e"
+      "renderKey": "412439613ec4c3e0fb2e3779e16027bf87ce23be5f971d957c10e98b7882b30e",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/front.ogg",
@@ -637,7 +897,11 @@
       "sha256": "30156c04f8c195750af9564a9460fd0704ccb5d7095f749bc8d195f7b58a2e83",
       "seconds": 4.025,
       "chunks": 1,
-      "renderKey": "f439629ee25b1ac5574171e0dc14be023161b125681c5ab7ee2d11ab955c3881"
+      "renderKey": "f439629ee25b1ac5574171e0dc14be023161b125681c5ab7ee2d11ab955c3881",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/start-circle.ogg",
@@ -646,7 +910,11 @@
       "sha256": "588efd0b174472d9689738f2149ce93dd9c037f0399c95aa1f2d48a26f38615f",
       "seconds": 8.775,
       "chunks": 1,
-      "renderKey": "de4019503bd81e593627dae6ef45eb1252aa8cba7bb8e5af504cb9d4a767c64a"
+      "renderKey": "de4019503bd81e593627dae6ef45eb1252aa8cba7bb8e5af504cb9d4a767c64a",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/start-circle.ogg",
@@ -655,7 +923,11 @@
       "sha256": "abd85a3bc52f057ab4dd9b489690d8e661e68d2a5865c0f8449518215ff42a2e",
       "seconds": 3.75,
       "chunks": 1,
-      "renderKey": "7e72e3525b3ca94dee35301f7f09ee6b732328dc3fe18770dfa9d8f5b51f96f3"
+      "renderKey": "7e72e3525b3ca94dee35301f7f09ee6b732328dc3fe18770dfa9d8f5b51f96f3",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/side.ogg",
@@ -664,7 +936,11 @@
       "sha256": "8e082815736afc6181389269073ae7b4da6339bfbf7d4308e5268a7179904e04",
       "seconds": 4.125,
       "chunks": 1,
-      "renderKey": "1a1c76e1000d6b9489a97d770c4ac1d062b4a41b396dd80919e849119390df10"
+      "renderKey": "1a1c76e1000d6b9489a97d770c4ac1d062b4a41b396dd80919e849119390df10",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/side.ogg",
@@ -673,7 +949,11 @@
       "sha256": "c63cb68f55ce6107052fdfaf49f28fd434a10e8c2f5a6b9fb7bb33536498475d",
       "seconds": 6.525,
       "chunks": 1,
-      "renderKey": "9695f04b7ebb3c00ab78ec2adb2c5e5c6800d99c5d4cf4bbaaae5a6ff9748342"
+      "renderKey": "9695f04b7ebb3c00ab78ec2adb2c5e5c6800d99c5d4cf4bbaaae5a6ff9748342",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/circle.ogg",
@@ -682,7 +962,11 @@
       "sha256": "426ceba4e30d997b7cfd9a0b0b5a326184a767454e496284579a8d241ed55a85",
       "seconds": 2.45,
       "chunks": 1,
-      "renderKey": "88b63023e571612a7ea6143230c0bfddbbcb02f74d8bf591f2c3283a93574733"
+      "renderKey": "88b63023e571612a7ea6143230c0bfddbbcb02f74d8bf591f2c3283a93574733",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/circle.ogg",
@@ -691,7 +975,11 @@
       "sha256": "e182f94f6f0b33f934d477bd332ed146af517c4fcf6943d63d98a4d1339518ff",
       "seconds": 5.6,
       "chunks": 1,
-      "renderKey": "c886de49512edb582d8670c156af8925fe8632b8e6f4c9305bf0b824bf84e1a9"
+      "renderKey": "c886de49512edb582d8670c156af8925fe8632b8e6f4c9305bf0b824bf84e1a9",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/center.ogg",
@@ -700,52 +988,38 @@
       "sha256": "46a59d72af45ba831be327b9bb7b1e85525066db1c8068f25522c5dcc781015a",
       "seconds": 5.725,
       "chunks": 1,
-      "renderKey": "68ccb81f8a1443d1e1c7e343531b50cfaec5c9d495dc813700fd830fe22ca643"
+      "renderKey": "68ccb81f8a1443d1e1c7e343531b50cfaec5c9d495dc813700fd830fe22ca643",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/center.ogg",
-      "text": "The circle now has a center. Next you will give it a precise size.",
+      "text": "The circle now has a center. Next you will choose a rough size.",
       "source": "steps.js · center · review",
-      "sha256": "c770d138b5350f287c2a05fac165a42bb34bcffb343b872832ac0eb456ada41d",
-      "seconds": 4.25,
+      "sha256": "b27dab8f9730be92f5ec87d2705431e3f3e09f99401e71ebf09f48a2165225d4",
+      "seconds": 4.05,
       "chunks": 1,
-      "renderKey": "8d2eedbee08311472a93e2fcaf19cf02bbf50c1afae8e75797139b3f72c03e86"
+      "renderKey": "680a7b812bc65185c4b9933624c266b4599585e658621d2f50a15db2cdd21866"
     },
     {
-      "path": "audio/tasks/diameter.ogg",
-      "text": "Move the pointer away from the center to reveal the Diameter box. Select the whole number in the box and replace it with ten. Choose “Confirm diameter” when it appears in the lesson.",
-      "source": "steps.js · diameter · text",
-      "sha256": "2368fc7817292cc9a9c86c41ed3dda67ed7ca4213fe742edd63ea9d308b5bf54",
-      "seconds": 11.75,
+      "path": "audio/tasks/rim.ogg",
+      "text": "Move the pointer a little away from the center, then click on the face. Any size that stays inside the face is fine.",
+      "source": "steps.js · rim · text",
+      "sha256": "e0ebfb78608499819962c7f9e7fbc8bf8ba341e35303a83aec2e9665e6d0fa74",
+      "seconds": 7.45,
       "chunks": 1,
-      "renderKey": "06afda5e9fe81c7dc585bdbaa35a48e3d7e2467223e38413c52f0a450954a040"
+      "renderKey": "83de656bd226675fbe11190b318769b1c96eb260d0f1d6a7f53f03d450122256"
     },
     {
-      "path": "audio/diameter.ogg",
-      "text": "The diameter is ten millimeters. The radius is half that distance.",
-      "source": "steps.js · diameter · review",
-      "sha256": "e41a5fa0caf6de73be125dc74397214814b8f634bf3db12148c539fe74a95180",
-      "seconds": 4.65,
+      "path": "audio/rim.ogg",
+      "text": "The circle is drawn. Next you will give it an exact diameter.",
+      "source": "steps.js · rim · review",
+      "sha256": "375d70ef180230c4ed73d7747ba2c6337ce7783edc4a9eb8656346894cb62eaf",
+      "seconds": 4.2,
       "chunks": 1,
-      "renderKey": "7d4c5579b1cc18b757fe91f7514c3165a482ee567f7a3890d0a63f24228fcca4"
-    },
-    {
-      "path": "audio/tasks/place-circle.ogg",
-      "text": "Press Enter to accept the circle. Select Check circle below.",
-      "source": "steps.js · place-circle · text",
-      "sha256": "d30a4af075b8acc7985cbc4e9ead80bffc7afc1727a73f6e22fce6bd0eec0e98",
-      "seconds": 4.1,
-      "chunks": 1,
-      "renderKey": "7cebd9cd4b3385a7e0a75d9911c90ff65715ca1e028af42452d39a6d3cd9bd84"
-    },
-    {
-      "path": "audio/place-circle.ogg",
-      "text": "The sketch now contains a circle with a ten-millimeter driving dimension.",
-      "source": "steps.js · place-circle · review",
-      "sha256": "90083d094d11f26589fda040e158f35f2eaa8caed13e0a748fdb9b4d2fbd9148",
-      "seconds": 4.9,
-      "chunks": 1,
-      "renderKey": "c6f9550c428c4e376511db3bb45d47be7cac026deaec05e05ae5ef8012ca8fa5"
+      "renderKey": "8f2be488f51d466d4034a4b5050f4220447f616601dbe60a996dd62fd0125bb4"
     },
     {
       "path": "audio/tasks/end-tool.ogg",
@@ -754,16 +1028,110 @@
       "sha256": "790acbd6eb967a8317b7a4ebba8adadbac8497eada157dcb38f9c3b1f724dafb",
       "seconds": 4.3,
       "chunks": 1,
-      "renderKey": "ce55bdbd518b3e65499865b611bb791053a3fc6f27bb8c02bf0fd220430e9e24"
+      "renderKey": "ce55bdbd518b3e65499865b611bb791053a3fc6f27bb8c02bf0fd220430e9e24",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/end-tool.ogg",
-      "text": "You can now select the circle’s center point to constrain its position.",
+      "text": "The circle stays in the sketch. You can now select it to set its size.",
       "source": "steps.js · end-tool · review",
-      "sha256": "c9e5589b9056c8bca5e56760311bc55b2639120229ad7867294f490bc8a0aac3",
-      "seconds": 4.5,
+      "sha256": "812db0f846f9928d1eb1025a6d8a95c215a14d7c95e5060242095d5aede8b485",
+      "seconds": 4.475,
       "chunks": 1,
-      "renderKey": "42b4d8214eb3bdba0c0ee7c453d3992a040c7e59927569123bce26f6cb0333da"
+      "renderKey": "08a86ff99b2fcfaeec2234afc6e61886352db6fe98bb13cb7c346eabce6e9930"
+    },
+    {
+      "path": "audio/tasks/circle-edge.ogg",
+      "text": "Click the circle’s outline, away from its center.",
+      "source": "steps.js · circle-edge · text",
+      "sha256": "622160dbfafb75989ccec996192a975be35a1bd36e4e5e3b12b2afb79a66a621",
+      "seconds": 3.325,
+      "chunks": 1,
+      "renderKey": "5a259dc3a4acff75532f30f0e2b1975129fc91af4cb4657b2e864a92c85e6a48"
+    },
+    {
+      "path": "audio/circle-edge.ogg",
+      "text": "The selected circle is what the dimension will measure.",
+      "source": "steps.js · circle-edge · review",
+      "sha256": "cfb19f86c72db133836923dfdf77ab54244c080c1455cb00d7271d5326e1c0a3",
+      "seconds": 3.675,
+      "chunks": 1,
+      "renderKey": "0fc5b8ebdfc803b3adbc8a4111aff71914e95471d06419cbc382ced486ca78de"
+    },
+    {
+      "path": "audio/tasks/diameter-tool.ogg",
+      "text": "With the circle selected, choose Sketch Dimension.",
+      "source": "steps.js · diameter-tool · text",
+      "sha256": "47320b83b4878e569dc5752c782d346f043f3b8c0806254b696bc2f9e426274c",
+      "seconds": 3.4,
+      "chunks": 1,
+      "renderKey": "c6a19dcd2929fdeeb10e1fed9f34d31f04faa3c7c48225ace74b8f6a09fac494"
+    },
+    {
+      "path": "audio/diameter-tool.ogg",
+      "text": "For a circle, Sketch Dimension measures the diameter: the distance across through the center.",
+      "source": "steps.js · diameter-tool · review",
+      "sha256": "95dff7ce2a5e1cfcc7dbd6d0571ffeafbfbed3ce37149b2b9a00567811c2626e",
+      "seconds": 5.925,
+      "chunks": 1,
+      "renderKey": "622b9220c05294f01e7afec124a85aaba5f1ba875a10b6e1e52287a127352c4f"
+    },
+    {
+      "path": "audio/tasks/diameter-label.ogg",
+      "text": "Click in empty space just outside the circle. A box opens where you clicked.",
+      "source": "steps.js · diameter-label · text",
+      "sha256": "875ccde0e1a1a534d466a9b17ee68d49d2c646c241d58eebaf94d8fe7d9cf0e9",
+      "seconds": 5.1,
+      "chunks": 1,
+      "renderKey": "79c3cfb416b609d940616ddf243e12f8ea91c56e42cf6590e191fb9fdbfd4bf2"
+    },
+    {
+      "path": "audio/diameter-label.ogg",
+      "text": "The box contains the circle’s current diameter. You can replace it with an exact measurement.",
+      "source": "steps.js · diameter-label · review",
+      "sha256": "a2b2f6a187a97e75bcd61237e1b888ba403cc2c75662de7e8b5aeb77e2012547",
+      "seconds": 5.875,
+      "chunks": 1,
+      "renderKey": "e63d6f6155b038d532554866a0e846b3c54d125725bc598fd4979a4b4ec4922d"
+    },
+    {
+      "path": "audio/tasks/diameter.ogg",
+      "text": "In the diameter box, replace the current value with ten millimeters and press Enter.",
+      "source": "steps.js · diameter · text",
+      "sha256": "f98e8ba377220b1de9d913b44870bd7cd9f808c602d3ef11907bf5edd5e146ed",
+      "seconds": 5.5,
+      "chunks": 1,
+      "renderKey": "47240ecf7f9aa9ca3245585a7755e6b6fd6a1d99698f36115c0ce24ed61e3db6"
+    },
+    {
+      "path": "audio/diameter.ogg",
+      "text": "The circle now has a driving diameter of ten millimeters. The radius is half that distance.",
+      "source": "steps.js · diameter · review",
+      "sha256": "fd3a53d628ad66625fa4201f249e977f07cd0e963e0fc0c8714220ed176425a3",
+      "seconds": 6.35,
+      "chunks": 1,
+      "renderKey": "ad0d497122432d6d8cf39a37957468ffa8ac3bbea91e68455828c2f92af1cdeb"
+    },
+    {
+      "path": "audio/tasks/end-diameter.ogg",
+      "text": "With the sketch focused, press Escape once to end Sketch Dimension.",
+      "source": "steps.js · end-diameter · text",
+      "sha256": "fc844dd3b5d0e4d99c05996c59b21e720b9af3c3038f731b418dbba5b6c7bd0a",
+      "seconds": 4.35,
+      "chunks": 1,
+      "renderKey": "db9835c66c3995eef1e60ac78a27c8a093831563424314cd86a370ee18039269"
+    },
+    {
+      "path": "audio/end-diameter.ogg",
+      "text": "The diameter is recorded. You can now select the circle’s center point to fix its position.",
+      "source": "steps.js · end-diameter · review",
+      "sha256": "7496d6e7bb31afa70953455b23f414bc34fdb468cecc85af21b7cd06f81a5a66",
+      "seconds": 6.05,
+      "chunks": 1,
+      "renderKey": "8b54f77628fccab22c6598f8de01d5baa1d87f1585d79459e25ce1fe83e266f5"
     },
     {
       "path": "audio/tasks/select-center.ogg",
@@ -772,7 +1140,11 @@
       "sha256": "a0123ba625e33a9d797ebb531c3379d5f21ae9eee771cf953523dc990a6d899f",
       "seconds": 2.75,
       "chunks": 1,
-      "renderKey": "ac70060820215fae65daf1259a57e5d4d5d57dd344efd5daa41f21702f3c9442"
+      "renderKey": "ac70060820215fae65daf1259a57e5d4d5d57dd344efd5daa41f21702f3c9442",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/select-center.ogg",
@@ -781,7 +1153,11 @@
       "sha256": "8d6eb473b13a0508b23a9b261a382aa68c9d9e4dd18dcfbfafda38556048ab35",
       "seconds": 6.225,
       "chunks": 1,
-      "renderKey": "d4a745eeef00eeef5912d0cc8e919c13e34d8687566740dd1694258db9e5ae9e"
+      "renderKey": "d4a745eeef00eeef5912d0cc8e919c13e34d8687566740dd1694258db9e5ae9e",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/fix-center.ogg",
@@ -790,7 +1166,11 @@
       "sha256": "043314b0e6001018de8527c3ad833534e6512c1b167ca221d102c98b20207154",
       "seconds": 11.325,
       "chunks": 1,
-      "renderKey": "df3cb6d8a51541d56488224f2683369b7a623bf2a2d11520f0d6aadcc88b718d"
+      "renderKey": "df3cb6d8a51541d56488224f2683369b7a623bf2a2d11520f0d6aadcc88b718d",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/fix-center.ogg",
@@ -799,7 +1179,11 @@
       "sha256": "1302e732e0251d9213b14f54ca32102cd361cd8ce5868cb9763bf3b6f95eba40",
       "seconds": 5.75,
       "chunks": 1,
-      "renderKey": "710f6b3d7fe3cd264dcdde944362fa8a3b675f2977491ff7cc9f9cf0135dfc5d"
+      "renderKey": "710f6b3d7fe3cd264dcdde944362fa8a3b675f2977491ff7cc9f9cf0135dfc5d",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/finish-circle.ogg",
@@ -808,7 +1192,11 @@
       "sha256": "ab0ea8c476a8c2d3a0fdd9ab4dd0e07d4dc2b3fadde1e38532b5de8c88331327",
       "seconds": 7.65,
       "chunks": 1,
-      "renderKey": "878e96f3cfcc8213982244f3ad31c56e5463ffdb625c01ce5f8cf8582b4e1b65"
+      "renderKey": "878e96f3cfcc8213982244f3ad31c56e5463ffdb625c01ce5f8cf8582b4e1b65",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/finish-circle.ogg",
@@ -817,7 +1205,11 @@
       "sha256": "a0b6b9f83a5f8b786d422ce9695e61cfd1af325cf1ed8d9d650c3613b084e069",
       "seconds": 3.25,
       "chunks": 1,
-      "renderKey": "1d4c48c3acb17ac5de0573c10148bb00ca0216cd6c20e1886be7c6c26b35ee5d"
+      "renderKey": "1d4c48c3acb17ac5de0573c10148bb00ca0216cd6c20e1886be7c6c26b35ee5d",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/open-cut.ogg",
@@ -826,7 +1218,11 @@
       "sha256": "9dee7c6ebcf2b9c2242021b11fae73b6c8a64c68ab4f70b0f042838186b755c9",
       "seconds": 8.375,
       "chunks": 1,
-      "renderKey": "ad653bfbf7773495289076cc0af37aeb8772859b85de72d34b3a4ebfc7c45c51"
+      "renderKey": "ad653bfbf7773495289076cc0af37aeb8772859b85de72d34b3a4ebfc7c45c51",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/open-cut.ogg",
@@ -835,7 +1231,11 @@
       "sha256": "1e43c9f59ef2670a4e0bc02f381b1287fb9686f26f5b38e83bdaf33f24c67c72",
       "seconds": 4.9,
       "chunks": 1,
-      "renderKey": "838fded11b8141895560cbdbc14777f536aa6cca00b545f02b60ea9c463681a5"
+      "renderKey": "838fded11b8141895560cbdbc14777f536aa6cca00b545f02b60ea9c463681a5",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/disk.ogg",
@@ -844,7 +1244,11 @@
       "sha256": "b045b2e58904ad37f7f0953c885fbd35846115418203080f5af6ffc0af669e26",
       "seconds": 11.525,
       "chunks": 1,
-      "renderKey": "6bc560ec4358b95be9754c6cd74616e3431e31732ae524ee761b50d30abfcaf0"
+      "renderKey": "6bc560ec4358b95be9754c6cd74616e3431e31732ae524ee761b50d30abfcaf0",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/disk.ogg",
@@ -853,7 +1257,11 @@
       "sha256": "41807aff166d3bb1400a0e5cc09bdf917bd1e33e2d0135240ba445b64fbfb637",
       "seconds": 4.225,
       "chunks": 1,
-      "renderKey": "61f355aa2e678b7fae9f33cb7a54848d8b35d020224cd585d622c625ff6a0267"
+      "renderKey": "61f355aa2e678b7fae9f33cb7a54848d8b35d020224cd585d622c625ff6a0267",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/cut-op.ogg",
@@ -862,7 +1270,11 @@
       "sha256": "c9b12219a8c8ab8f23e868afb4098ad5ad0a71154e4145069e475af21b79fb93",
       "seconds": 2.1,
       "chunks": 1,
-      "renderKey": "b86cbc57de535a0c51fcc5e076333f462f1c8258efef4d03eef5246d4b794e2d"
+      "renderKey": "b86cbc57de535a0c51fcc5e076333f462f1c8258efef4d03eef5246d4b794e2d",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/cut-op.ogg",
@@ -871,7 +1283,11 @@
       "sha256": "06928e38bf3f3be00275d560de36c71b7a79c82b886b7eb4a21ef99f645283e7",
       "seconds": 4.3,
       "chunks": 1,
-      "renderKey": "3e9a14b007672787f6d9e0e870ee3474380d2167a795c5d484976388e0712c50"
+      "renderKey": "3e9a14b007672787f6d9e0e870ee3474380d2167a795c5d484976388e0712c50",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/extent.ogg",
@@ -880,7 +1296,11 @@
       "sha256": "2f26a3607961088a77ebe8fb1b22b7f4ca22ac7ce7c194bc7fc2db6d073451f2",
       "seconds": 1.75,
       "chunks": 1,
-      "renderKey": "bd0f74c98ed070cc3ec2fcc12402b91546b66a01604e31743a6af2b2be4a65aa"
+      "renderKey": "bd0f74c98ed070cc3ec2fcc12402b91546b66a01604e31743a6af2b2be4a65aa",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/extent.ogg",
@@ -889,7 +1309,11 @@
       "sha256": "c9437a0de07f1d8ab3d65a3a62d9da72f6abd657e26df4cdd3386f35a7ee25d5",
       "seconds": 3.825,
       "chunks": 1,
-      "renderKey": "b94e5a1afdcd0902544064e8f518eac11c83d6e2a1cd951af9dbba0e9fbb878e"
+      "renderKey": "b94e5a1afdcd0902544064e8f518eac11c83d6e2a1cd951af9dbba0e9fbb878e",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/direction.ogg",
@@ -898,7 +1322,11 @@
       "sha256": "be24c842b48300232bea716fdca89f9f3983e4cece99075fc6cc9484201397a1",
       "seconds": 5.775,
       "chunks": 1,
-      "renderKey": "89951bd8441d3e28a9bab4f3f1c9bcc6345818cf5fd499400db1152ef98e7429"
+      "renderKey": "89951bd8441d3e28a9bab4f3f1c9bcc6345818cf5fd499400db1152ef98e7429",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/direction.ogg",
@@ -907,7 +1335,11 @@
       "sha256": "60b565e3b407462124654c2845e9a215dc99dc8336e25df6b4dd8e7bfee6792d",
       "seconds": 4.4,
       "chunks": 1,
-      "renderKey": "d10b49b9e157fa737edba623be2b53f571e2bc2fc53130e4f93d61281dd04ae8"
+      "renderKey": "d10b49b9e157fa737edba623be2b53f571e2bc2fc53130e4f93d61281dd04ae8",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/commit-cut.ogg",
@@ -916,7 +1348,11 @@
       "sha256": "e880a663d609e3d0deb6aec1731befe5c21a19f0f26462f50fe7561252f3d74a",
       "seconds": 1.55,
       "chunks": 1,
-      "renderKey": "0ba22053d2492e254a74faf300647155e87a665aceccf12fb9b85b0c1069ff0b"
+      "renderKey": "0ba22053d2492e254a74faf300647155e87a665aceccf12fb9b85b0c1069ff0b",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/commit-cut.ogg",
@@ -925,7 +1361,11 @@
       "sha256": "8b9ad857a2c41fcae4b82fe9fb6fc012aad69a32c56f25b49a96cd4390576a4c",
       "seconds": 8.775,
       "chunks": 1,
-      "renderKey": "4de5f4d571ab572c430233ed1415866b7878d4f33e802c17f0e4e755c8f7b6f7"
+      "renderKey": "4de5f4d571ab572c430233ed1415866b7878d4f33e802c17f0e4e755c8f7b6f7",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/tasks/home.ogg",
@@ -934,7 +1374,11 @@
       "sha256": "743554263544ad37ed1e29e966d7b238b5c8d943682b069764ab8508dabfbe4c",
       "seconds": 3.15,
       "chunks": 1,
-      "renderKey": "4e9bc88c358074bb81102c0c62378b9684e02fb43e1fddd149bac468672fd976"
+      "renderKey": "4e9bc88c358074bb81102c0c62378b9684e02fb43e1fddd149bac468672fd976",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     },
     {
       "path": "audio/home.ogg",
@@ -943,7 +1387,11 @@
       "sha256": "96afac00890b06ba44d57fa4d26645989721225de9e8b954581651cf3a9bd220",
       "seconds": 6.725,
       "chunks": 1,
-      "renderKey": "da622df3ac3fad0dfbece9cd566d32e8b32b3cba3b64ccbe7bb24c8b8a449897"
+      "renderKey": "da622df3ac3fad0dfbece9cd566d32e8b32b3cba3b64ccbe7bb24c8b8a449897",
+      "renderedWith": {
+        "node": "v24.22.3",
+        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
+      }
     }
   ]
 }

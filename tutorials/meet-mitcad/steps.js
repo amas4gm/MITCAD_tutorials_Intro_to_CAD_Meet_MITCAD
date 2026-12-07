@@ -81,19 +81,25 @@ chapter = "Sketch the hole";
 task("start-circle", "Start the second sketch", "Click Create Sketch. If MITCAD is already asking for a plane or face, find the cube’s front face and confirm in the lesson.", "This time an existing flat face will support the sketch.", {command:"sketch.create"}, {mode:"pick_plane"});
 task("side", "Choose the front face", "Click inside the square face facing you, away from its edges.", "This sketch is attached to a vertical face. Its circle will define what the second extrusion removes.", {plane:"face"}, {plane:"face"}, {test:"side"});
 command("circle", "Choose Center Diameter Circle", "Select Center Diameter Circle.", "The first point locates the center. Diameter controls the distance across the circle.", "sketch.circle");
-// Esc inside Circle takes back its center; a second Esc ends the tool. A page
-// can't block Esc, so these steps send the learner back to redo what was lost.
-const circleLost = {tool:"sketch.circle", toolStep:"circle", pointStep:"center",
-  toolText:"The Circle tool ended, so the unfinished circle is gone. Choose Center Diameter Circle again.",
-  pointText:"Esc took back the circle’s center. Place the center again, then type the diameter.",
-  pointButton:"Place the center again"};
-task("center", "Place the circle center", "Click near the middle of the face. Leave room for a 10 mm circle on every side.", "The circle now has a center. Next you will give it a precise size.", {view:true}, {point:["grid","free","origin","x_axis","y_axis","body_center","intersection"]},
-  {lostInput:{tool:circleLost.tool, toolStep:"circle", toolText:circleLost.toolText}});
-task("diameter", "Set the diameter", "Without clicking, type 10. The Diameter box beside the pointer takes what you type. Choose “Confirm diameter” when it appears in the lesson.", "The diameter is ten millimeters. The radius is half that distance.", {field:"diameter"}, {field:"diameter",value:"10 mm"},
-  {confirmAfter:"Confirm diameter", lostInput:circleLost,
-   mismatchText:"Don’t click yet: a click would place the circle. Type 10 on the keyboard first."});
-check("place-circle", "Place the circle", "Press Enter to accept the circle. Select Check circle below.", "The sketch now contains a circle with a ten-millimeter driving dimension.", {view:true}, "diameter", {keys:["Enter"],button:"Check circle"});
-task("end-tool", "End the circle tool", "With the sketch focused, press Esc once to leave the circle tool.", "You can now select the circle’s center point to constrain its position.", {view:true}, null, {keys:["Esc"],button:"Circle tool ended"});
+// The circle is drawn with two clicks and sized afterwards with Sketch
+// Dimension, as the square was. Typing into the tool's own Diameter box
+// fails in MITCAD 0.83 once the lesson pane has the keyboard: the digits
+// switch views instead. Esc ending the Circle tool sends the learner back to
+// choose it again; an Esc that only takes back the center is caught by the
+// "circle-drawn" check, which asks for one more click.
+const circleEnded = {tool:"sketch.circle", toolStep:"circle",
+  toolText:"The Circle tool ended, so the unfinished circle is gone. Choose Center Diameter Circle again."};
+const circlePoint = ["grid","free","origin","x_axis","y_axis","body_center","intersection"];
+task("center", "Place the circle center", "Click near the middle of the face. Leave room for a 10 mm circle on every side.", "The circle now has a center. Next you will choose a rough size.", {view:true}, {point:circlePoint},
+  {lostInput:circleEnded});
+task("rim", "Draw the circle", "Move the pointer a little away from the center, then click on the face. Any size that stays inside the face is fine.", "The circle is drawn. Next you will give it an exact diameter.", {view:true}, {point:circlePoint},
+  {test:"circle-drawn", lostInput:circleEnded});
+task("end-tool", "End the circle tool", "With the sketch focused, press Esc once to leave the circle tool.", "The circle stays in the sketch. You can now select it to set its size.", {view:true}, null, {keys:["Esc"],button:"Circle tool ended"});
+task("circle-edge", "Select the circle", "Click the circle’s outline, away from its center.", "The selected circle is what the dimension will measure.", {view:"sketch_curve"}, {pick:"sketch_curve"});
+command("diameter-tool", "Start a dimension for the diameter", "With the circle selected, choose Sketch Dimension.", "For a circle, Sketch Dimension measures the diameter: the distance across through the center.", "sketch.dimension");
+task("diameter-label", "Place the diameter label", "Click in empty space just outside the circle. A box opens where you clicked.", "The box contains the circle’s current diameter. You can replace it with an exact measurement.", {view:true}, null, {button:"I see the diameter box"});
+check("diameter", "Give the circle a 10 mm diameter", "In the diameter box, replace the current value with 10 mm and press Enter.", "The circle now has a driving diameter of ten millimeters. The radius is half that distance.", {view:true}, "diameter", {keys:["Enter"],button:"Check diameter"});
+task("end-diameter", "Put down the Dimension tool", "With the sketch focused, press Esc once to end Sketch Dimension.", "The diameter is recorded. You can now select the circle’s center point to fix its position.", {view:true}, null, {keys:["Esc"],button:"Dimension tool ended"});
 task("select-center", "Select the center point", "Click the point in the middle of the circle.", "Fixing just the center keeps its location steady while the diameter continues to control size.", {view:"sketch_point"}, {pick:"sketch_point"});
 command("fix-center", "Fix the center", "If the center can move, choose Fix/Unfix with only the center point selected. If it is already constrained, locate the point and choose “Center is constrained” in the lesson.", "The sketch is fully defined. Both the circle’s size and its location are constrained.", "sketch.constraint.fix", {test:"circle"});
 task("finish-circle", "Finish the circle sketch", "Click Finish Sketch. If the sketch is already closed, find the finished profile in the viewport and confirm in the lesson.", "The circular region is ready to become a hole.", {command:"sketch.finish"}, {mode:"idle"}, {reviewPause:inspectResult});

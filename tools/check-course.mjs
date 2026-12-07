@@ -65,6 +65,7 @@ const api = {
 for (const [id,ref,sketch] of [
   ["width-edge",{sketch:"F7",curve:"top"},rectangle],
   ["height-edge",{sketch:"F7",curve:"right"},rectangle],
+  ["circle-edge",{sketch:"F18",curve:"c3"},circle],
   ["select-center",{sketch:"F18",point:"p42"},circle]
 ]) {
   const local = {...api,query:async () => sketch};
@@ -91,13 +92,23 @@ for (const [id,ref,sketch] of [
 await assert.rejects(lesson.prepareStep(stepFor("width-edge"),{...api,query:async () => ({...rectangle,entities:[]})}),/Could not identify/);
 await assert.rejects(lesson.prepareStep(stepFor("height-edge"),{...api,cad:{state:async () => ({mode:"sketch",tool:"sketch.dimension"})}}),/Leave the drawing tool/);
 assert.deepEqual(plain((await lesson.prepareStep(stepFor("rectangle"),api)).done),{tool_entered:"sketch.rectangle"});
-for (const id of ["end-rectangle","end-width","end-tool"]) {
+for (const id of ["end-rectangle","end-width","end-tool","end-diameter"]) {
   const step = stepFor(id);
   assert.equal(step.exitSketchTool,true,"Tool exit must preserve the modeling input hold.");
   assert.equal(await lesson.check(step.test,api),"");
   assert.match(await lesson.check(step.test,{cad:{state:async () => ({mode:"sketch",tool:"sketch.dimension"})}}),/until the tool ends/);
   assert.match(await lesson.check(step.test,{cad:{state:async () => ({mode:"idle",tool:"selection"})}}),/Keep the sketch open/);
 }
+assert.deepEqual(plain((await lesson.prepareStep(stepFor("diameter-tool"),api)).done),{tool_entered:"sketch.dimension"});
+// The circle is drawn by two clicks; one Esc between them leaves no circle.
+const drawn = entities => ({query:async () => ({solved:true,curves:{circle:entities.length},dimensions:[],profiles:[],entities})});
+assert.equal(await lesson.check("circle-drawn",drawn(circle.entities.filter(e => e.type === "circle"))),"");
+assert.match(await lesson.check("circle-drawn",drawn([])),/Click once more/);
+assert.match(await lesson.check("circle-drawn",drawn([{id:"big",type:"circle",geometry:{center:[0,0],radius:20}}])),/inside the face/);
+assert.equal(stepFor("rim").test,"circle-drawn");
+assert.equal(stepFor("rim").lostInput.toolStep,"circle");
+assert.equal(stepFor("diameter").test,"diameter");
+assert.equal(steps.some(step => step.done?.field),false,"Don't ask for typing into a drawing tool's value box (MITCAD 0.83 sends the digits to view shortcuts).");
 assert.deepEqual(plain(stepFor("timeline").target),{timeline:true});
 assert.equal(stepFor("timeline").timelineObservation,undefined);
 const browser = await lesson.prepareStep(stepFor("browser"),api);

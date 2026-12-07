@@ -359,28 +359,18 @@
     },
     {
       "path": "audio/center.ogg",
-      "text": "The circle now has a center. Next you will give it a precise size.",
+      "text": "The circle now has a center. Next you will choose a rough size.",
       "source": "steps.js · center · review"
     },
     {
-      "path": "audio/tasks/diameter.ogg",
-      "text": "Move the pointer away from the center to reveal the Diameter box. Select the whole number in the box and replace it with ten. Choose “Confirm diameter” when it appears in the lesson.",
-      "source": "steps.js · diameter · text"
+      "path": "audio/tasks/rim.ogg",
+      "text": "Move the pointer a little away from the center, then click on the face. Any size that stays inside the face is fine.",
+      "source": "steps.js · rim · text"
     },
     {
-      "path": "audio/diameter.ogg",
-      "text": "The diameter is ten millimeters. The radius is half that distance.",
-      "source": "steps.js · diameter · review"
-    },
-    {
-      "path": "audio/tasks/place-circle.ogg",
-      "text": "Press Enter to accept the circle. Select Check circle below.",
-      "source": "steps.js · place-circle · text"
-    },
-    {
-      "path": "audio/place-circle.ogg",
-      "text": "The sketch now contains a circle with a ten-millimeter driving dimension.",
-      "source": "steps.js · place-circle · review"
+      "path": "audio/rim.ogg",
+      "text": "The circle is drawn. Next you will give it an exact diameter.",
+      "source": "steps.js · rim · review"
     },
     {
       "path": "audio/tasks/end-tool.ogg",
@@ -389,8 +379,58 @@
     },
     {
       "path": "audio/end-tool.ogg",
-      "text": "You can now select the circle’s center point to constrain its position.",
+      "text": "The circle stays in the sketch. You can now select it to set its size.",
       "source": "steps.js · end-tool · review"
+    },
+    {
+      "path": "audio/tasks/circle-edge.ogg",
+      "text": "Click the circle’s outline, away from its center.",
+      "source": "steps.js · circle-edge · text"
+    },
+    {
+      "path": "audio/circle-edge.ogg",
+      "text": "The selected circle is what the dimension will measure.",
+      "source": "steps.js · circle-edge · review"
+    },
+    {
+      "path": "audio/tasks/diameter-tool.ogg",
+      "text": "With the circle selected, choose Sketch Dimension.",
+      "source": "steps.js · diameter-tool · text"
+    },
+    {
+      "path": "audio/diameter-tool.ogg",
+      "text": "For a circle, Sketch Dimension measures the diameter: the distance across through the center.",
+      "source": "steps.js · diameter-tool · review"
+    },
+    {
+      "path": "audio/tasks/diameter-label.ogg",
+      "text": "Click in empty space just outside the circle. A box opens where you clicked.",
+      "source": "steps.js · diameter-label · text"
+    },
+    {
+      "path": "audio/diameter-label.ogg",
+      "text": "The box contains the circle’s current diameter. You can replace it with an exact measurement.",
+      "source": "steps.js · diameter-label · review"
+    },
+    {
+      "path": "audio/tasks/diameter.ogg",
+      "text": "In the diameter box, replace the current value with ten millimeters and press Enter.",
+      "source": "steps.js · diameter · text"
+    },
+    {
+      "path": "audio/diameter.ogg",
+      "text": "The circle now has a driving diameter of ten millimeters. The radius is half that distance.",
+      "source": "steps.js · diameter · review"
+    },
+    {
+      "path": "audio/tasks/end-diameter.ogg",
+      "text": "With the sketch focused, press Escape once to end Sketch Dimension.",
+      "source": "steps.js · end-diameter · text"
+    },
+    {
+      "path": "audio/end-diameter.ogg",
+      "text": "The diameter is recorded. You can now select the circle’s center point to fix its position.",
+      "source": "steps.js · end-diameter · review"
     },
     {
       "path": "audio/tasks/select-center.ogg",

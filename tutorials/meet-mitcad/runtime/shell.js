@@ -9,6 +9,11 @@
   const recordings = window.lessonRecordings || {};
   const escape = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;")
     .replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+  // Glossary words in the welcome and finish text are marked like the lesson's.
+  const glossary = window.LessonGlossary;
+  const rich = value => glossary ? glossary.html(value) : escape(value);
+  const glossaryEntries = glossary ? glossary.used([intro.lead, ...(intro.sections || []).map(section => section.text),
+    ...(course.steps || []).flatMap(step => [step.text, step.review]), finish.text]) : [];
   document.title = course.title;
   document.body.insertAdjacentHTML("beforeend", `
   <header class="course-header">
@@ -19,7 +24,7 @@
     </div>
     <div id="device-switch" class="device-switch" role="group" aria-label="Show inputs for" hidden>
       <button id="use-mouse" type="button" aria-pressed="false" aria-label="Mouse" title="Mouse"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="5.5"/><path d="M12 2.5V10M6.5 10H17.5M12 5.5V7.5"/></svg></button>
-      <button id="use-trackpad" type="button" aria-pressed="false" aria-label="Touchpad" title="Touchpad"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="2.5" width="21" height="14" rx="2.5"/><path d="M7 8.6A5 5 0 0 1 15 8.6"/><path d="M11 10.5L13.6 21.5" class="finger"/></svg></button>
+      <button id="use-trackpad" type="button" aria-pressed="false" aria-label="Touchpad" title="Touchpad"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3.5"/><path d="M2.5 14.5H21.5M12 14.5V20"/></svg></button>
     </div>
     <label class="sound-control"><input id="sound" type="checkbox" checked> Sound</label>
   </header>
@@ -29,8 +34,13 @@
       <p class="eyebrow">Getting started</p>
       <h1 id="welcome-title">${escape(intro.title || course.title)}</h1>
       ${intro.image ? `<img class="result-image" src="${escape(intro.image.src)}" alt="${escape(intro.image.alt)}" width="${Number(intro.image.width) || 480}" height="${Number(intro.image.height) || 320}">` : ""}
-      ${intro.lead ? `<p class="lead">${escape(intro.lead)}</p>` : ""}
-      ${(intro.sections || []).map(section => (section.heading ? `<h2>${escape(section.heading)}</h2>` : "") + `<p>${escape(section.text)}</p>`).join("")}
+      ${intro.lead ? `<p class="lead">${rich(intro.lead)}</p>` : ""}
+      ${(intro.sections || []).map(section => (section.heading ? `<h2>${escape(section.heading)}</h2>` : "") + `<p>${rich(section.text)}</p>`).join("")}
+      ${glossaryEntries.length ? `<details id="glossary" class="glossary">
+        <summary>Glossary: ${glossaryEntries.length} words used in this lesson</summary>
+        <p>In the lesson, these words are underlined with dots. Point to one, tap it or tab to it to see what it means.</p>
+        <dl>${glossaryEntries.map(entry => `<dt>${escape(entry.term)}</dt><dd>${escape(entry.definition)}</dd>`).join("")}</dl>
+      </details>` : ""}
       <details class="welcome-audio" ${recordings["welcome.ogg"] ? "" : "hidden"}>
         <summary>Listen to the introduction</summary>
         <audio id="welcome-audio" controls preload="none" aria-label="Welcome narration"></audio>
@@ -78,12 +88,13 @@
     <section id="complete" class="lesson-panel review-panel presentation" hidden aria-labelledby="finish-title">
       <p class="eyebrow">Tutorial complete</p>
       <h2 id="finish-title" tabindex="-1">${escape(finish.title || "Lesson complete")}</h2>
-      <p class="review-explanation">${escape(finish.text || "")}</p>
+      <p class="review-explanation">${rich(finish.text || "")}</p>
       ${finish.note ? `<p>${escape(finish.note)}</p>` : ""}
       <button id="leave" class="primary full" type="button">Back to tutorials</button>
     </section>
 
     <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div id="glossary-tip" class="glossary-tip" role="tooltip" hidden></div>
   </main>
 `);
 })();

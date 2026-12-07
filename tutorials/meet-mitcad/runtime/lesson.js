@@ -23,6 +23,10 @@
   function panel(name) {
     for (const id of ["welcome", "task", "review", "complete"]) el(id).hidden = id !== name;
   }
+  // Lesson text marks glossary words (runtime/glossary.js) where available.
+  function fillText(element, text) {
+    if (window.LessonGlossary) window.LessonGlossary.fill(element,text); else element.textContent = text;
+  }
   function status(text) { el("status").textContent = text; }
   // Every step with an input demonstration offers it on demand as well.
   function setDemo(value) { demo = value || null; el("show-input").hidden = !demo; }
@@ -91,7 +95,7 @@
     finally { busyHint = false; }
   }
   function drawInstruction(text, keys) {
-    el("instruction").textContent = text;
+    fillText(el("instruction"),text);
     el("keys").replaceChildren(...keys.map(key => {
       const cap = document.createElement("kbd");
       cap.textContent = key;
@@ -282,7 +286,7 @@
       panel("review");
       el("review").querySelector(".eyebrow").textContent = skippedReason ? "Navigation options" : "Step complete";
       el("review-title").textContent = step.title;
-      el("review-text").textContent = skippedReason || step.review;
+      fillText(el("review-text"),skippedReason || step.review);
       el("next").textContent = index + 1 === steps.length ? "Finish lesson" : "Continue";
       status("");
       el("review-title").focus();
@@ -333,7 +337,7 @@
       el("progress").max = steps.length; el("progress").value = index;
       el("heading").textContent = step.title;
       el("concept").hidden = Boolean(step.review);
-      el("concept").textContent = step.review ? "" : step.text;
+      fillText(el("concept"),step.review ? "" : step.text);
       el("task-box").hidden = !step.review;
       drawInstruction(step.text, []);
       await cad.place(step.place || "left");

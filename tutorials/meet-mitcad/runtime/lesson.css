@@ -60,7 +60,6 @@ button:focus-visible, input:focus-visible, summary:focus-visible {
 .device-switch + .sound-control { margin-inline-start: 0; }
 .device-switch button { display: inline-flex; align-items: center; padding: .2rem .45rem; color: var(--copy); background: var(--pale); border: 0; }
 .device-switch svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-.device-switch svg .finger { stroke-width: 4.2; }
 .device-switch button + button { border-inline-start: 1px solid var(--control-border); }
 .device-switch button:hover { color: var(--blue-hover); }
 .device-switch button[aria-pressed="true"] { color: white; background: var(--blue); }
@@ -152,3 +151,12 @@ kbd {
 }
 
 .result-image { max-width: 100%; height: auto; border-radius: 8px; }
+
+/* Glossary: dotted words show their entry on hover, focus or tap. */
+.term { text-decoration: underline dotted var(--blue); text-underline-offset: .18em; text-decoration-thickness: 1.5px; cursor: help; }
+.term:hover, .term:focus-visible { color: var(--blue-hover); }
+.glossary-tip { position: fixed; z-index: 10; max-width: min(22rem, calc(100vw - 12px)); padding: .5rem .65rem; color: var(--ink); background: var(--pale); border: 1px solid var(--control-border); border-radius: 6px; box-shadow: 0 4px 14px rgb(24 47 75 / 18%); line-height: 1.4; }
+.glossary-tip strong { color: var(--blue); }
+.glossary dl { margin: .4rem 0 0; }
+.glossary dt { margin-top: .45rem; color: var(--ink); font-weight: 650; }
+.glossary dd { margin: .1rem 0 0; color: var(--copy); }

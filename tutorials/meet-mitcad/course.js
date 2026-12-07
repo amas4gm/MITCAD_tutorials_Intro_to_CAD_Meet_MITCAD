@@ -8,12 +8,17 @@ window.TutorialCourse = (() => {
   const sketchPicks = {
     "width-edge": {kind:"curve", axis:1, label:"the top horizontal line"},
     "height-edge": {kind:"curve", axis:0, label:"the right vertical line"},
+    "circle-edge": {kind:"curve", circle:true, label:"the circle"},
     "select-center": {kind:"point", label:"the circle’s center point"}
   };
   const samePoint = (a,b) => a?.length === 2 && b?.length === 2 && a.every((v,i) => near(v,b[i],1e-6));
   function sketchReference(sketch, pick) {
     const entities = sketch.entities ?? [];
     if (!sketch.uid || !sketch.open) return null;
+    if (pick.circle) {
+      const circles = entities.filter(e => e.type === "circle" && !e.construction);
+      return circles.length === 1 && circles[0].id ? {sketch:sketch.uid,curve:circles[0].id} : null;
+    }
     if (pick.kind === "point") {
       const circles = entities.filter(e => e.type === "circle" && !e.construction);
       if (circles.length !== 1) return null;
@@ -64,6 +69,13 @@ window.TutorialCourse = (() => {
     }
     const s = await query({query:"sketch"});
     const drives = (value, type) => s.dimensions.filter(d => !d.driven && (!type || d.type === type) && near(d.value,value));
+    if (test === "circle-drawn") {
+      const circles = (s.entities ?? []).filter(e => e.type === "circle" && !e.construction);
+      if (!circles.length) return "The circle isn’t drawn yet: Esc took back its center. Click once more on the face for the circle’s edge, then choose Check again.";
+      if (circles.length > 1) return "There is more than one circle. Use Undo until only one is left.";
+      const r = circles[0].geometry?.radius;
+      return s.solved && !s.error && r > .5 && r < 14 ? "" : "Draw one circle that stays inside the face.";
+    }
     if (test === "side") return s.plane?.face && near(Math.abs(s.normal?.[1]),1) ? "" : "Choose the vertical face seen in Front View.";
     if (s.curves.circle !== 1 || !drives(10,"diameter").length ||
                !s.profiles.some(p => near(p.area, Math.PI * 25,.01))) {
@@ -98,7 +110,7 @@ window.TutorialCourse = (() => {
   async function resume(state,api) {
     const {check} = api;
     const saved = state.progress;
-    if (saved?.state === "in_progress" && [41,steps.length].includes(saved.steps) && saved.step > 1) {
+    if (saved?.state === "in_progress" && [41,49,steps.length].includes(saved.steps) && saved.step > 1) {
       let n = saved.step-1;
       // 0.2.0 taught in-tool rectangle dimensions at positions 9–11.
       if (saved.steps === 41 && n >= 8) n = n < 11 ? indexOf("start-square") : n - 11 + indexOf("finish-square");
@@ -137,13 +149,13 @@ window.TutorialCourse = (() => {
       }
     }},
     "make-cube":{commitsPanel:true}, "commit-cut":{commitsPanel:true},
-    "place-circle":{alreadyValidText:"MITCAD already placed the shape. Check its dimensions below."}
+    diameter:{pollTest:true}, "end-diameter":{exitSketchTool:true}
   };
   const drawingTools = {
     rectangle:"sketch.rectangle", circle:"sketch.circle",
-    "width-tool":"sketch.dimension", "height-tool":"sketch.dimension"
+    "width-tool":"sketch.dimension", "height-tool":"sketch.dimension", "diameter-tool":"sketch.dimension"
   };
-  const toolExitSteps = new Set(["end-rectangle","end-width","end-tool"]);
+  const toolExitSteps = new Set(["end-rectangle","end-width","end-tool","end-diameter"]);
   async function prepareStep(step,{query,check,cad}) {
     if (drawingTools[step.id]) return {...step,done:{tool_entered:drawingTools[step.id]}};
     if (sketchPicks[step.id]) {
