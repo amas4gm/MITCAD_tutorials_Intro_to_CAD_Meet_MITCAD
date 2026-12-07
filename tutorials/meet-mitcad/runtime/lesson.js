@@ -9,6 +9,7 @@
   const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
   let index = 0, revision = 0, device, phase = "welcome", hintTimer, demo, busyHint = false;
   let pendingStep, nativeCompletion, skippedReason, soundContext, repairNext;
+  const picked = new Map(); // pick step id -> the exact entity it asked for
   const speech = el("narration");
   const recording = name => window.lessonRecordings?.[name];
   if (recording("welcome.ogg")) el("welcome-audio").src = "data:audio/ogg;base64," + recording("welcome.ogg");
@@ -349,6 +350,7 @@
       if (token !== revision) return;
       if (closed) { closedPanel(closed); return; }
       if (course.prepareStep) step = await course.prepareStep(step,panelApi);
+      if (step.done?.pick && typeof step.done.pick === "object") picked.set(step.id,step.done.pick);
       if (token !== revision) return;
       if (step.confirmIfActive && step.done) {
         const state = await cad.state();
@@ -433,6 +435,7 @@
       }
       if (course.panelRecovery) void course.panelRecovery.watchPanel(step.id,panelApi,() => token === revision && phase === "task",closedPanel);
       if (step.lostInput) void watchLostInput(step,token);
+      if (step.keepsSelection && nativeCompletion) void watchKeptSelection(step,token);
       if (step.guardPick) {
         if (alreadySelected) status("Clear the previous selection in empty space, then select the highlighted kind of geometry.");
         void watchSketchPick(step,token,alreadySelected);
@@ -468,6 +471,31 @@
       } else if (shown && !el("resume").hidden && el("resume").textContent === (lost.pointButton || "Place the point again")) {
         el("resume").hidden = true; status("");
       }
+    }
+  }
+  // A step that needs an earlier pick (choose Sketch Dimension with the line
+  // selected) mustn't let the learner clear or change that selection first:
+  // the tool would then start on nothing and the lesson would lose its way.
+  // Until the step's tool starts, the picked entity must stay the only
+  // selection; otherwise the lesson goes back to the pick step and says why.
+  async function watchKeptSelection(step,token) {
+    const pickStep = step.keepsSelection, reference = picked.get(pickStep);
+    if (!reference) return;
+    const matches = entry => Object.entries(reference).every(([key,value]) => entry?.[key] === value);
+    let wrong = 0;
+    while (revision === token && phase === "task") {
+      let state;
+      try { state = await cad.state(); } catch { return; }
+      if (revision !== token || phase !== "task") return;
+      if (state.tool && state.tool !== "selection") return; // The tool took the selection.
+      const selection = state.selection || [];
+      wrong = selection.length === 1 && matches(selection[0]) ? 0 : wrong + 1;
+      if (wrong === 2) {
+        await show(indexOf(pickStep));
+        status(step.selectionLostText || "The selection changed, so the tool would start on the wrong thing. Select it again, then keep it selected.");
+        return;
+      }
+      await pause(200);
     }
   }
   async function watchBodyRow(token,name) {

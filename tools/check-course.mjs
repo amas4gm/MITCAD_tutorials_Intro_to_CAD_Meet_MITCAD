@@ -109,6 +109,20 @@ assert.equal(stepFor("rim").test,"circle-drawn");
 assert.equal(stepFor("rim").lostInput.toolStep,"circle");
 assert.equal(stepFor("diameter").test,"diameter");
 assert.equal(steps.some(step => step.done?.field),false,"Don't ask for typing into a drawing tool's value box (MITCAD 0.83 sends the digits to view shortcuts).");
+// Selection-dependent steps go back to their pick when the selection is lost.
+for (const [id,pick] of [["width-tool","width-edge"],["height-tool","height-edge"],["diameter-tool","circle-edge"],["fix-center","select-center"]]) {
+  assert.equal(stepFor(id).keepsSelection,pick,id);
+  assert.ok(stepFor(pick).done?.pick || stepFor(pick).test === pick,id);
+}
+// Profile confirmations check the picked regions where MITCAD reports them.
+const profileApi = (selection, profiles) => ({cad:{state:async () => ({selection})},
+  query:async () => ({profiles})});
+const squareRegion = {sketch:"F7",region:"r1"}, ring = {sketch:"F7",region:"r2"};
+assert.equal(await lesson.check("square-profile",profileApi([squareRegion],[{key:"r1",area:900}])),"");
+assert.match(await lesson.check("square-profile",profileApi([squareRegion,ring],[])),/2 regions/);
+assert.match(await lesson.check("disk-profile",profileApi([ring],[{key:"r2",area:900-Math.PI*25}])),/round disk/);
+assert.equal(await lesson.check("disk-profile",profileApi([ring],[{key:"r2",area:Math.PI*25}])),"");
+assert.equal(await lesson.check("disk-profile",profileApi([],[])),"","no reported picks: the cut check decides");
 assert.deepEqual(plain(stepFor("timeline").target),{timeline:true});
 assert.equal(stepFor("timeline").timelineObservation,undefined);
 const browser = await lesson.prepareStep(stepFor("browser"),api);

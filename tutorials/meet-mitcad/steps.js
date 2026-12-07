@@ -40,7 +40,8 @@ task("end-rectangle", "Put down the Rectangle tool", "With the sketch focused, p
 task("width-edge", "Select the horizontal side", "Click the middle of the top horizontal line, away from its corners. Look for the line running parallel to the X axis.",
   "The selected horizontal line spans the width of the rectangle.", {view:"sketch_curve"}, {pick:"sketch_curve"});
 command("width-tool", "Start a dimension for the width", "With the top line selected, choose Sketch Dimension from the sketch toolbar.",
-  "A dimension follows the pointer. Its arrows show which length you are measuring.", "sketch.dimension");
+  "A dimension follows the pointer. Its arrows show which length you are measuring.", "sketch.dimension",
+  {keepsSelection:"width-edge", selectionLostText:"The top line is no longer selected, so Sketch Dimension would measure something else. Select the top line again, then keep it selected."});
 task("width-label", "Place the width label", "Click in empty space just above the middle of the top line. A box opens where you clicked.",
   "The box contains the current length of the horizontal side. You can replace that length with an exact measurement.", {view:true}, null, {button:"I see the width box"});
 check("width", "Give the rectangle a 30 mm width", "In the width box, replace the current value with 30 mm and press Enter.",
@@ -50,7 +51,8 @@ task("end-width", "Put down the Dimension tool", "With the sketch focused, press
 task("height-edge", "Select the vertical side", "Click the middle of the right vertical line, away from its corners. Look for the line running parallel to the Y axis.",
   "The selected vertical line spans the height of the rectangle.", {view:"sketch_curve"}, {pick:"sketch_curve"});
 command("height-tool", "Start a dimension for the height", "With the right line selected, choose Sketch Dimension again.",
-  "The arrows now measure the vertical side.", "sketch.dimension");
+  "The arrows now measure the vertical side.", "sketch.dimension",
+  {keepsSelection:"height-edge", selectionLostText:"The right line is no longer selected, so Sketch Dimension would measure something else. Select the right line again, then keep it selected."});
 task("height-label", "Place the height label", "Click in empty space just to the right of the middle of the vertical line. Its value box opens there.",
   "This box controls the height. The width you set earlier stays at thirty millimeters.", {view:true}, null, {button:"I see the height box"});
 check("height", "Give the rectangle a 30 mm height", "In the height box, replace the current value with 30 mm and press Enter.",
@@ -60,7 +62,7 @@ task("finish-square", "Finish the sketch", "Click Finish Sketch. If the sketch i
 chapter = "Build the cube";
 task("open-extrude", "Open Extrude", "Find Extrude on the Solid toolbar and open it. If its panel is already open, locate the Distance field and confirm in the lesson.", "Extrude gives a flat profile depth. The command panel lets you choose its distance and operation.", {command:"solid.extrude"}, {started:"solid.extrude"});
 task("square-profile", "Check the square profile", "Find Profiles in the Extrude panel. If it is empty, click inside the square. When Profiles lists one region, choose “One profile is selected” in the lesson.",
-  "The selected region supplies the cross-section of the cube.", {input:"profiles"}, null, {button:"One profile is selected"});
+  "The selected region supplies the cross-section of the cube.", {input:"profiles"}, null, {button:"One profile is selected", test:"square-profile"});
 task("depth", "Set the depth", "Find Distance in the Extrude panel and set it to 30 mm. Choose “Check distance” in the lesson while the panel is still open.", "The square now extends thirty millimeters in the third direction.", {input:"distance"}, {input:"distance",value:"30 mm"}, {confirmBefore:"Check distance",verifyText:"Set Distance to 30 mm in the open Extrude panel."});
 task("base-op", "Choose New Body", "Check the Operation field. Choose New Body if needed.", "This first extrusion adds material and creates one body.", {input:"operation"}, null, {button:"New Body is selected"});
 task("make-cube", "Commit the cube", "Click OK in the Extrude panel.", "The result is one solid cube with thirty-millimeter edges.", {input:"distance"}, {command:"solid.extrude"}, {test:"cube",reviewPause:inspectResult});
@@ -96,16 +98,17 @@ task("rim", "Draw the circle", "Move the pointer a little away from the center, 
   {test:"circle-drawn", lostInput:circleEnded});
 task("end-tool", "End the circle tool", "With the sketch focused, press Esc once, or right-click, to leave the circle tool.", "The circle stays in the sketch. You can now select it to set its size.", {view:true}, null, {keys:["Esc"],button:"Circle tool ended"});
 task("circle-edge", "Select the circle", "Click the circle’s outline, away from its center.", "The selected circle is what the dimension will measure.", {view:"sketch_curve"}, {pick:"sketch_curve"});
-command("diameter-tool", "Start a dimension for the diameter", "With the circle selected, choose Sketch Dimension.", "For a circle, Sketch Dimension measures the diameter: the distance across through the center.", "sketch.dimension");
+command("diameter-tool", "Start a dimension for the diameter", "With the circle selected, choose Sketch Dimension.", "For a circle, Sketch Dimension measures the diameter: the distance across through the center.", "sketch.dimension",
+  {keepsSelection:"circle-edge", selectionLostText:"The circle is no longer selected, so Sketch Dimension would measure something else. Select the circle again, then keep it selected."});
 task("diameter-label", "Place the diameter label", "Click in empty space just outside the circle. A box opens where you clicked.", "The box contains the circle’s current diameter. You can replace it with an exact measurement.", {view:true}, null, {button:"I see the diameter box"});
 check("diameter", "Give the circle a 10 mm diameter", "In the diameter box, replace the current value with 10 mm and press Enter.", "The circle now has a driving diameter of ten millimeters. The radius is half that distance.", {view:true}, "diameter", {keys:["Enter"],button:"Check diameter"});
 task("end-diameter", "Put down the Dimension tool", "With the sketch focused, press Esc once, or right-click, to end Sketch Dimension.", "The diameter is recorded. You can now select the circle’s center point to fix its position.", {view:true}, null, {keys:["Esc"],button:"Dimension tool ended"});
 task("select-center", "Select the center point", "Click the point in the middle of the circle.", "Fixing just the center keeps its location steady while the diameter continues to control size.", {view:"sketch_point"}, {pick:"sketch_point"});
-command("fix-center", "Fix the center", "If the center can move, choose Fix/Unfix with only the center point selected. If it is already constrained, locate the point and choose “Center is constrained” in the lesson.", "The sketch is fully defined. Both the circle’s size and its location are constrained.", "sketch.constraint.fix", {test:"circle"});
+command("fix-center", "Fix the center", "If the center can move, choose Fix/Unfix with only the center point selected. If it is already constrained, locate the point and choose “Center is constrained” in the lesson.", "The sketch is fully defined. Both the circle’s size and its location are constrained.", "sketch.constraint.fix", {test:"circle", keepsSelection:"select-center", selectionLostText:"The center point is no longer the only selection, so Fix/Unfix would fix something else. Select only the center point again."});
 task("finish-circle", "Finish the circle sketch", "Click Finish Sketch. If the sketch is already closed, find the finished profile in the viewport and confirm in the lesson.", "The circular region is ready to become a hole.", {command:"sketch.finish"}, {mode:"idle"}, {reviewPause:inspectResult});
 chapter = "Cut the through-hole";
 task("open-cut", "Open the second Extrude", "Open Extrude for the circular profile. If its panel is already open, locate the Distance field and confirm in the lesson.", "The same Extrude tool can remove material when its operation is Cut.", {command:"solid.extrude"}, {started:"solid.extrude"});
-task("disk", "Select the disk", "If Profiles contains a selection, click the × beside Profiles to clear it. Click inside the circle, between its center and rim. Check that only the round disk is highlighted.", "Only material inside the circular boundary should be removed.", {input:"profiles"}, null, {button:"Only the disk is selected"});
+task("disk", "Select the disk", "If Profiles contains a selection, click the × beside Profiles to clear it. Click inside the circle, between its center and rim. Check that only the round disk is highlighted.", "Only material inside the circular boundary should be removed.", {input:"profiles"}, null, {button:"Only the disk is selected", test:"disk-profile"});
 task("cut-op", "Choose Cut", "Set Operation to Cut.", "Cut removes the selected profile from the existing solid.", {input:"operation"}, null, {button:"Cut is selected"});
 task("extent", "Cut all the way through", "Set Extent to All.", "All extends the cut through the full thickness of the cube.", {input:"extent"}, null, {button:"All is selected"});
 task("direction", "Check the cut direction", "Look at the preview. If the cut points away from the cube, use Flip to aim into the material.", "The preview should show one circular opening and material around it.", {input:"flip"}, null, {button:"The cut points inward"});

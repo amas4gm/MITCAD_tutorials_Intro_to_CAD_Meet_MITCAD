@@ -57,6 +57,19 @@ window.TutorialCourse = (() => {
       return state.mode === "sketch" && state.tool === "selection" ? "" : "Focus the sketch and press Esc, or right-click, until the tool ends. Keep the sketch open.";
     }
     if (["rectangle","width","square"].includes(test)) return RectangleDimensions.check(test,query);
+    if (test === "square-profile" || test === "disk-profile") {
+      // The confirm button mustn't take the learner's word for the selection.
+      // Where MITCAD reports the panel's picked regions, exactly one must be
+      // picked, with the expected area; otherwise the extrusion check decides.
+      const regions = ((await cad.state()).selection || []).filter(entry => entry.region !== undefined);
+      const what = test === "square-profile" ? "the square" : "the round disk inside the circle";
+      if (!regions.length) return "";
+      if (regions.length !== 1) return "Profiles has " + regions.length + " regions. Clear it with the × and select only " + what + ".";
+      const sketch = await query({query:"sketch",name:regions[0].sketch}).catch(() => null);
+      const region = sketch?.profiles?.find(profile => profile.key === regions[0].region);
+      const area = test === "square-profile" ? 900 : Math.PI * 25;
+      return !region || near(region.area,area,.05) ? "" : "That region isn’t " + what + ". Clear Profiles with the × and select " + what + ".";
+    }
     if (test === "cube" || test === "cut") {
       const [body, feature] = await Promise.all([query({query:"bodies"}),query({query:"feature",type:"extrude"})]);
       const expected = test === "cube" ? 27000 : 27000 - Math.PI * 25 * 30;
