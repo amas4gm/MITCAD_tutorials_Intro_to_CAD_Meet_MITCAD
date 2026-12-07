@@ -119,6 +119,7 @@
     return course.check(test, {cad,query,pause});
   }
   const panelApi = {cad,check,query,pause,indexOf,steps};
+  const navigationPause = {duration:4000, navigation:true};
   async function watchDimension(step, token) {
     while (token === revision && phase === "task") {
       await pause(800);
@@ -257,7 +258,9 @@
       phase = "observing";
       clearHints();
       if (!skippedReason) { playCue(true); narrate(step,true); }
-      const reviewPause = !skippedReason && step.reviewPause;
+      // A navigation step completes on the first bit of camera motion. Leave
+      // the camera free a moment so the learner sees what the gesture does.
+      const reviewPause = !skippedReason && (step.reviewPause ?? (step.navigate ? navigationPause : null));
       if (!nativeCompletion) {
         const {mode} = await cad.state();
         if (token !== revision) return;
