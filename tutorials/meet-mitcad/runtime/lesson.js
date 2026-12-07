@@ -24,7 +24,9 @@
     for (const id of ["welcome", "task", "review", "complete"]) el(id).hidden = id !== name;
   }
   function status(text) { el("status").textContent = text; }
-  function clearHints() { clearTimeout(hintTimer); demo = null; }
+  // Every step with an input demonstration offers it on demand as well.
+  function setDemo(value) { demo = value || null; el("show-input").hidden = !demo; }
+  function clearHints() { clearTimeout(hintTimer); setDemo(null); }
   function stopSpeech() {
     ++playbackRequest;
     speech.pause();
@@ -68,6 +70,7 @@
     playNarration();
   }
   el("replay").onclick = playNarration;
+  el("show-input").onclick = () => { clearTimeout(hintTimer); void showHint(); };
   function playCue(correct) {
     if (!el("sound").checked || !soundContext || soundContext.state !== "running") return;
     const notes = correct ? [523,659] : [220];
@@ -399,7 +402,7 @@
       }
       if (help.unavailable) skippedReason = help.instruction + " This exercise was skipped.";
       drawInstruction(help.instruction,help.keys);
-      demo = help.demo;
+      setDemo(help.demo);
       pendingStep = step.id;
       nativeCompletion = Boolean(guide.done);
       phase = "task"; // A chosen workspace or active tab may complete during startStep.
@@ -415,7 +418,7 @@
         nativeCompletion = false;
         guide.target = {view:true};
         guide.text = step.workspaceFallback;
-        drawInstruction(guide.text,[]); demo = null;
+        drawInstruction(guide.text,[]); setDemo(null);
         await cad.startStep(guide);
       }
       if (token !== revision || phase !== "task") return;
@@ -485,7 +488,7 @@
       if (steps[index].confirmAfter) {
         el("confirm").textContent = steps[index].confirmAfter;
         el("confirm").hidden = false;
-        demo = null;
+        setDemo(null);
         status("MITCAD recognizes the value. Confirm it when you’re ready.");
       } else void completeStep();
     }

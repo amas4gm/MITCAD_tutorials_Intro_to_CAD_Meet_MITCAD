@@ -55,6 +55,7 @@
       </div>
       <div class="actions">
         <button id="confirm" class="primary" type="button" hidden>Confirm step</button>
+        <button id="show-input" class="secondary" type="button" hidden>Show the input</button>
         <button id="resume" class="secondary" type="button" hidden>Show this step again</button>
       </div>
       <div id="review-countdown" hidden>
