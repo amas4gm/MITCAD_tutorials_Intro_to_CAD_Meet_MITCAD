@@ -5,8 +5,52 @@
 window.TutorialCourse = (() => {
   const near = (a,b,tolerance=.001) => Number.isFinite(a) && Math.abs(a-b)<tolerance;
   const indexOf = id => steps.findIndex(step => step.id === id);
-  async function check(test,{query}) {
+  const sketchPicks = {
+    "width-edge": {kind:"curve", axis:1, label:"the top horizontal line"},
+    "height-edge": {kind:"curve", axis:0, label:"the right vertical line"},
+    "select-center": {kind:"point", label:"the circle’s center point"}
+  };
+  const samePoint = (a,b) => a?.length === 2 && b?.length === 2 && a.every((v,i) => near(v,b[i],1e-6));
+  function sketchReference(sketch, pick) {
+    const entities = sketch.entities ?? [];
+    if (!sketch.uid || !sketch.open) return null;
+    if (pick.kind === "point") {
+      const circles = entities.filter(e => e.type === "circle" && !e.construction);
+      if (circles.length !== 1) return null;
+      const points = entities.filter(e => e.type === "point" && samePoint(e.at,circles[0].geometry?.center));
+      return points.length === 1 && points[0].id ? {sketch:sketch.uid,point:points[0].id} : null;
+    }
+    const axis = pick.axis;
+    const lines = entities.filter(e => e.type === "line" && !e.construction &&
+      near(e.geometry?.start?.[axis],e.geometry?.end?.[axis],1e-6));
+    if (lines.length !== 2 || near(lines[0].geometry.start[axis],lines[1].geometry.start[axis])) return null;
+    const edge = lines[Number(lines[1].geometry.start[axis] > lines[0].geometry.start[axis])];
+    return edge.id ? {sketch:sketch.uid,curve:edge.id} : null;
+  }
+  async function check(test,{query,cad}) {
     if (!test) return "";
+    if (sketchPicks[test]) {
+      const pick = sketchPicks[test];
+      const target = sketchReference(await query({query:"sketch"}),pick);
+      const state = await cad.state();
+      const selected = state.selection?.[0];
+      if (target && state.mode === "sketch" && state.tool === "selection" &&
+          state.selection?.length === 1 && selected.sketch === target.sketch && selected[pick.kind] === target[pick.kind]) {
+        if (!state.guide?.holding) await cad.startStep({id:"review-"+test,text:"Look at the selected geometry.",
+          target:{entity:target},done:{mode:"sketch"},hold:true,navigation:false});
+        return "";
+      }
+      // An exact pick can be added to a previous selection. Release the
+      // review hold so the learner can clear it and retry without redrawing.
+      if (target && state.mode === "sketch" && state.tool === "selection") {
+        await cad.startStep({id:"retry-"+test,text:"Clear the selection, then select only the outlined geometry.",target:{entity:target}});
+      } else await cad.endStep();
+      return "Clear the selection in empty space, select only " + pick.label + ", then choose Check again.";
+    }
+    if (test === "sketch-tool-ended") {
+      const state = await cad.state();
+      return state.mode === "sketch" && state.tool === "selection" ? "" : "Focus the sketch and press Esc until the tool ends. Keep the sketch open.";
+    }
     if (["rectangle","width","square"].includes(test)) return RectangleDimensions.check(test,query);
     if (test === "cube" || test === "cut") {
       const [body, feature] = await Promise.all([query({query:"bodies"}),query({query:"feature",type:"extrude"})]);
@@ -83,7 +127,7 @@ window.TutorialCourse = (() => {
       instruction:"Use Undo to remove this rectangle and try its two corners again."}},
     width:{pollTest:true}, height:{pollTest:true},
     "end-rectangle":{exitSketchTool:true}, "end-width":{exitSketchTool:true}, "end-tool":{exitSketchTool:true},
-    "width-edge":{guardPick:"body_vertex"}, "select-center":{guardPick:"origin"},
+
     "height-edge":{undoUnexpected:{
       id:"undo-premature-height",returnTo:"end-width",instruction:"Use Undo to remove the extra dimension.",
       hint:"The line should highlight when selected. If a measurement follows the pointer, press Esc until it disappears, then select the line.",
@@ -93,16 +137,31 @@ window.TutorialCourse = (() => {
       }
     }},
     "make-cube":{commitsPanel:true}, "commit-cut":{commitsPanel:true},
-    browser:{watchBrowser:true}, timeline:{timelineObservation:true},
     "place-circle":{alreadyValidText:"MITCAD already placed the shape. Check its dimensions below."}
   };
-  async function prepareStep(step,{query,check}) {
+  const drawingTools = {
+    rectangle:"sketch.rectangle", circle:"sketch.circle",
+    "width-tool":"sketch.dimension", "height-tool":"sketch.dimension"
+  };
+  const toolExitSteps = new Set(["end-rectangle","end-width","end-tool"]);
+  async function prepareStep(step,{query,check,cad}) {
+    if (drawingTools[step.id]) return {...step,done:{tool_entered:drawingTools[step.id]}};
+    if (sketchPicks[step.id]) {
+      const state = await cad.state();
+      if (state.mode !== "sketch" || state.tool !== "selection")
+        throw new Error("Leave the drawing tool in the open sketch, then show this step again.");
+      const pick = sketchPicks[step.id];
+      const entity = sketchReference(await query({query:"sketch"}),pick);
+      if (!entity) throw new Error("Could not identify " + pick.label + ". Restart this section if its geometry changed.");
+      return {...step,target:{entity},done:{pick:entity}};
+    }
     if (step.id === "fix-center" && !(await check("circle")))
       return {...step,target:{view:"sketch_point"},done:null,button:"Center is constrained"};
     if (step.id === "browser") {
       const bodies = await query({query:"bodies"});
       if (bodies.count !== 1) throw new Error("This exercise requires one cube. Restart this section to restore it.");
-      return {...step,target:{browser:bodies.bodies[0].name || step.target.browser}};
+      const body = bodies.bodies[0];
+      return {...step,target:{browser:body.name || step.target.browser},done:{pick:{body:body.uid}}};
     }
     return step;
   }
@@ -118,7 +177,9 @@ window.TutorialCourse = (() => {
       resumeNote:"If you’re returning mid-sketch, the lesson reopens a practice copy at the start of that modeling exercise. MITCAD will ask about saving any unsaved changes."
     },
     finish:{title:"You designed a cube with a through-hole.",text:"The first sketch defined the square and the first Extrude gave it depth. The second sketch defined the circle and the cut removed material through the cube.",note:"To keep your part, save the design in MITCAD."},
-    steps:steps.map(step => ({...step,...behaviors[step.id]})),
+    steps:steps.map(step => ({...step,...behaviors[step.id],
+      ...(sketchPicks[step.id] ? {test:step.id} : {}),
+      ...(toolExitSteps.has(step.id) ? {test:"sketch-tool-ended"} : {})})),
     check, restart, resume, panelRecovery, prepareStep
   };
 })();

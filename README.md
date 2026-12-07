@@ -6,25 +6,25 @@ This is the first course built with **MitCAD tutorial tools**. Its 49 steps and 
 
 ## Open the lesson
 
-This package targets **MITCAD 0.78.0**. On a supported Linux installation with the sandboxed tutorial browser component, open the Start page → **Tutorials → Sources → Add Source** and add:
+This package requires **MitCad 0.83.0 or newer** for exact geometry picks and native tool-state checks. With the current tutorial browser component installed, open the Start page → **Tutorials → Sources → Add Source** and add:
 
 ```text
 https://github.com/amas4gm/MITCAD_tutorials_Intro_to_CAD_Meet_MITCAD.git
 ```
 
-Choose **Sources → Update** if the source was already installed. Start **Intro to CAD: Meet MITCAD**. Version 0.78 restricts external sources on Windows and macOS. On those platforms the public MITCAD tutorials repository is the supported distribution route. [MITCAD tutorial policy](https://github.com/mitcad/Mitcad/blob/v0.78.0/docs/tutorials.md#what-a-page-cannot-do)
+Choose **Sources → Update** if the source was already installed. Start **Intro to CAD: Meet MITCAD**. On Windows, macOS and Linux without a browser sandbox, MitCad requires you to trust an external tutorial source before opening it. Only trust sources whose authors you know. [MitCad tutorial source policy](https://github.com/mitcad/Mitcad/blob/v0.83.0/docs/tutorials.md#trusted-sources)
 
 ## Lesson
 
 The introduction explains CAD. The first lesson card introduces the 3D viewport, and OK opens the workspace tour. Learners choose the mouse or touchpad they are using. MITCAD supplies the active shortcuts and gestures for that device. The lesson shows keycaps and native overlay hints on supported targets. A gesture missing from the current configuration can be skipped. The workspace tour accommodates layouts without a workspace selector.
 
-The blue lesson panels use the same accent as the input illustrations. During the toolbar tour, the workspace selector, Design workspace and Solid tab stay highlighted until the learner confirms finding each one. MITCAD then verifies the selection. An already-active tab still gets its full instruction and discovery step.
+The blue lesson panels use the same accent as the input illustrations. If MitCad’s native guide callout covers a control, drag the callout aside for that step ([#1086](https://github.com/mitcad/Mitcad/issues/1086)). The Timeline exercise points to the Timeline again now that MitCad places its callout above the feature icons ([#1013](https://github.com/mitcad/Mitcad/issues/1013)). During the toolbar tour, the workspace selector, Design workspace and Solid tab stay highlighted until the learner confirms finding each one. MITCAD then verifies the selection. An already-active tab still gets its full instruction and discovery step.
 
 Each task plays its instruction when it opens. Its spoken explanation starts as soon as the task succeeds. Most overviews open immediately. After finishing either sketch, creating the cube, or cutting the hole, the lesson shows a three-second countdown beside the model. MITCAD holds modeling commands, selections, and camera navigation during these four pauses. The final Home view also pauses for three seconds with camera navigation available for inspection. Replay repeats the current narration. Sound can be muted throughout. Modeling instructions sit on the left and the Browser exercise moves to the right.
 
 Learners anchor one corner of a rough rectangle at the origin. The lesson reads the sketch coordinates to verify that the opposite corner is above and to the right and the rough rectangle is wider than it is tall. If the learner places it elsewhere, a guided Undo lets them redraw it in the same sketch. Learners then use Sketch Dimension on each side to set the width and height to 30 mm. The sketch must be fully constrained before extrusion.
 
-During the three tool-exit instructions, MITCAD keeps drawing clicks blocked while Esc remains available. The next horizontal-edge or circle-center instruction waits for a native selection. If the Dimension tool is still active and the learner adds a dimension too early on the vertical-edge step, the lesson offers Undo and checks the sketch again.
+MitCad highlights the exact top edge, right edge and circle center in the learner’s sketch. A wrong pick does not advance the lesson, and the requested item must be selected on its own. The Browser exercise checks the cube’s actual body reference. These checks use native guide additions [#941](https://github.com/mitcad/Mitcad/issues/941) and [#940](https://github.com/mitcad/Mitcad/issues/940). The three tool-exit steps keep drawing clicks blocked and check that MitCad is back in selection mode with the sketch still open.
 
 The lesson reads sketches, features and bodies in its own design. It checks the two dimensions, the square area, zero degrees of freedom, the supporting side face, the circle diameter, the extrusion settings and the final solid volume. The learner confirms visual observations and intermediate menu choices. The CAD engine checks the committed result before the lesson credits the feature.
 
@@ -36,7 +36,7 @@ Restart this section opens an empty practice copy for the base exercise or a ver
 
 ### Windows author preview
 
-The toolkit includes a Windows preview and a manual launch procedure for a reviewed local course. The migrated course was tested on MITCAD 0.79.0. [Windows and Linux author testing](https://github.com/amas4gm/MitCAD-tutorial-tools/blob/main/docs/testing.md)
+The toolkit includes a Windows preview and a manual launch procedure for a reviewed local course. Use the current MitCad release when testing this course. [Windows and Linux author testing](https://github.com/amas4gm/MitCAD-tutorial-tools/blob/main/docs/testing.md)
 
 MITCAD 0.78's native UI test driver can open a contributor's own work-in-progress course on Windows. Use a separate temporary settings, tutorials, library cache and browser profile for that session. Set its tutorial source to the local Git repository containing the revision under test. The driver opens the tutorial card, waits for the page to report a live bridge and ends its script with `stay` so the author can complete the lesson by hand.
 
@@ -46,9 +46,9 @@ For that process, the upstream harness sets `MITCAD_TEST_INPUT` to its driver sc
 
 AMAS4GM dedicates its rights in this course, including the scripts, recordings, illustrations, lesson code and practice designs, to the public domain under CC0 1.0 Universal. You may redistribute, adapt and use the course for AI training. [Course dedication](LICENSE)
 
-Before an upstream contribution, review the full lesson in the native Linux tutorial pane with both devices and both window layouts. Check a wrong plane, an off-origin corner, a wrongly sized field, an incomplete cut, held input during review, audio, and resuming an interrupted sketch.
+Before an upstream contribution, review the full lesson in the native Linux tutorial pane with both devices and both window layouts. Check a wrong plane, an off-origin corner, a wrongly sized field, an incomplete cut, held input during review, audio, and resuming an interrupted sketch. On each exact-pick step, try a nearby wrong target, then try adding the right entity to another selection. Only the requested entity alone should advance the lesson.
 
-[MITCAD tutorial authoring guide](https://github.com/mitcad/Mitcad/blob/v0.78.0/docs/tutorials.md) · [AMAS4GM reference courses](https://github.com/amas4gm/amas4gm-courses)
+[MITCAD tutorial authoring guide](https://github.com/mitcad/Mitcad/blob/v0.83.0/docs/tutorials.md) · [AMAS4GM reference courses](https://github.com/amas4gm/amas4gm-courses)
 
 ### Develop this course
 
