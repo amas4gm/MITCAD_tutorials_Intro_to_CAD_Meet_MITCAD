@@ -120,13 +120,19 @@
   }
   const panelApi = {cad,check,query,pause,indexOf,steps};
   const navigationPause = {duration:4000, navigation:true};
-  async function watchDimension(step, token) {
+  const valueEdits = ["edit.undo","edit.redo","sketch.delete","sketch.remove"];
+  // A value step completes as soon as the value is right. A different problem
+  // than the one the step started with (a wrong number entered: Enter closes
+  // the box) is shown at once, since the instruction no longer applies.
+  async function watchDimension(step, token, first) {
     while (token === revision && phase === "task") {
       await pause(800);
       if (token !== revision || phase !== "task") return;
       try {
         const problem = await check(step.test);
-        if (!problem && token === revision && phase === "task") { await completeStep(); return; }
+        if (token !== revision || phase !== "task") return;
+        if (!problem) { await completeStep(); return; }
+        if (problem !== first && el("status").textContent !== problem) status(problem);
       } catch { /* The learner can also use Check to see a verification error. */ }
     }
   }
@@ -362,7 +368,8 @@
           step = {...step,target:step.confirmIfActive.target,confirmBefore:step.confirmIfActive.label};
         }
       }
-      const watchForEdit = step.pollTest && Boolean(await check(step.test));
+      const startProblem = step.pollTest ? await check(step.test) : "";
+      const watchForEdit = Boolean(startProblem);
       const help = await LessonHints.prepare(cad,step,device);
       if (token !== revision) return;
       if (step.exitSketchTool) {
@@ -380,7 +387,11 @@
         help.keys = []; help.demo = null;
       }
       const guide = {id:step.id,text:help.instruction.slice(0,400),target:step.target,hold:true};
-      if (step.allow) guide.allow = step.allow;
+      // A value step can go wrong in ways only an edit undoes: a wrong number
+      // (Enter closes the box), an extra dimension from the still-active tool.
+      // Leave Undo, Redo and the sketch's Delete free there.
+      const allow = [...(step.allow || []), ...(step.pollTest && step.allowEdits !== false ? valueEdits : [])];
+      if (allow.length) guide.allow = [...new Set(allow)];
       if (typeof step.navigation === "boolean") guide.navigation = step.navigation;
       if (step.reviewPause) guide.navigation = step.reviewPause.navigation;
       if (step.done && !step.confirmBefore && !help.unavailable) guide.done = step.done;
@@ -433,7 +444,7 @@
       recovery.hidden = !course.restart;
       hintTimer = setTimeout(showHint,8000);
       narrate(step,false);
-      if (watchForEdit) void watchDimension(step,token);
+      if (watchForEdit) void watchDimension(step,token,startProblem);
       if (step.undoUnexpected) {
         status(step.undoUnexpected.hint);
         void watchUnexpectedEdit(step,token);

@@ -37,6 +37,15 @@ window.RectangleDimensions = (() => {
     const sized = lines => sketch.dimensions.some(d =>
       d.type === "length" && !d.driven && d.active !== false && near(d.value, 30) &&
       dimensions.some(def => def.id === d.id && lines.has(def.line)));
+    // Enter closes the value box, so a wrong number needs a different instruction.
+    const lengths = sketch.dimensions.filter(d => !d.driven && d.active !== false);
+    if (lengths.length > (stage === "width" ? 1 : 2))
+      return "The sketch has an extra dimension. Press Undo (Ctrl+Z) until only the ones the lesson asked for are left.";
+    const wrong = lengths.find(d => d.type === "length" && !near(d.value, 30));
+    if (wrong) {
+      const value = Math.round(wrong.value * 100) / 100 + " mm";
+      return "A side is " + value + ". Press Esc to put down Sketch Dimension, then double-click the " + value + " value, type 30 mm and press Enter.";
+    }
     if (!sized(horizontal)) return "Give a horizontal side a driving length of 30 mm. Pick the line itself between its corners.";
     if (stage === "width") return "";
     if (!sized(vertical)) return "Give a vertical side a driving length of 30 mm. Pick the line itself between its corners.";

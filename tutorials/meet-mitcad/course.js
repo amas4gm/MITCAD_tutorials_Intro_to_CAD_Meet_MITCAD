@@ -82,6 +82,19 @@ window.TutorialCourse = (() => {
       return s.solved && !s.error && r > .5 && r < 14 ? "" : "Draw one circle that stays inside the face.";
     }
     if (test === "side") return s.plane?.face && near(Math.abs(s.normal?.[1]),1) ? "" : "Choose the vertical face seen in Front View.";
+    // Enter closes the value box, so a wrong number leaves a placed dimension
+    // the instruction no longer matches. Say how to change it instead.
+    const mm = value => Math.round(value * 100) / 100 + " mm";
+    const driving = s.dimensions.filter(d => !d.driven);
+    const diameters = driving.filter(d => d.type === "diameter"), distances = driving.filter(d => d.type !== "diameter");
+    if (diameters.length > 1 || distances.length > 2)
+      return "The sketch has an extra dimension. Press Undo (Ctrl+Z) until only the ones the lesson asked for are left.";
+    const putDown = "Press Esc to put down Sketch Dimension, then double-click the ";
+    const wrongDiameter = diameters.find(d => !near(d.value,10));
+    if (wrongDiameter) return "The diameter is " + mm(wrongDiameter.value) + ". " + putDown + mm(wrongDiameter.value) + " value on the circle, type 10 mm and press Enter.";
+    const wrongDistance = distances.find(d => !near(d.value,15));
+    if (wrongDistance) return "A distance to the center is " + mm(wrongDistance.value) + ". " + putDown + mm(wrongDistance.value) +
+      " value, type 15 mm and press Enter. Then choose Sketch Dimension again.";
     if (s.curves.circle !== 1 || !drives(10,"diameter").length ||
                !s.profiles.some(p => near(p.area, Math.PI * 25,.01))) {
       return "Check for one diameter-10 circle completely inside the face.";

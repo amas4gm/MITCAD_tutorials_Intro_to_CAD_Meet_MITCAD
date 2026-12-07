@@ -112,6 +112,13 @@ assert.match(await lesson.check("center-x",holeSketch([9,9],[],false)),/15 mm/);
 assert.equal(await lesson.check("circle",holeSketch([-15,15],[15,15])),"");
 assert.match(await lesson.check("circle",holeSketch([15,9],[15],true)),/15 mm from the left edge and 15 mm from the bottom/);
 assert.equal(stepFor("center-y").test,"circle");
+// A wrong number or an extra dimension gets its own instruction.
+const dims = list => ({query:async () => ({solved:true,curves:{circle:1},profiles:[{area:Math.PI*25}],dimensions:list,
+  entities:[{id:"c3",type:"circle",geometry:{center:[9,9],radius:5}}]})});
+assert.match(await lesson.check("diameter",dims([{type:"diameter",value:20,driven:false}])),/diameter is 20 mm.*Esc.*double-click the 20 mm/);
+assert.match(await lesson.check("diameter",dims([{type:"diameter",value:10,driven:false},{type:"diameter",value:12,driven:false}])),/extra dimension.*Undo/);
+assert.match(await lesson.check("center-x",dims([{type:"diameter",value:10,driven:false},{type:"distance",value:14,driven:false}])),/distance to the center is 14 mm.*15 mm/);
+for (const id of ["width","height","diameter","center-x","center-y"]) assert.equal(stepFor(id).pollTest,true,id+" watches its value");
 assert.equal(steps.some(step => step.done?.command === "sketch.constraint.fix"),false,"Locate the hole with dimensions, not Fix.");
 // The circle is drawn by two clicks; one Esc between them leaves no circle.
 const drawn = entities => ({query:async () => ({solved:true,curves:{circle:entities.length},dimensions:[],profiles:[],entities})});
