@@ -122,8 +122,21 @@ window.LessonHints = (() => {
           '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
       }
     }
-    const o = place([0, 0]);
-    drawing += '<g transform="translate(' + o[0] + " " + o[1] + ") rotate(" + tilt + ") scale(" + scale + ')" fill="' + ink + '">' +
+    // A tap starts with the hand raised above the spot (a faint mark shows
+    // where it will land), comes down to press, then shows a ripple.
+    const tap = input === "click";
+    const lifted = tap && phase === 0;
+    const handScale = lifted ? scale * 1.06 : scale;
+    if (lifted) {
+      const [x, y] = place(index.tip);
+      drawing += '<circle cx="' + x + '" cy="' + y + '" r="3" fill="' + blue + '" fill-opacity=".35"/>';
+    }
+    if (tap && phase === 1) {
+      const [x, y] = place(index.tip);
+      drawing += '<circle cx="' + x + '" cy="' + y + '" r="10" stroke="' + blue + '" stroke-width="1.6" stroke-opacity=".45" fill="none"/>';
+    }
+    const o = place([0, 0], lifted ? [target[0] + 4, target[1] - 7] : target);
+    drawing += '<g transform="translate(' + o[0] + " " + o[1] + ") rotate(" + tilt + ") scale(" + handScale + ')" fill="' + ink + '">' +
       thenar + capsule(thumb) + extended.map(capsule).join("") +
       curled.map(([x1, y1, x2, y2]) => '<rect x="' + x1 + '" y="' + y1 + '" width="' + (x2 - x1) + '" height="' + (y2 - y1 + 10) + '" rx="' + (x2 - x1) / 2 + '"/>').join("") +
       // Back of the hand and wrist, running off the bottom of the frame.
@@ -131,7 +144,7 @@ window.LessonHints = (() => {
       // Gaps between fingers, in the pad colour.
       '<path d="' + (two ? "M13 24V44M26 40V52M33 44V56" : "M12 34V46M23 38V52M32 42V56") + '" stroke="' + pale + '" stroke-width="1.6" stroke-linecap="round" fill="none"/>' +
       "</g>";
-    for (const f of touching) {
+    for (const f of lifted ? [] : touching) {
       const [x, y] = place(f.tip);
       drawing += '<circle cx="' + x + '" cy="' + y + '" r="5.5" stroke="' + blue + '" stroke-width="2.2" fill="' + (pressed ? blue : "none") + '" fill-opacity=".35"/>';
     }
