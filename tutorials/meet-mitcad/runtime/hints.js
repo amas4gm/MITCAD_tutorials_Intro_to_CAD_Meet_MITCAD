@@ -6,6 +6,10 @@ window.LessonHints = (() => {
   const ink = "#182f4b";
   const blue = "#205fa9";
   const pale = "#d8e9fc";
+  // The pictures sit over MITCAD's own controls, so their fills are
+  // see-through: the learner can still read the control being demonstrated.
+  // Outlines, text and the highlighted parts stay solid.
+  const glass = ' fill-opacity=".5"';
 
   function html(value) {
     return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -42,7 +46,7 @@ window.LessonHints = (() => {
     const label = keys.join(" + ");
     const width = Math.max(30, Math.min(146, 12 + label.length * 7));
     return '<rect x="' + (80 - width / 2) + '" y="' + (centerY - 11) + '" width="' + width +
-      '" height="22" rx="4" fill="' + (pressed ? blue : "white") + '" stroke="' + ink + '" stroke-width="1.6"/>' +
+      '" height="22" rx="4" fill="' + (pressed ? blue : "white") + '" fill-opacity="' + (pressed ? ".8" : ".6") + '" stroke="' + ink + '" stroke-width="1.6"/>' +
       '<text x="80" y="' + (centerY + 4) + '" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="' +
       (pressed ? "white" : ink) + '">' + html(label) + '</text>';
   }
@@ -55,23 +59,99 @@ window.LessonHints = (() => {
       middle: '<rect x="76" y="39" width="8" height="21" rx="4"/>',
       wheel: '<rect x="76" y="39" width="8" height="21" rx="4"/>'
     };
-    let drawing = '<rect x="58" y="29" width="44" height="65" rx="22" fill="white" stroke="' + ink + '" stroke-width="3"/>' +
+    let drawing = '<rect x="58" y="29" width="44" height="65" rx="22" fill="white"' + glass + ' stroke="' + ink + '" stroke-width="3"/>' +
       '<g fill="' + highlight + '">' + (buttons[input] || "") + '</g>' +
       '<path d="M58 65h44M80 30v9" fill="none" stroke="' + ink + '" stroke-width="2"/>' +
-      '<rect x="76" y="39" width="8" height="21" rx="4" fill="' + (input === "middle" || input === "wheel" ? highlight : "white") + '" stroke="' + ink + '"/>';
+      '<rect x="76" y="39" width="8" height="21" rx="4" ' + (input === "middle" || input === "wheel" ? 'fill="' + highlight + '"' : 'fill="white"' + glass) + ' stroke="' + ink + '"/>';
     if (input === "wheel") drawing += '<path d="M112 61V38m-5 6 5-6 5 6m-10 11 5 6 5-6" fill="none" stroke="' + blue + '" stroke-width="2.5"/>';
     return drawing;
   }
 
+  // A right hand over a landscape touchpad, drawn as one solid silhouette and
+  // tilted so it enters from the lower right, the usual way gesture icons show
+  // touch. The touching finger(s) are extended; the other fingers are visibly
+  // curled into the fist with the thumb showing, so the pose never reads as a
+  // raised single finger. Pinch uses the thumb and index finger. Touching
+  // fingertips get a blue ring; a press fills it; motion leaves a faint trail
+  // so a single still frame (reduced motion) still shows the direction.
+  // Original geometry for this toolkit (CC0), in hand units: index fingertip
+  // at the top, wrist at the bottom.
   function touchpad(input, phase, fingers) {
-    const spread = input === "pinch" ? 6 + 10 * phase : 8;
-    const travel = input === "slide" || input === "drag" || input === "move" ? phase * 13 : 0;
-    const tip = x => '<ellipse cx="' + x + '" cy="' + (56 - travel) + '" rx="5" ry="9" fill="' + blue + '" stroke="white" stroke-width="1.5"/>';
-    let drawing = '<rect x="40" y="29" width="80" height="61" rx="9" fill="white" stroke="' + ink + '" stroke-width="3"/>' +
-      '<rect x="46" y="35" width="68" height="49" rx="5" fill="' + pale + '"/>';
-    if (fingers === 2) drawing += tip(80 - spread) + tip(80 + spread);
-    else drawing += tip(80 + travel / 2);
-    if (input === "click" && phase) drawing += '<circle cx="80" cy="56" r="15" stroke="' + blue + '" stroke-width="2" fill="none"/>';
+    const two = fingers === 2 && input !== "pinch";
+    const pinch = input === "pinch";
+    const moving = input === "slide" || input === "drag" || input === "move";
+    const pressed = input === "drag" || (input === "click" && phase > 0);
+    const scale = 0.62, tilt = -24;
+    const rad = v => v * Math.PI / 180;
+    // A finger is a capsule from its base, pointing up at its angle.
+    const finger = (x, base, length, width, angle) => ({x, base, length, width, angle,
+      tip: [x + Math.sin(rad(angle)) * (length - width / 2), base - Math.cos(rad(angle)) * (length - width / 2)]});
+    const index = finger(6, 46, 46, 12, pinch ? 6 * phase : 0);
+    const middle = finger(20, 46, 48, 12, 0);
+    // The thumb grows out of a fleshy pad on the side of the palm; in a pinch it
+    // opens from beside the index finger to a wide V, never past horizontal.
+    const thumb = pinch ? finger(0, 62, 36, 13, -22 - 22 * phase) : finger(1, 64, 26, 12, -38);
+    const extended = two ? [index, middle] : [index];
+    const touching = pinch ? [index, thumb] : extended;
+    // Curled fingers: knuckles stacked down and to the right of the extended ones.
+    const curled = two ? [[25, 36, 34, 52], [33, 40, 41, 55]] : [[12, 32, 24, 50], [23, 36, 33, 53], [32, 40, 41, 56]];
+    const anchor = index.tip;
+    const target = moving ? [64 + 18 * phase, 58 - 18 * phase] : pinch ? [84, 45] : [two ? 78 : 82, 46];
+    const place = (p, t = target) => {
+      const dx = (p[0] - anchor[0]) * scale, dy = (p[1] - anchor[1]) * scale, c = Math.cos(rad(tilt)), sn = Math.sin(rad(tilt));
+      return [t[0] + dx * c - dy * sn, t[1] + dx * sn + dy * c];
+    };
+    const capsule = f => '<rect x="' + (f.x - f.width / 2) + '" y="' + (f.base - f.length) + '" width="' + f.width + '" height="' + (f.length + 8) +
+      '" rx="' + f.width / 2 + '" transform="rotate(' + f.angle + " " + f.x + " " + f.base + ')"/>';
+    const thenar = '<ellipse cx="5" cy="68" rx="9" ry="16" transform="rotate(-18 5 68)"/>';
+    let drawing = '<rect x="30" y="27" width="100" height="66" rx="10" fill="white"' + glass + ' stroke="' + ink + '" stroke-width="3"/>' +
+      '<rect x="36" y="33" width="88" height="54" rx="6" fill="' + pale + '"' + glass + '/>';
+    if (moving && phase > 0) {
+      const start = [64, 58];
+      for (const f of touching) {
+        const a = place(f.tip, start), b = place(f.tip);
+        drawing += '<path d="M' + a[0] + " " + a[1] + "L" + b[0] + " " + b[1] + '" stroke="' + blue +
+          '" stroke-width="4" stroke-linecap="round" stroke-opacity=".4" fill="none"/>';
+      }
+    }
+    if (pinch && phase > 0) {
+      // Outward arrows beyond the two fingertips.
+      const [i, t] = [place(index.tip), place(thumb.tip)];
+      const ux = (i[0] - t[0]) / Math.hypot(i[0] - t[0], i[1] - t[1]), uy = (i[1] - t[1]) / Math.hypot(i[0] - t[0], i[1] - t[1]);
+      for (const [p, sgn] of [[i, 1], [t, -1]]) {
+        const q = [p[0] + sgn * ux * 8, p[1] + sgn * uy * 8], r = [p[0] + sgn * ux * 13, p[1] + sgn * uy * 13];
+        const ang = Math.atan2(sgn * uy, sgn * ux) * 180 / Math.PI;
+        drawing += '<path d="M' + q[0] + " " + q[1] + "L" + r[0] + " " + r[1] + '" stroke="' + blue + '" stroke-width="2" stroke-linecap="round"/>' +
+          '<path d="M-3.5-3.5L0 0-3.5 3.5" transform="translate(' + r[0] + " " + r[1] + ") rotate(" + ang + ')" stroke="' + blue +
+          '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+      }
+    }
+    // A tap starts with the hand raised above the spot (a faint mark shows
+    // where it will land), comes down to press, then shows a ripple.
+    const tap = input === "click";
+    const lifted = tap && phase === 0;
+    const handScale = lifted ? scale * 1.06 : scale;
+    if (lifted) {
+      const [x, y] = place(index.tip);
+      drawing += '<circle cx="' + x + '" cy="' + y + '" r="3" fill="' + blue + '" fill-opacity=".35"/>';
+    }
+    if (tap && phase === 1) {
+      const [x, y] = place(index.tip);
+      drawing += '<circle cx="' + x + '" cy="' + y + '" r="10" stroke="' + blue + '" stroke-width="1.6" stroke-opacity=".45" fill="none"/>';
+    }
+    const o = place([0, 0], lifted ? [target[0] + 4, target[1] - 7] : target);
+    drawing += '<g transform="translate(' + o[0] + " " + o[1] + ") rotate(" + tilt + ") scale(" + handScale + ')" fill="' + ink + '" fill-opacity=".8">' +
+      thenar + capsule(thumb) + extended.map(capsule).join("") +
+      curled.map(([x1, y1, x2, y2]) => '<rect x="' + x1 + '" y="' + y1 + '" width="' + (x2 - x1) + '" height="' + (y2 - y1 + 10) + '" rx="' + (x2 - x1) / 2 + '"/>').join("") +
+      // Back of the hand and wrist, running off the bottom of the frame.
+      '<path d="M0 44H41V66C41 76 38 82 36 86V120H6V86C3 80 0 72 0 64Z"/>' +
+      // Gaps between fingers, in the pad colour.
+      '<path d="' + (two ? "M13 24V44M26 40V52M33 44V56" : "M12 34V46M23 38V52M32 42V56") + '" stroke="' + pale + '" stroke-width="1.6" stroke-linecap="round" fill="none"/>' +
+      "</g>";
+    for (const f of lifted ? [] : touching) {
+      const [x, y] = place(f.tip);
+      drawing += '<circle cx="' + x + '" cy="' + y + '" r="5.5" stroke="' + blue + '" stroke-width="2.2" fill="' + (pressed ? blue : "none") + '" fill-opacity=".35"/>';
+    }
     return drawing;
   }
 
@@ -114,6 +194,15 @@ window.LessonHints = (() => {
       const nav = await read(cad, "navigation");
       const gestures = nav[device]?.[action] || [];
       const gesture = gestures.find(item => gestureWords(item));
+      // Without an orbit gesture (a touchpad in a mouse scheme), dragging the
+      // orientation cube still orbits, and a navigate step counts it.
+      if (!gesture && action === "orbit") {
+        const drag = device === "trackpad" ? "press the touchpad and drag with one finger" : "drag with the left mouse button held";
+        result.instruction = "Point at the orientation cube in the corner of the view, then " + drag + " to orbit the view.";
+        result.keys = [];
+        result.demo = demonstration(device, device === "trackpad" ? "drag" : "left", [], result.instruction, "drag", 1);
+        return result;
+      }
       if (!gesture) {
         result.unavailable = true;
         result.instruction = "MITCAD reports no " + action + " gesture for this " + (device === "trackpad" ? "touchpad" : "mouse") + " in the current navigation scheme.";
@@ -145,6 +234,14 @@ window.LessonHints = (() => {
     // Finish/OK lives in panel chrome, not at a field used as a guide target.
     // A click hint at Distance or Operation would teach the wrong action.
     if (step.hintKind === "observe" || step.target?.timeline || (step.target?.input && step.done?.command)) return result;
+    // A drawing tool's value box follows the pointer and takes typed keys;
+    // clicking it would place the point. Show the value being typed instead.
+    if (step.done?.field && step.done.value) {
+      const typed = String(step.done.value).replace(/\s*mm$/i, "").split("");
+      result.demo = demonstration(device, "", [typed[0]], result.instruction, "keys");
+      for (const key of typed.slice(1)) result.demo.frames.push(...demonstration(device, "", [key], result.instruction, "keys").frames);
+      return result;
+    }
     const teachKeys = fixedKeys.length > 0 || (result.keys.length > 0 &&
       (step.hintKind === "keys" || step.target?.view || command === "view.front" || command === "view.home"));
     if (teachKeys) {

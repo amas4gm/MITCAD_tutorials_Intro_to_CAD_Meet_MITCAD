@@ -9,6 +9,7 @@
   const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
   let index = 0, revision = 0, device, phase = "welcome", hintTimer, demo, busyHint = false;
   let pendingStep, nativeCompletion, skippedReason, soundContext, repairNext;
+  const picked = new Map(); // pick step id -> the exact entity it asked for
   const speech = el("narration");
   const recording = name => window.lessonRecordings?.[name];
   if (recording("welcome.ogg")) el("welcome-audio").src = "data:audio/ogg;base64," + recording("welcome.ogg");
@@ -23,8 +24,14 @@
   function panel(name) {
     for (const id of ["welcome", "task", "review", "complete"]) el(id).hidden = id !== name;
   }
+  // Lesson text marks glossary words (runtime/glossary.js) where available.
+  function fillText(element, text) {
+    if (window.LessonGlossary) window.LessonGlossary.fill(element,text); else element.textContent = text;
+  }
   function status(text) { el("status").textContent = text; }
-  function clearHints() { clearTimeout(hintTimer); demo = null; }
+  // Every step with an input demonstration offers it on demand as well.
+  function setDemo(value) { demo = value || null; el("show-input").hidden = !demo; }
+  function clearHints() { clearTimeout(hintTimer); setDemo(null); }
   function stopSpeech() {
     ++playbackRequest;
     speech.pause();
@@ -63,11 +70,13 @@
     clip = file;
     speech.src = "data:audio/ogg;base64," + data;
     speech.load();
-    el("replay").textContent = label;
+    el("replay").setAttribute("aria-label",label);
+    el("replay").setAttribute("data-hint",label);
     el("playback").hidden = !el("sound").checked;
     playNarration();
   }
   el("replay").onclick = playNarration;
+  el("show-input").onclick = () => { clearTimeout(hintTimer); void showHint(); };
   function playCue(correct) {
     if (!el("sound").checked || !soundContext || soundContext.state !== "running") return;
     const notes = correct ? [523,659] : [220];
@@ -88,7 +97,7 @@
     finally { busyHint = false; }
   }
   function drawInstruction(text, keys) {
-    el("instruction").textContent = text;
+    fillText(el("instruction"),text);
     el("keys").replaceChildren(...keys.map(key => {
       const cap = document.createElement("kbd");
       cap.textContent = key;
@@ -122,18 +131,6 @@
   }
   // The sketch stays in "sketch" mode both before and after Esc. A completed
   // native hold blocks new drawing clicks while letting MITCAD handle Esc.
-  async function keepSketchHold(step, token) {
-    const state = await cad.state();
-    if (state.mode !== "sketch") throw new Error("The sketch is closed. Restart this section to return to it.");
-    if (token !== revision) return;
-    if (state.guide?.holding) {
-      pendingStep = state.guide.step.id;
-    } else {
-      pendingStep = "hold-"+step.id;
-      await cad.startStep({id:pendingStep,text:step.text,target:{view:true},done:{mode:"sketch"},hold:true,navigation:false});
-    }
-    nativeCompletion = true;
-  }
   async function watchSketchPick(step, token, previouslySelected) {
     let clearFirst = previouslySelected;
     while (token === revision && phase === "task") {
@@ -279,7 +276,7 @@
       panel("review");
       el("review").querySelector(".eyebrow").textContent = skippedReason ? "Navigation options" : "Step complete";
       el("review-title").textContent = step.title;
-      el("review-text").textContent = skippedReason || step.review;
+      fillText(el("review-text"),skippedReason || step.review);
       el("next").textContent = index + 1 === steps.length ? "Finish lesson" : "Continue";
       status("");
       el("review-title").focus();
@@ -330,7 +327,7 @@
       el("progress").max = steps.length; el("progress").value = index;
       el("heading").textContent = step.title;
       el("concept").hidden = Boolean(step.review);
-      el("concept").textContent = step.review ? "" : step.text;
+      fillText(el("concept"),step.review ? "" : step.text);
       el("task-box").hidden = !step.review;
       drawInstruction(step.text, []);
       await cad.place(step.place || "left");
@@ -354,6 +351,7 @@
       if (token !== revision) return;
       if (closed) { closedPanel(closed); return; }
       if (course.prepareStep) step = await course.prepareStep(step,panelApi);
+      if (step.done?.pick && typeof step.done.pick === "object") picked.set(step.id,step.done.pick);
       if (token !== revision) return;
       if (step.confirmIfActive && step.done) {
         const state = await cad.state();
@@ -365,18 +363,13 @@
       const help = await LessonHints.prepare(cad,step,device);
       if (token !== revision) return;
       if (step.exitSketchTool) {
-        // Keep the previous step's post-completion filter installed. Starting
-        // an ordinary view guide here would re-enable the current sketch tool.
-        await keepSketchHold(step,token);
+        // Done when no tool is on, however the learner ends it: Esc, a
+        // right-click, or the tool already off as the step starts. Waiting
+        // for the Esc key alone left a right-click stuck.
+        const {mode} = await cad.state();
         if (token !== revision) return;
-        drawInstruction(help.instruction,help.keys);
-        phase = "task";
-        el("confirm").textContent = step.button;
-        el("confirm").hidden = false;
-        recovery.hidden = !course.restart;
-        narrate(step,false);
-        console.log("mitcad:tutorial:ready " + step.id);
-        return;
+        if (mode !== "sketch") { retry("The sketch has closed. Restart this section to return to it.",false); return; }
+        step = {...step,done:{tool_entered:"selection"}};
       }
       // A typed dimension may have been committed with Enter during the previous guide.
       if (step.alreadyValidText && !(await check(step.test))) {
@@ -399,7 +392,7 @@
       }
       if (help.unavailable) skippedReason = help.instruction + " This exercise was skipped.";
       drawInstruction(help.instruction,help.keys);
-      demo = help.demo;
+      setDemo(help.demo);
       pendingStep = step.id;
       nativeCompletion = Boolean(guide.done);
       phase = "task"; // A chosen workspace or active tab may complete during startStep.
@@ -407,6 +400,7 @@
         // Keep the bottom-left feature icons visible while the learner reads the Timeline.
         await cad.startStep(step.timelineObservation ? {...guide,target:{view:true},done:{mode:"idle"}} : guide);
         if (step.watchBrowser) void watchBodyRow(token,guide.target.browser);
+        else if (guide.target?.input) void watchPanelField(step,token);
       }
       catch (err) {
         if (!step.workspaceFallback || !/selector|workspace/i.test(String(err))) throw err;
@@ -415,7 +409,7 @@
         nativeCompletion = false;
         guide.target = {view:true};
         guide.text = step.workspaceFallback;
-        drawInstruction(guide.text,[]); demo = null;
+        drawInstruction(guide.text,[]); setDemo(null);
         await cad.startStep(guide);
       }
       if (token !== revision || phase !== "task") return;
@@ -442,6 +436,9 @@
         void watchUnexpectedEdit(step,token);
       }
       if (course.panelRecovery) void course.panelRecovery.watchPanel(step.id,panelApi,() => token === revision && phase === "task",closedPanel);
+      if (step.lostInput) void watchLostInput(step,token);
+      if (step.keepsSelection && nativeCompletion) void watchKeptSelection(step,token);
+      if (nativeCompletion) void watchHiddenBodies(step,token);
       if (step.guardPick) {
         if (alreadySelected) status("Clear the previous selection in empty space, then select the highlighted kind of geometry.");
         void watchSketchPick(step,token,alreadySelected);
@@ -449,13 +446,114 @@
       console.log("mitcad:tutorial:ready " + step.id);
     } catch (err) { if (token === revision) retry("This guide could not start. " + String(err)); }
   }
+  // Esc inside a drawing tool takes back the point in progress, and a second
+  // Esc ends the tool. A page can't block Esc, so a step that needs that
+  // point watches for it going: the tool ending sends the learner back to the
+  // tool step; the step's value box vanishing offers to place the point again.
+  async function watchLostInput(step,token) {
+    const lost = step.lostInput;
+    let missing = 0;
+    while (revision === token && phase === "task") {
+      await pause(300);
+      if (revision !== token || phase !== "task") return;
+      let state;
+      try { state = await cad.state(); } catch { return; }
+      if (revision !== token || phase !== "task" || state.mode !== "sketch") continue;
+      if (state.tool !== lost.tool && lost.toolStep) {
+        await show(indexOf(lost.toolStep));
+        status(lost.toolText || "The tool ended, so its unfinished shape is gone. Start the tool again.");
+        return;
+      }
+      const shown = state.guide?.target?.width > 0 && state.guide.target.height > 0;
+      missing = shown ? 0 : missing + 1;
+      if (lost.pointStep && missing === 3) {
+        status(lost.pointText || "Esc took back the point you placed. Place it again.");
+        el("resume").textContent = lost.pointButton || "Place the point again";
+        el("resume").onclick = () => show(indexOf(lost.pointStep));
+        el("resume").hidden = false;
+      } else if (shown && !el("resume").hidden && el("resume").textContent === (lost.pointButton || "Place the point again")) {
+        el("resume").hidden = true; status("");
+      }
+    }
+  }
+  // A step that needs an earlier pick (choose Sketch Dimension with the line
+  // selected) mustn't let the learner clear or change that selection first:
+  // the tool would then start on nothing and the lesson would lose its way.
+  // Until the step's tool starts, the picked entity must stay the only
+  // selection; otherwise the lesson goes back to the pick step and says why.
+  async function watchKeptSelection(step,token) {
+    const pickStep = step.keepsSelection, reference = picked.get(pickStep);
+    if (!reference) return;
+    const matches = entry => Object.entries(reference).every(([key,value]) => entry?.[key] === value);
+    let wrong = 0;
+    while (revision === token && phase === "task") {
+      let state;
+      try { state = await cad.state(); } catch { return; }
+      if (revision !== token || phase !== "task") return;
+      if (state.tool && state.tool !== "selection") return; // The tool took the selection.
+      const selection = state.selection || [];
+      wrong = selection.length === 1 && matches(selection[0]) ? 0 : wrong + 1;
+      if (wrong === 2) {
+        await show(indexOf(pickStep));
+        status(step.selectionLostText || "The selection changed, so the tool would start on the wrong thing. Select it again, then keep it selected.");
+        return;
+      }
+      await pause(200);
+    }
+  }
+  // A panel field can be scrolled out of a tall panel (Operation, below
+  // Distance in Extrude). MITCAD then has nothing to highlight, so say how to
+  // reveal it, and clear the advice once the field is in view.
+  async function watchPanelField(step,token) {
+    const field = step.fieldLabel || step.target.input.replace(/[-_]/g," ").replace(/^./,c => c.toUpperCase());
+    const advice = step.revealText || "Scroll down in the " + (step.panel || "command") + " panel to show " + field + ".";
+    let hidden = 0;
+    while (revision === token && phase === "task") {
+      try {
+        const {guide} = await cad.state();
+        if (revision !== token || phase !== "task") return;
+        const shown = guide?.target?.width > 0 && guide.target.height > 0;
+        hidden = shown ? 0 : hidden + 1;
+        if (hidden === 2) status(advice);
+        else if (shown && el("status").textContent === advice) status("");
+      } catch { return; }
+      await pause(300);
+    }
+  }
+  // The eye icon on a body's Browser row hides the body. MITCAD 0.83 lets
+  // that click through on a Browser-row step and whenever a sketch or panel
+  // is open, and a hidden body can't be picked or seen changing. So every
+  // action step watches for a body the learner hid and says how to show it.
+  async function hiddenBodies() {
+    try { return ((await cad.query({query:"bodies"})).bodies || []).filter(body => body.visible === false).map(body => body.name); }
+    catch { return null; } // Refused while the design computes: ask again.
+  }
+  function hiddenText(names,then) {
+    return "The eye icon beside " + names.join(", ") + " in the Browser hid " + (names.length > 1 ? "them" : "it") +
+      ". Click the eye again to show " + (names.length > 1 ? "them" : "it") + (then ? ", then " + then : "") + ".";
+  }
+  async function watchHiddenBodies(step,token) {
+    if (!cad.query || step.watchBrowser || step.allowHiddenBodies) return;
+    let shown = "";
+    while (revision === token && phase === "task") {
+      const names = await hiddenBodies();
+      if (revision !== token || phase !== "task") return;
+      if (names?.length) { shown = hiddenText(names); status(shown); }
+      else if (names && shown && el("status").textContent === shown) { status(""); shown = ""; }
+      await pause(700);
+    }
+  }
   async function watchBodyRow(token,name) {
     while (revision === token && phase === "task") {
       try {
         const {guide} = await cad.state();
         if (revision !== token || phase !== "task") return;
+        const names = cad.query ? await hiddenBodies() : null;
+        if (revision !== token || phase !== "task") return;
         const visible = guide?.target?.width > 0 && guide.target.height > 0;
-        status(visible ? "Select " + name + " in the Browser." : "Reveal " + name + " in the Browser: open its component and Bodies folder, or scroll the tree.");
+        status(names?.length ? hiddenText(names,"click the name " + name + " to select it") :
+          visible ? "Select " + name + " in the Browser: click its name, not the eye icon." :
+          "Reveal " + name + " in the Browser: open its component and Bodies folder, or scroll the tree.");
       } catch { return; }
       await pause(300);
     }
@@ -467,11 +565,9 @@
     }
     if (phase !== "task" || event.step !== pendingStep) return;
     const step = steps[index];
-    if (step.exitSketchTool) {
-      if (event.event === "held" || event.event === "refused") {
-        status("That input was held. With the sketch focused, press Esc to put down the tool.");
-        correction();
-      }
+    if (step.exitSketchTool && (event.event === "held" || event.event === "refused")) {
+      status("That input was held. Put down the tool: press Esc in the sketch, or right-click there.");
+      correction();
       return;
     }
     if (step.guardPick && ["mismatch","step_done"].includes(event.event)) {
@@ -485,7 +581,7 @@
       if (steps[index].confirmAfter) {
         el("confirm").textContent = steps[index].confirmAfter;
         el("confirm").hidden = false;
-        demo = null;
+        setDemo(null);
         status("MITCAD recognizes the value. Confirm it when you’re ready.");
       } else void completeStep();
     }
@@ -493,7 +589,7 @@
       retry("Guide paused. Show this step again when you are ready.");
     }
     else if (["refused","held","mismatch"].includes(event.event)) {
-      status("Try the highlighted action. " + el("instruction").textContent);
+      status(steps[index].mismatchText || "Try the highlighted action. " + el("instruction").textContent);
       correction(); void showHint();
     }
   }
@@ -545,9 +641,23 @@
       el("audio-status").textContent = "";
     }
   };
+  // The header switch lets the learner change device at any time. An action
+  // step is shown again so its instruction, keys, demonstration and native
+  // guide all follow the new device; other screens keep their place.
+  function setDevice(selected) {
+    device = selected;
+    el("device-switch").hidden = false;
+    for (const name of ["mouse","trackpad"]) el("use-"+name).setAttribute("aria-pressed",String(name === selected));
+  }
+  async function switchDevice(selected) {
+    if (selected === device || phase === "welcome" || phase === "beginning") return;
+    setDevice(selected);
+    status(selected === "mouse" ? "Showing mouse inputs." : "Showing touchpad inputs.");
+    if (phase === "task") await show(index);
+  }
   async function begin(selected) {
     if (phase !== "welcome") return;
-    phase = "beginning"; device = selected; el("welcome-audio").pause();
+    phase = "beginning"; setDevice(selected); el("welcome-audio").pause();
     try {
       if (window.AudioContext) { soundContext ??= new AudioContext(); await soundContext.resume().catch(() => {}); }
       const state = await cad.state();
@@ -561,7 +671,10 @@
   if (cad) {
     cad.on("*",eventReceived);
     cad.place("centre").catch(err => status(String(err)));
-    for (const name of ["mouse","trackpad"]) el("start-"+name).onclick = () => begin(name);
+    for (const name of ["mouse","trackpad"]) {
+      el("start-"+name).onclick = () => begin(name);
+      el("use-"+name).onclick = () => switchDevice(name);
+    }
   } else {
     el("start-mouse").disabled = el("start-trackpad").disabled = true;
     status("Open this lesson from the Tutorials page in MITCAD.");

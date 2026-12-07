@@ -45,3 +45,99 @@ for (const [i,clip] of manifest.clips.entries()) {
   assert.equal(hash(file),clip.sha256,clip.path);
 }
 console.log(steps.length+" course steps and "+manifest.clips.length+" recordings match the pinned runtime and release manifest.");
+
+const lesson = context.TutorialCourse;
+const plain = value => JSON.parse(JSON.stringify(value));
+const stepFor = id => steps.find(step => step.id === id);
+const line = (id, start, end, construction = false) => ({id,type:"line",construction,geometry:{start,end}});
+const rectangle = {uid:"F7",open:true,entities:[
+  line("top",[0,7],[16,7]), line("left",[0,0],[0,7]), line("bottom",[0,0],[16,0]),
+  line("right",[16,7],[16,0]), line("construction",[0,99],[16,99],true)
+]};
+const circle = {uid:"F18",open:true,entities:[
+  {id:"origin",type:"point",at:[0,0]}, {id:"p42",type:"point",at:[4,5]}, {id:"rim",type:"point",at:[9,5]},
+  {id:"c3",type:"circle",geometry:{center:[4,5],radius:5}}
+]};
+const api = {
+  query:async request => request.query === "bodies" ? {count:1,bodies:[{uid:"F8.b0",name:"Practice cube"}]} : rectangle,
+  cad:{state:async () => ({mode:"sketch",tool:"selection"})}
+};
+for (const [id,ref,sketch] of [
+  ["width-edge",{sketch:"F7",curve:"top"},rectangle],
+  ["height-edge",{sketch:"F7",curve:"right"},rectangle],
+  ["circle-edge",{sketch:"F18",curve:"c3"},circle]
+]) {
+  const local = {...api,query:async () => sketch};
+  const step = await lesson.prepareStep(stepFor(id),local);
+  assert.deepEqual(plain(step.target),{entity:ref},id);
+  assert.deepEqual(plain(step.done),{pick:ref},id);
+  assert.equal(step.guardPick,undefined,id);
+  const distractor = {...ref,curve:"bottom"};
+  for (const [selection,holding,expected] of [
+    [[ref],true,null], [[ref],false,"review"], [[distractor],true,"retry"],
+    [[{...ref,sketch:"F1"}],true,"retry"], [[distractor,ref],true,"retry"], [[],true,"retry"]
+  ]) {
+    const calls = [];
+    const cad = {state:async () => ({mode:"sketch",tool:"selection",selection,guide:{holding}}),
+      startStep:async guide => calls.push(plain(guide))};
+    const error = await lesson.check(step.test,{...local,cad});
+    assert.equal(Boolean(error),expected === "retry",id);
+    if (expected) {
+      assert.equal(calls[0].id,expected+"-"+id);
+      assert.deepEqual(calls[0].target,{entity:ref});
+    } else assert.equal(calls.length,0);
+  }
+}
+await assert.rejects(lesson.prepareStep(stepFor("width-edge"),{...api,query:async () => ({...rectangle,entities:[]})}),/Could not identify/);
+await assert.rejects(lesson.prepareStep(stepFor("height-edge"),{...api,cad:{state:async () => ({mode:"sketch",tool:"sketch.dimension"})}}),/Leave the drawing tool/);
+assert.deepEqual(plain((await lesson.prepareStep(stepFor("rectangle"),api)).done),{tool_entered:"sketch.rectangle"});
+for (const id of ["end-rectangle","end-width","end-tool","end-diameter","end-center"]) {
+  const step = stepFor(id);
+  assert.equal(step.exitSketchTool,true,"Tool exit must preserve the modeling input hold.");
+  assert.equal(await lesson.check(step.test,api),"");
+  assert.match(await lesson.check(step.test,{cad:{state:async () => ({mode:"sketch",tool:"sketch.dimension"})}}),/until the tool ends/);
+  assert.match(await lesson.check(step.test,{cad:{state:async () => ({mode:"idle",tool:"selection"})}}),/Keep the sketch open/);
+}
+for (const id of ["diameter-tool","center-x-tool"])
+  assert.deepEqual(plain((await lesson.prepareStep(stepFor(id),api)).done),{tool_entered:"sketch.dimension"},id);
+// The hole's center is measured 15 mm from two edges of the face, not fixed
+// wherever it was clicked.
+const holeSketch = (center, dims, constrained = true) => ({query:async () => ({solved:true,fully_constrained:constrained,dof:constrained ? 0 : 2,
+  curves:{circle:1},profiles:[{area:Math.PI*25}],
+  dimensions:[{type:"diameter",value:10,driven:false},...dims.map(value => ({type:"distance",value,driven:false}))],
+  entities:[{id:"c3",type:"circle",geometry:{center,radius:5}}]})});
+assert.equal(await lesson.check("center-x",holeSketch([15,9],[15],false)),"");
+assert.match(await lesson.check("center-x",holeSketch([9,9],[],false)),/15 mm/);
+assert.equal(await lesson.check("circle",holeSketch([-15,15],[15,15])),"");
+assert.match(await lesson.check("circle",holeSketch([15,9],[15],true)),/15 mm from the left edge and 15 mm from the bottom/);
+assert.equal(stepFor("center-y").test,"circle");
+assert.equal(steps.some(step => step.done?.command === "sketch.constraint.fix"),false,"Locate the hole with dimensions, not Fix.");
+// The circle is drawn by two clicks; one Esc between them leaves no circle.
+const drawn = entities => ({query:async () => ({solved:true,curves:{circle:entities.length},dimensions:[],profiles:[],entities})});
+assert.equal(await lesson.check("circle-drawn",drawn(circle.entities.filter(e => e.type === "circle"))),"");
+assert.match(await lesson.check("circle-drawn",drawn([])),/Click once more/);
+assert.match(await lesson.check("circle-drawn",drawn([{id:"big",type:"circle",geometry:{center:[0,0],radius:20}}])),/inside the face/);
+assert.equal(stepFor("rim").test,"circle-drawn");
+assert.equal(stepFor("rim").lostInput.toolStep,"circle");
+assert.equal(stepFor("diameter").test,"diameter");
+assert.equal(steps.some(step => step.done?.field),false,"Don't ask for typing into a drawing tool's value box (MITCAD 0.83 sends the digits to view shortcuts).");
+// Selection-dependent steps go back to their pick when the selection is lost.
+for (const [id,pick] of [["width-tool","width-edge"],["height-tool","height-edge"],["diameter-tool","circle-edge"]]) {
+  assert.equal(stepFor(id).keepsSelection,pick,id);
+  assert.ok(stepFor(pick).done?.pick || stepFor(pick).test === pick,id);
+}
+// Profile confirmations check the picked regions where MITCAD reports them.
+const profileApi = (selection, profiles) => ({cad:{state:async () => ({selection})},
+  query:async () => ({profiles})});
+const squareRegion = {sketch:"F7",region:"r1"}, ring = {sketch:"F7",region:"r2"};
+assert.equal(await lesson.check("square-profile",profileApi([squareRegion],[{key:"r1",area:900}])),"");
+assert.match(await lesson.check("square-profile",profileApi([squareRegion,ring],[])),/2 regions/);
+assert.match(await lesson.check("disk-profile",profileApi([ring],[{key:"r2",area:900-Math.PI*25}])),/round disk/);
+assert.equal(await lesson.check("disk-profile",profileApi([ring],[{key:"r2",area:Math.PI*25}])),"");
+assert.equal(await lesson.check("disk-profile",profileApi([],[])),"","no reported picks: the cut check decides");
+assert.deepEqual(plain(stepFor("timeline").target),{timeline:true});
+assert.equal(stepFor("timeline").timelineObservation,undefined);
+const browser = await lesson.prepareStep(stepFor("browser"),api);
+assert.deepEqual(plain(browser.target),{browser:"Practice cube"});
+assert.deepEqual(plain(browser.done),{pick:{body:"F8.b0"}});
+console.log("Exact guide references, wrong/multiple picks, and native tool-state steps passed.");

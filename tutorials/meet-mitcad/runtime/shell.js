@@ -9,15 +9,24 @@
   const recordings = window.lessonRecordings || {};
   const escape = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;")
     .replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+  // Glossary words in the welcome and finish text are marked like the lesson's.
+  const glossary = window.LessonGlossary;
+  const rich = value => glossary ? glossary.html(value) : escape(value);
+  const glossaryEntries = glossary ? glossary.used([intro.lead, ...(intro.sections || []).map(section => section.text),
+    ...(course.steps || []).flatMap(step => [step.text, step.review]), finish.text]) : [];
   document.title = course.title;
   document.body.insertAdjacentHTML("beforeend", `
   <header class="course-header">
     <span class="course-title">${escape(course.shortTitle || course.title)}</span>
+    <div id="device-switch" class="device-switch" role="group" aria-label="Show inputs for" hidden>
+      <button id="use-mouse" type="button" aria-pressed="false" aria-label="Mouse" data-hint="Show the steps for a mouse"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="5.5"/><path d="M12 2.5V10M6.5 10H17.5M12 5.5V7.5"/></svg></button>
+      <button id="use-trackpad" type="button" aria-pressed="false" aria-label="Touchpad" data-hint="Show the steps for a touchpad"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3.5"/><path d="M2.5 14.5H21.5M12 14.5V20"/></svg></button>
+    </div>
     <div id="playback" hidden>
-      <button id="replay" class="secondary" type="button">Replay instruction</button>
+      <button id="replay" class="icon-button" type="button" aria-label="Replay instruction" data-hint="Replay instruction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M5 3.8V8h4.2"/><path d="M10.2 9v6l4.8-3z" class="solid"/></svg></button>
       <span id="audio-status" role="status"></span>
     </div>
-    <label class="sound-control"><input id="sound" type="checkbox" checked> Sound</label>
+    <label class="sound-control" data-hint="Sound on or off"><input id="sound" type="checkbox" checked aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true" class="sound-on"><path d="M3.5 9.5H7l4.5-4v13L7 14.5H3.5z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="sound-off"><path d="M3.5 9.5H7l4.5-4v13L7 14.5H3.5z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></label>
   </header>
   <main>
     <audio id="narration" preload="auto"></audio>
@@ -25,8 +34,13 @@
       <p class="eyebrow">Getting started</p>
       <h1 id="welcome-title">${escape(intro.title || course.title)}</h1>
       ${intro.image ? `<img class="result-image" src="${escape(intro.image.src)}" alt="${escape(intro.image.alt)}" width="${Number(intro.image.width) || 480}" height="${Number(intro.image.height) || 320}">` : ""}
-      ${intro.lead ? `<p class="lead">${escape(intro.lead)}</p>` : ""}
-      ${(intro.sections || []).map(section => (section.heading ? `<h2>${escape(section.heading)}</h2>` : "") + `<p>${escape(section.text)}</p>`).join("")}
+      ${intro.lead ? `<p class="lead">${rich(intro.lead)}</p>` : ""}
+      ${(intro.sections || []).map(section => (section.heading ? `<h2>${escape(section.heading)}</h2>` : "") + `<p>${rich(section.text)}</p>`).join("")}
+      ${glossaryEntries.length ? `<details id="glossary" class="glossary">
+        <summary>Glossary: ${glossaryEntries.length} words used in this lesson</summary>
+        <p>In the lesson, these words are underlined with dots. Point to one, tap it or tab to it to see what it means.</p>
+        <dl>${glossaryEntries.map(entry => `<dt>${escape(entry.term)}</dt><dd>${escape(entry.definition)}</dd>`).join("")}</dl>
+      </details>` : ""}
       <details class="welcome-audio" ${recordings["welcome.ogg"] ? "" : "hidden"}>
         <summary>Listen to the introduction</summary>
         <audio id="welcome-audio" controls preload="none" aria-label="Welcome narration"></audio>
@@ -55,6 +69,7 @@
       </div>
       <div class="actions">
         <button id="confirm" class="primary" type="button" hidden>Confirm step</button>
+        <button id="show-input" class="secondary" type="button" hidden>Show the input</button>
         <button id="resume" class="secondary" type="button" hidden>Show this step again</button>
       </div>
       <div id="review-countdown" hidden>
@@ -73,12 +88,13 @@
     <section id="complete" class="lesson-panel review-panel presentation" hidden aria-labelledby="finish-title">
       <p class="eyebrow">Tutorial complete</p>
       <h2 id="finish-title" tabindex="-1">${escape(finish.title || "Lesson complete")}</h2>
-      <p class="review-explanation">${escape(finish.text || "")}</p>
+      <p class="review-explanation">${rich(finish.text || "")}</p>
       ${finish.note ? `<p>${escape(finish.note)}</p>` : ""}
       <button id="leave" class="primary full" type="button">Back to tutorials</button>
     </section>
 
     <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div id="glossary-tip" class="glossary-tip" role="tooltip" hidden></div>
   </main>
 `);
 })();
