@@ -549,9 +549,23 @@
       el("audio-status").textContent = "";
     }
   };
+  // The header switch lets the learner change device at any time. An action
+  // step is shown again so its instruction, keys, demonstration and native
+  // guide all follow the new device; other screens keep their place.
+  function setDevice(selected) {
+    device = selected;
+    el("device-switch").hidden = false;
+    for (const name of ["mouse","trackpad"]) el("use-"+name).setAttribute("aria-pressed",String(name === selected));
+  }
+  async function switchDevice(selected) {
+    if (selected === device || phase === "welcome" || phase === "beginning") return;
+    setDevice(selected);
+    status(selected === "mouse" ? "Showing mouse inputs." : "Showing touchpad inputs.");
+    if (phase === "task") await show(index);
+  }
   async function begin(selected) {
     if (phase !== "welcome") return;
-    phase = "beginning"; device = selected; el("welcome-audio").pause();
+    phase = "beginning"; setDevice(selected); el("welcome-audio").pause();
     try {
       if (window.AudioContext) { soundContext ??= new AudioContext(); await soundContext.resume().catch(() => {}); }
       const state = await cad.state();
@@ -565,7 +579,10 @@
   if (cad) {
     cad.on("*",eventReceived);
     cad.place("centre").catch(err => status(String(err)));
-    for (const name of ["mouse","trackpad"]) el("start-"+name).onclick = () => begin(name);
+    for (const name of ["mouse","trackpad"]) {
+      el("start-"+name).onclick = () => begin(name);
+      el("use-"+name).onclick = () => switchDevice(name);
+    }
   } else {
     el("start-mouse").disabled = el("start-trackpad").disabled = true;
     status("Open this lesson from the Tutorials page in MITCAD.");

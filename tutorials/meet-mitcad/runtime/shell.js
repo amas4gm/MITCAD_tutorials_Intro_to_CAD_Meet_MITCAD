@@ -17,6 +17,10 @@
       <button id="replay" class="secondary" type="button">Replay instruction</button>
       <span id="audio-status" role="status"></span>
     </div>
+    <div id="device-switch" class="device-switch" role="group" aria-label="Show inputs for" hidden>
+      <button id="use-mouse" type="button" aria-pressed="false">Mouse</button>
+      <button id="use-trackpad" type="button" aria-pressed="false">Touchpad</button>
+    </div>
     <label class="sound-control"><input id="sound" type="checkbox" checked> Sound</label>
   </header>
   <main>
