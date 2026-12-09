@@ -120,7 +120,14 @@
   }
   const panelApi = {cad,check,query,pause,indexOf,steps};
   const navigationPause = {duration:4000, navigation:true};
-  const valueEdits = ["edit.undo","edit.redo","sketch.delete","sketch.remove"];
+  // MITCAD refuses a whole step that allows a command it doesn't have, so
+  // keep only the edit commands this MITCAD knows (shortcut() rejects others).
+  let valueEdits;
+  function knownEdits() {
+    return valueEdits ??= Promise.all(["edit.undo","edit.redo","sketch.delete"].map(id =>
+      Promise.resolve(cad.shortcut ? cad.shortcut(id) : cad.call("shortcut",{command:id})).then(() => id,() => null)))
+      .then(ids => ids.filter(Boolean));
+  }
   // A value step completes as soon as the value is right. A different problem
   // than the one the step started with (a wrong number entered: Enter closes
   // the box) is shown at once, since the instruction no longer applies.
@@ -395,7 +402,7 @@
       // A value step can go wrong in ways only an edit undoes: a wrong number
       // (Enter closes the box), an extra dimension from the still-active tool.
       // Leave Undo, Redo and the sketch's Delete free there.
-      const allow = [...(step.allow || []), ...(step.pollTest && step.allowEdits !== false ? valueEdits : [])];
+      const allow = [...(step.allow || []), ...(step.pollTest && step.allowEdits !== false ? await knownEdits() : [])];
       if (allow.length) guide.allow = [...new Set(allow)];
       if (step.panelSetup) guide.holdCommit = true;
       if (typeof step.navigation === "boolean") guide.navigation = step.navigation;
