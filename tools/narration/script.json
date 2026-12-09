@@ -457,7 +457,7 @@
     },
     {
       "path": "audio/center-y.ogg",
-      "text": "The center is fifteen millimeters from two edges, so it sits in the middle of the face. With its diameter, the circle is fully defined.",
+      "text": "The center is fifteen millimeters from two edges, so it sits in the middle of the face. With the three constraints we added, the diameter and the two distances, the circle can no longer move or change size: it is fully defined. You can tell because the circle is no longer blue, and the sketch status at the bottom of the view says Fully constrained.",
       "source": "steps.js · center-y · review"
     },
     {

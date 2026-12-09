@@ -35,7 +35,7 @@
   },
   "provenance": {
     "script": "tools/narration/script.json",
-    "scriptSha256": "6d822c435d1a1b3c1d594968851f1d9be0c4420a07cfae58fb9fec2bf12e4c85",
+    "scriptSha256": "0440790b782aafa67e3d5a2706d1dd3d9a8bae5756aeb0a921332a1ab2227db2",
     "modelPage": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231",
     "originalModel": "https://huggingface.co/hexgrad/Kokoro-82M",
     "voiceAsset": "https://unpkg.com/kokoro-js@1.2.1/voices/af_heart.bin",
@@ -1114,12 +1114,12 @@
     },
     {
       "path": "audio/center-y.ogg",
-      "text": "The center is fifteen millimeters from two edges, so it sits in the middle of the face. With its diameter, the circle is fully defined.",
+      "text": "The center is fifteen millimeters from two edges, so it sits in the middle of the face. With the three constraints we added, the diameter and the two distances, the circle can no longer move or change size: it is fully defined. You can tell because the circle is no longer blue, and the sketch status at the bottom of the view says Fully constrained.",
       "source": "steps.js · center-y · review",
-      "sha256": "9c42a091af5594925069aaeae7b2eaafb0bd729c4368928c2d83054c1d1b182e",
-      "seconds": 8.575,
-      "chunks": 1,
-      "renderKey": "b604d542d723fe1a10acb26363e483de8cc8b45aaef982f013fb4c3f6153ddb6"
+      "sha256": "429bf07c6570b8c4f7b45b37362d1e0c62fa8cb72e4e920a2042d9a0dee31c1c",
+      "seconds": 21.725,
+      "chunks": 2,
+      "renderKey": "4fe6cd4e0c4a21aca87cff8eebea3ecf298b1d36a5a011fc72b8bc2c5ab784ff"
     },
     {
       "path": "audio/tasks/end-center.ogg",
