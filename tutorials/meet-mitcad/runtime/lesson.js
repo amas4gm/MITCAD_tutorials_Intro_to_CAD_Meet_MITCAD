@@ -119,6 +119,7 @@
     return course.check(test, {cad,query,pause});
   }
   const panelApi = {cad,check,query,pause,indexOf,steps};
+  const baseline = new Map();
   const navigationPause = {duration:4000, navigation:true};
   // MITCAD refuses a whole step that allows a command it doesn't have, so
   // keep only the edit commands this MITCAD knows (shortcut() rejects others).
@@ -379,6 +380,12 @@
       }
       const startProblem = step.pollTest ? await check(step.test) : "";
       const watchForEdit = Boolean(startProblem);
+      // The step before a value step opens its box, and the learner can type
+      // there already. Note the value step's problem now, so the value step
+      // can tell a number typed early (right or wrong) from an untouched box.
+      const following = steps[index+1];
+      if (following?.pollTest && following.test) { try { baseline.set(following.id,await check(following.test)); } catch { baseline.delete(following.id); } }
+      const untouched = baseline.has(step.id) ? baseline.get(step.id) : startProblem;
       // A panel setup step lists every value and holds OK until all match;
       // a demonstration would only point at OK before the panel is ready.
       if (step.panelSetup) step = {...step,hintKind:"observe"};
@@ -457,7 +464,10 @@
       recovery.hidden = !course.restart;
       hintTimer = setTimeout(showHint,8000);
       narrate(step,false);
-      if (watchForEdit) void watchDimension(step,token,startProblem);
+      // Typed already, and right: done. Typed already, and wrong: say so now.
+      if (step.pollTest && step.test && !startProblem) { await completeStep(); return; }
+      if (watchForEdit && startProblem !== untouched) status(startProblem);
+      if (watchForEdit) void watchDimension(step,token,untouched);
       if (step.undoUnexpected) {
         status(step.undoUnexpected.hint);
         void watchUnexpectedEdit(step,token);
