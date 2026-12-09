@@ -106,6 +106,7 @@ window.TutorialCourse = (() => {
     const placed = center.map(v => near(Math.abs(v),15,.01));
     if (test === "center-x") return drives(15).length && placed.some(Boolean) ? "" :
       "Measure from the circle’s center point to the left edge of the face, and enter 15 mm.";
+    if (test === "diameter") return "";
     if (!placed.every(Boolean) || placed.length !== 2) return "Put the circle’s center 15 mm from the left edge and 15 mm from the bottom edge of the face.";
     if (test !== "diameter" && !s.fully_constrained) return "The sketch can still move (" + s.dof + " degrees of freedom).";
     return "";
