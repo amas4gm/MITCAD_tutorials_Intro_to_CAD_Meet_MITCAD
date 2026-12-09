@@ -148,4 +148,14 @@ assert.equal(stepFor("timeline").timelineObservation,undefined);
 const browser = await lesson.prepareStep(stepFor("browser"),api);
 assert.deepEqual(plain(browser.target),{browser:"Practice cube"});
 assert.deepEqual(plain(browser.done),{pick:{body:"F8.b0"}});
+// MITCAD 0.85: each Extrude is set up in one step, OK held until it matches.
+for (const [id,test,want] of [["make-cube","square-profile",{profiles:1,distance:"30 mm",operation:"new_body"}],
+  ["commit-cut","disk-profile",{profiles:1,extent:"through_all",operation:"cut"}]]) {
+  const step = stepFor(id);
+  assert.deepEqual(plain(step.target),{panel_button:"ok"},id);
+  assert.equal(step.panelSetup.test,test,id);
+  assert.deepEqual(Object.fromEntries(step.panelSetup.inputs.map(item => [item.key,item.value])),want,id);
+}
+assert.equal(steps.some(step => step.done?.command && step.target?.input),false,"An OK step points at OK, not a field.");
+assert.equal(course.min_mitcad,"0.85.0");
 console.log("Exact guide references, wrong/multiple picks, and native tool-state steps passed.");

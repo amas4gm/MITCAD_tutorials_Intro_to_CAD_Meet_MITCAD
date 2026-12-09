@@ -112,10 +112,10 @@ window.TutorialCourse = (() => {
   }
 
   const panelRecovery = TutorialRecovery.panels([
-    {steps:["square-profile","depth","base-op","make-cube"],open:"open-extrude",commit:"make-cube",test:"cube",
+    {steps:["make-cube"],open:"open-extrude",commit:"make-cube",test:"cube",
       title:"Extrude",openTitle:"Open Extrude",command:"solid.extrude",sourceFeature:"sketch",resultFeature:"extrude",
       verifiedText:"The extrusion was already committed. MITCAD verified the 30 mm cube."},
-    {steps:["disk","cut-op","extent","direction","commit-cut"],open:"open-cut",commit:"commit-cut",test:"cut",
+    {steps:["commit-cut"],open:"open-cut",commit:"commit-cut",test:"cut",
       title:"Extrude",openTitle:"Open Extrude",command:"solid.extrude",sourceFeature:"sketch",resultFeature:"extrude",
       verifiedText:"The extrusion was already committed. MITCAD verified the through-hole in the cube."}
   ]);
@@ -135,7 +135,7 @@ window.TutorialCourse = (() => {
   async function resume(state,api) {
     const {check} = api;
     const saved = state.progress;
-    if (saved?.state === "in_progress" && [41,49,53,steps.length].includes(saved.steps) && saved.step > 1) {
+    if (saved?.state === "in_progress" && [41,49,53,58,steps.length].includes(saved.steps) && saved.step > 1) {
       let n = saved.step-1;
       // 0.2.0 taught in-tool rectangle dimensions at positions 9–11.
       if (saved.steps === 41 && n >= 8) n = n < 11 ? indexOf("start-square") : n - 11 + indexOf("finish-square");

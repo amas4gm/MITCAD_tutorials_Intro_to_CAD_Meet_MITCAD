@@ -221,48 +221,18 @@
       "source": "steps.js · open-extrude · review"
     },
     {
-      "path": "audio/tasks/square-profile.ogg",
-      "text": "Find Profiles in the Extrude panel. If it is empty, click inside the square. When Profiles lists one region, choose “One profile is selected” in the lesson.",
-      "source": "steps.js · square-profile · text"
-    },
-    {
-      "path": "audio/square-profile.ogg",
-      "text": "The selected region supplies the cross-section of the cube.",
-      "source": "steps.js · square-profile · review"
-    },
-    {
-      "path": "audio/tasks/depth.ogg",
-      "text": "Find Distance in the Extrude panel and set it to thirty millimeters. Choose “Check distance” in the lesson while the panel is still open.",
-      "source": "steps.js · depth · text"
-    },
-    {
-      "path": "audio/depth.ogg",
-      "text": "The square now extends thirty millimeters in the third direction.",
-      "source": "steps.js · depth · review"
-    },
-    {
-      "path": "audio/tasks/base-op.ogg",
-      "text": "Scroll down in the Extrude panel to the Operation field. Choose New Body if needed.",
-      "source": "steps.js · base-op · text"
-    },
-    {
-      "path": "audio/base-op.ogg",
-      "text": "This first extrusion adds material and creates one body.",
-      "source": "steps.js · base-op · review"
-    },
-    {
       "path": "audio/tasks/make-cube.ogg",
-      "text": "Click OK at the bottom of the Extrude panel.",
+      "text": "In the Extrude panel, check that Profiles has the square. If it is empty, click inside the square. Set Distance to thirty millimeters and Operation to New Body. Then click OK.",
       "source": "steps.js · make-cube · text"
     },
     {
       "path": "audio/make-cube.ogg",
-      "text": "The result is one solid cube with thirty-millimeter edges.",
+      "text": "The result is one solid cube with thirty-millimeter edges. Extrude gave the square a depth, and New Body made it a new solid.",
       "source": "steps.js · make-cube · review"
     },
     {
       "path": "audio/tasks/browser.ogg",
-      "text": "In the Browser on the left, click the name Body 1 beneath Bodies. Click the name itself, not the eye icon beside it, which hides the cube.",
+      "text": "In the Browser on the left, click the name Body 1 beneath Bodies.",
       "source": "steps.js · browser · text"
     },
     {
@@ -531,53 +501,13 @@
       "source": "steps.js · open-cut · review"
     },
     {
-      "path": "audio/tasks/disk.ogg",
-      "text": "If Profiles contains a selection, click the X beside Profiles to clear it. Click inside the circle, between its center and rim. Check that only the round disk is highlighted.",
-      "source": "steps.js · disk · text"
-    },
-    {
-      "path": "audio/disk.ogg",
-      "text": "Only material inside the circular boundary should be removed.",
-      "source": "steps.js · disk · review"
-    },
-    {
-      "path": "audio/tasks/cut-op.ogg",
-      "text": "Scroll down in the Extrude panel to the Operation field and set it to Cut.",
-      "source": "steps.js · cut-op · text"
-    },
-    {
-      "path": "audio/cut-op.ogg",
-      "text": "Cut removes the selected profile from the existing solid.",
-      "source": "steps.js · cut-op · review"
-    },
-    {
-      "path": "audio/tasks/extent.ogg",
-      "text": "Set Extent to All.",
-      "source": "steps.js · extent · text"
-    },
-    {
-      "path": "audio/extent.ogg",
-      "text": "All extends the cut through the full thickness of the cube.",
-      "source": "steps.js · extent · review"
-    },
-    {
-      "path": "audio/tasks/direction.ogg",
-      "text": "Look at the preview. If the cut points away from the cube, use Flip to aim into the material.",
-      "source": "steps.js · direction · text"
-    },
-    {
-      "path": "audio/direction.ogg",
-      "text": "The preview should show one circular opening and material around it.",
-      "source": "steps.js · direction · review"
-    },
-    {
       "path": "audio/tasks/commit-cut.ogg",
-      "text": "Click OK at the bottom of the Extrude panel.",
+      "text": "In the Extrude panel, select only the round disk as the profile. Click inside the circle, and clear other picks with the cross beside Profiles. Set Extent to All and Operation to Cut. If the preview points away from the cube, click Flip. Then click OK.",
       "source": "steps.js · commit-cut · text"
     },
     {
       "path": "audio/commit-cut.ogg",
-      "text": "Your model has one solid body and a ten-millimeter hole through its side. The second extrusion removed material from the first.",
+      "text": "Your model has one solid body and a ten-millimeter hole through its side. Cut removed the disk's shape, and All carried it through the whole cube.",
       "source": "steps.js · commit-cut · review"
     },
     {

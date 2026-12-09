@@ -35,7 +35,7 @@
   },
   "provenance": {
     "script": "tools/narration/script.json",
-    "scriptSha256": "dc09ac33a283612f48531e80ae3c2934480f977aab66fe53b12c0e6bdb0f908c",
+    "scriptSha256": "6d822c435d1a1b3c1d594968851f1d9be0c4420a07cfae58fb9fec2bf12e4c85",
     "modelPage": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231",
     "originalModel": "https://huggingface.co/hexgrad/Kokoro-82M",
     "voiceAsset": "https://unpkg.com/kokoro-js@1.2.1/voices/af_heart.bin",
@@ -610,109 +610,31 @@
       }
     },
     {
-      "path": "audio/tasks/square-profile.ogg",
-      "text": "Find Profiles in the Extrude panel. If it is empty, click inside the square. When Profiles lists one region, choose “One profile is selected” in the lesson.",
-      "source": "steps.js · square-profile · text",
-      "sha256": "2b90b2f9bb2d594136e8266544f92c1852ea853c939c84eb86f7730525b820df",
-      "seconds": 10.75,
-      "chunks": 1,
-      "renderKey": "2df02a9bd1b650667adcdb76319604337ae29317c00fb7e34bb31698cba3558f",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
-    },
-    {
-      "path": "audio/square-profile.ogg",
-      "text": "The selected region supplies the cross-section of the cube.",
-      "source": "steps.js · square-profile · review",
-      "sha256": "dfc057e43b7250a23a69a8fb7f5c68c41e2ab9c9e16d3b71f688398fe50f2eb2",
-      "seconds": 3.875,
-      "chunks": 1,
-      "renderKey": "fc070b505bdd4b6440f8fbb6cb745a402f80820c6e7856f68ce1c89e56779727",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
-    },
-    {
-      "path": "audio/tasks/depth.ogg",
-      "text": "Find Distance in the Extrude panel and set it to thirty millimeters. Choose “Check distance” in the lesson while the panel is still open.",
-      "source": "steps.js · depth · text",
-      "sha256": "f42b2721ad7c8fce2c2f182d1449e069c29143feb94da4c7852efae4ae87057b",
-      "seconds": 8.675,
-      "chunks": 1,
-      "renderKey": "a3bb71e88a5f4c91cc0d4aa547668f199aabcea71a8a3cb69bead620d022952e",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
-    },
-    {
-      "path": "audio/depth.ogg",
-      "text": "The square now extends thirty millimeters in the third direction.",
-      "source": "steps.js · depth · review",
-      "sha256": "6393b8ddf410e7bb7fc53bcd0e458895e928b65c0dbb628fc734ee1545f5bca5",
-      "seconds": 3.975,
-      "chunks": 1,
-      "renderKey": "beeb2acea9d36f25aa6acb8b03ee5901e466fe1829bfcf37b37fabafe07c245d",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
-    },
-    {
-      "path": "audio/tasks/base-op.ogg",
-      "text": "Scroll down in the Extrude panel to the Operation field. Choose New Body if needed.",
-      "source": "steps.js · base-op · text",
-      "sha256": "c706e2078119a9d5f1a4e898dd764263a774fef2072b5c7e4b4619da1a1f7f34",
-      "seconds": 5.525,
-      "chunks": 1,
-      "renderKey": "74a3fcba4d3912b70a212d1ee405e5c94e631c1f26cbaa9024d3779cda0ac939"
-    },
-    {
-      "path": "audio/base-op.ogg",
-      "text": "This first extrusion adds material and creates one body.",
-      "source": "steps.js · base-op · review",
-      "sha256": "6ad024c4cf661ef497f768176f824ca461dcfbcc3389bf957db1d03576e5dbcc",
-      "seconds": 4.075,
-      "chunks": 1,
-      "renderKey": "3e1907617d3b256bfe46a3ab0cb198feaa6de2126621a281ef57aad382159816",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
-    },
-    {
       "path": "audio/tasks/make-cube.ogg",
-      "text": "Click OK at the bottom of the Extrude panel.",
+      "text": "In the Extrude panel, check that Profiles has the square. If it is empty, click inside the square. Set Distance to thirty millimeters and Operation to New Body. Then click OK.",
       "source": "steps.js · make-cube · text",
-      "sha256": "606e3901dd663bff9a2b0bf539415d05c66848221118d3c6ad64670f8ef08cf1",
-      "seconds": 3.1,
+      "sha256": "a698aff9f74dd2adf627b7f5fe919fd9dcccfdeaa5a885dde196f7909e9cb89c",
+      "seconds": 11.925,
       "chunks": 1,
-      "renderKey": "b13529c87ec2b113d2dc4ee2a62ba15e02585b3f27a80201d3509244b987b4f9"
+      "renderKey": "165725662e252b412209bb13fb35c135c6f035273f7573c49ac4532e0612aa3f"
     },
     {
       "path": "audio/make-cube.ogg",
-      "text": "The result is one solid cube with thirty-millimeter edges.",
+      "text": "The result is one solid cube with thirty-millimeter edges. Extrude gave the square a depth, and New Body made it a new solid.",
       "source": "steps.js · make-cube · review",
-      "sha256": "86e63d94f7075cfa4c1cfbc08598f882bda04b748a71d6c9e61ebdd4f262b8bf",
-      "seconds": 4.375,
+      "sha256": "bdfd69df9e15d21d4fb697e3527ea8b789e4d1c6af0b331d19948afbc437ebd9",
+      "seconds": 8.55,
       "chunks": 1,
-      "renderKey": "be57e6e9fef68ffe2581cdf8cc67ccb707a6dc32c29cb3b83ba9dcb6d969a917",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
+      "renderKey": "c24d3efb2d95e87fddfe03c971fd21e547af6c8514793c2904b56ca4aece1dd3"
     },
     {
       "path": "audio/tasks/browser.ogg",
-      "text": "In the Browser on the left, click the name Body 1 beneath Bodies. Click the name itself, not the eye icon beside it, which hides the cube.",
+      "text": "In the Browser on the left, click the name Body 1 beneath Bodies.",
       "source": "steps.js · browser · text",
-      "sha256": "69ac598a9847d2b58bb4c7a5a0a6b4bacb92ceadb9b3e3bc8811edf892d379fa",
-      "seconds": 9.325,
+      "sha256": "ab557d0e4a1bd4ba7c8135943d1f124c9f3532b839590635d44ce38eecff9bc8",
+      "seconds": 4.45,
       "chunks": 1,
-      "renderKey": "cc346e286c71d20b5b62cca079fbf3d4a79ad04e7ac1a9ec6775e3857ee41722"
+      "renderKey": "34e09669a50186113b05e0d6d90bc84da86b7896db0cbe2523c365e7d4987c4a"
     },
     {
       "path": "audio/browser.ogg",
@@ -1288,126 +1210,22 @@
       }
     },
     {
-      "path": "audio/tasks/disk.ogg",
-      "text": "If Profiles contains a selection, click the X beside Profiles to clear it. Click inside the circle, between its center and rim. Check that only the round disk is highlighted.",
-      "source": "steps.js · disk · text",
-      "sha256": "b045b2e58904ad37f7f0953c885fbd35846115418203080f5af6ffc0af669e26",
-      "seconds": 11.525,
-      "chunks": 1,
-      "renderKey": "6bc560ec4358b95be9754c6cd74616e3431e31732ae524ee761b50d30abfcaf0",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
-    },
-    {
-      "path": "audio/disk.ogg",
-      "text": "Only material inside the circular boundary should be removed.",
-      "source": "steps.js · disk · review",
-      "sha256": "41807aff166d3bb1400a0e5cc09bdf917bd1e33e2d0135240ba445b64fbfb637",
-      "seconds": 4.225,
-      "chunks": 1,
-      "renderKey": "61f355aa2e678b7fae9f33cb7a54848d8b35d020224cd585d622c625ff6a0267",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
-    },
-    {
-      "path": "audio/tasks/cut-op.ogg",
-      "text": "Scroll down in the Extrude panel to the Operation field and set it to Cut.",
-      "source": "steps.js · cut-op · text",
-      "sha256": "9baef6d51c0b90ee03a143eb556b462a21c7a6d6d50f2869f075bb0a3dad1805",
-      "seconds": 4.925,
-      "chunks": 1,
-      "renderKey": "0e32024515bdff6faaa78155906f90fe414186e46c8590cfaf88ba9fa8cb1708"
-    },
-    {
-      "path": "audio/cut-op.ogg",
-      "text": "Cut removes the selected profile from the existing solid.",
-      "source": "steps.js · cut-op · review",
-      "sha256": "06928e38bf3f3be00275d560de36c71b7a79c82b886b7eb4a21ef99f645283e7",
-      "seconds": 4.3,
-      "chunks": 1,
-      "renderKey": "3e9a14b007672787f6d9e0e870ee3474380d2167a795c5d484976388e0712c50",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
-    },
-    {
-      "path": "audio/tasks/extent.ogg",
-      "text": "Set Extent to All.",
-      "source": "steps.js · extent · text",
-      "sha256": "2f26a3607961088a77ebe8fb1b22b7f4ca22ac7ce7c194bc7fc2db6d073451f2",
-      "seconds": 1.75,
-      "chunks": 1,
-      "renderKey": "bd0f74c98ed070cc3ec2fcc12402b91546b66a01604e31743a6af2b2be4a65aa",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
-    },
-    {
-      "path": "audio/extent.ogg",
-      "text": "All extends the cut through the full thickness of the cube.",
-      "source": "steps.js · extent · review",
-      "sha256": "c9437a0de07f1d8ab3d65a3a62d9da72f6abd657e26df4cdd3386f35a7ee25d5",
-      "seconds": 3.825,
-      "chunks": 1,
-      "renderKey": "b94e5a1afdcd0902544064e8f518eac11c83d6e2a1cd951af9dbba0e9fbb878e",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
-    },
-    {
-      "path": "audio/tasks/direction.ogg",
-      "text": "Look at the preview. If the cut points away from the cube, use Flip to aim into the material.",
-      "source": "steps.js · direction · text",
-      "sha256": "be24c842b48300232bea716fdca89f9f3983e4cece99075fc6cc9484201397a1",
-      "seconds": 5.775,
-      "chunks": 1,
-      "renderKey": "89951bd8441d3e28a9bab4f3f1c9bcc6345818cf5fd499400db1152ef98e7429",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
-    },
-    {
-      "path": "audio/direction.ogg",
-      "text": "The preview should show one circular opening and material around it.",
-      "source": "steps.js · direction · review",
-      "sha256": "60b565e3b407462124654c2845e9a215dc99dc8336e25df6b4dd8e7bfee6792d",
-      "seconds": 4.4,
-      "chunks": 1,
-      "renderKey": "d10b49b9e157fa737edba623be2b53f571e2bc2fc53130e4f93d61281dd04ae8",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
-    },
-    {
       "path": "audio/tasks/commit-cut.ogg",
-      "text": "Click OK at the bottom of the Extrude panel.",
+      "text": "In the Extrude panel, select only the round disk as the profile. Click inside the circle, and clear other picks with the cross beside Profiles. Set Extent to All and Operation to Cut. If the preview points away from the cube, click Flip. Then click OK.",
       "source": "steps.js · commit-cut · text",
-      "sha256": "606e3901dd663bff9a2b0bf539415d05c66848221118d3c6ad64670f8ef08cf1",
-      "seconds": 3.1,
-      "chunks": 1,
-      "renderKey": "b13529c87ec2b113d2dc4ee2a62ba15e02585b3f27a80201d3509244b987b4f9"
+      "sha256": "e8b12e660ac8c10487968cec40557ba00cda45a948c2cd89aac2af45e12d717d",
+      "seconds": 17.35,
+      "chunks": 2,
+      "renderKey": "89cb467a5a37700f7b68f1869ae5ca3b9530061dc7fde235f51bb37332cbb849"
     },
     {
       "path": "audio/commit-cut.ogg",
-      "text": "Your model has one solid body and a ten-millimeter hole through its side. The second extrusion removed material from the first.",
+      "text": "Your model has one solid body and a ten-millimeter hole through its side. Cut removed the disk's shape, and All carried it through the whole cube.",
       "source": "steps.js · commit-cut · review",
-      "sha256": "8b9ad857a2c41fcae4b82fe9fb6fc012aad69a32c56f25b49a96cd4390576a4c",
-      "seconds": 8.775,
+      "sha256": "7c1dafa3a9bbde7b95f7dd26c4f51dbd4d0553ee7f0f106d114ad265baeaadfa",
+      "seconds": 9.35,
       "chunks": 1,
-      "renderKey": "4de5f4d571ab572c430233ed1415866b7878d4f33e802c17f0e4e755c8f7b6f7",
-      "renderedWith": {
-        "node": "v24.22.3",
-        "ffmpegVersion": "ffmpeg version 4.0.2 Copyright (c) 2000-2018 the FFmpeg developers"
-      }
+      "renderKey": "a8cca23eb5d2d9320d8ed2be68b22ef3293000a3f1bcb77622c1e2e0890f5cb1"
     },
     {
       "path": "audio/tasks/home.ogg",

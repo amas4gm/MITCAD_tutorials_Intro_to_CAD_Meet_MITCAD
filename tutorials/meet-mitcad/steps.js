@@ -4,10 +4,6 @@
 // native done conditions confirm actions, and model checks confirm geometry.
 const steps = [];
 const inspectResult = {duration:3000, navigation:false};
-// MITCAD 0.83 can't outline a panel's OK button. Pointing at a field near it
-// outlines the wrong control and the callout covers OK, so a commit step
-// targets the view and the text says where OK is.
-const panelOK = {view:true};
 let chapter;
 function task(id, title, text, review, target, done, options = {}) {
   steps.push({ id, chapter, title, text, review, target, done, ...options });
@@ -65,14 +61,17 @@ task("finish-square", "Finish the sketch", "Click Finish Sketch. If the sketch i
 
 chapter = "Build the cube";
 task("open-extrude", "Open Extrude", "Find Extrude on the Solid toolbar and open it. If its panel is already open, locate the Distance field and confirm in the lesson.", "Extrude gives a flat profile depth. The command panel lets you choose its distance and operation.", {command:"solid.extrude"}, {started:"solid.extrude"});
-task("square-profile", "Check the square profile", "Find Profiles in the Extrude panel. If it is empty, click inside the square. When Profiles lists one region, choose “One profile is selected” in the lesson.",
-  "The selected region supplies the cross-section of the cube.", {input:"profiles"}, null, {button:"One profile is selected", test:"square-profile"});
-task("depth", "Set the depth", "Find Distance in the Extrude panel and set it to 30 mm. Choose “Check distance” in the lesson while the panel is still open.", "The square now extends thirty millimeters in the third direction.", {input:"distance"}, {input:"distance",value:"30 mm"}, {confirmBefore:"Check distance",verifyText:"Set Distance to 30 mm in the open Extrude panel."});
-task("base-op", "Choose New Body", "Scroll down in the Extrude panel to the Operation field. Choose New Body if needed.", "This first extrusion adds material and creates one body.", {input:"operation"}, null, {button:"New Body is selected"});
-task("make-cube", "Commit the cube", "Click OK at the bottom of the Extrude panel.", "The result is one solid cube with thirty-millimeter edges.", panelOK, {command:"solid.extrude"}, {test:"cube",reviewPause:inspectResult});
+// One step for the whole Extrude panel (MITCAD 0.85): the checklist ticks as
+// the panel takes each value, and OK waits until they all match.
+task("make-cube", "Set up and make the cube", "In the Extrude panel, check that Profiles has the square (click inside it if Profiles is empty), set Distance to 30 mm and Operation to New Body. Then click OK.",
+  "The result is one solid cube with thirty-millimeter edges. Extrude gave the square a depth, and New Body made it a new solid.", {panel_button:"ok"}, {command:"solid.extrude"},
+  {test:"cube", reviewPause:inspectResult, panelSetup:{command:"solid.extrude", test:"square-profile", inputs:[
+    {key:"profiles", value:1, label:"Profiles", shows:"the square"},
+    {key:"distance", value:"30 mm", label:"Distance"},
+    {key:"operation", value:"new_body", label:"Operation", shows:"New Body"}]}});
 
 chapter = "Explore your part";
-task("browser", "Select the cube in the Browser", "In the Browser on the left, click the name Body1 beneath Bodies. Click the name itself, not the eye icon beside it, which hides the cube.",
+task("browser", "Select the cube in the Browser", "In the Browser on the left, click the name Body1 beneath Bodies.",
   "The Browser organizes what is in the design. One solid body represents the whole cube.", {browser:"Body1"}, {pick:"body"}, {place:"right"});
 task("timeline", "Read the Timeline", "Find the sketch and Extrude icons in the Timeline at the bottom left.", "The Timeline shows how the part was built, in order. The sketch came first and Extrude used it.", {timeline:true}, null, {place:"right",button:"I found both features"});
 for (const [action,title,review] of [
@@ -126,11 +125,12 @@ chapter = "Cut the through-hole";
 // flat outline. Turn back to a 3D view first so the learner sees it go in.
 command("cut-view", "Turn the view back to 3D", "Run Home view so you can see the cube at an angle while you cut.", "From this angle you can watch the cut go into the cube.", "view.home");
 task("open-cut", "Open the second Extrude", "Open Extrude for the circular profile. If its panel is already open, locate the Distance field and confirm in the lesson.", "The same Extrude tool can remove material when its operation is Cut.", {command:"solid.extrude"}, {started:"solid.extrude"});
-task("disk", "Select the disk", "If Profiles contains a selection, click the × beside Profiles to clear it. Click inside the circle, between its center and rim. Check that only the round disk is highlighted.", "Only material inside the circular boundary should be removed.", {input:"profiles"}, null, {button:"Only the disk is selected", test:"disk-profile"});
-task("cut-op", "Choose Cut", "Scroll down in the Extrude panel to the Operation field and set it to Cut.", "Cut removes the selected profile from the existing solid.", {input:"operation"}, null, {button:"Cut is selected"});
-task("extent", "Cut all the way through", "Set Extent to All.", "All extends the cut through the full thickness of the cube.", {input:"extent"}, null, {button:"All is selected"});
-task("direction", "Check the cut direction", "Look at the preview. If the cut points away from the cube, use Flip to aim into the material.", "The preview should show one circular opening and material around it.", {input:"flip"}, null, {button:"The cut points inward"});
-task("commit-cut", "Make the through-hole", "Click OK at the bottom of the Extrude panel.", "Your model has one solid body and a ten-millimeter hole through its side. The second extrusion removed material from the first.", panelOK, {command:"solid.extrude"}, {test:"cut",reviewPause:inspectResult});
+task("commit-cut", "Set up and cut the hole", "In the Extrude panel, select only the round disk as the profile (click inside the circle; clear other picks with the × beside Profiles), set Extent to All and Operation to Cut. If the preview points away from the cube, click Flip. Then click OK.",
+  "Your model has one solid body and a ten-millimeter hole through its side. Cut removed the disk's shape, and All carried it through the whole cube.", {panel_button:"ok"}, {command:"solid.extrude"},
+  {test:"cut", reviewPause:inspectResult, panelSetup:{command:"solid.extrude", test:"disk-profile", inputs:[
+    {key:"profiles", value:1, label:"Profiles", shows:"the round disk"},
+    {key:"extent", value:"through_all", label:"Extent", shows:"All"},
+    {key:"operation", value:"cut", label:"Operation", shows:"Cut"}]}});
 command("home", "Inspect the finished part", "Run Home view to inspect your finished cube.", "You built a part from two fully defined sketches. Orbit around it to see the hole open on both sides.", "view.home", {reviewPause:{duration:3000,navigation:true}});
 
 // Every panel field in this lesson is in the Extrude panel; the runtime names

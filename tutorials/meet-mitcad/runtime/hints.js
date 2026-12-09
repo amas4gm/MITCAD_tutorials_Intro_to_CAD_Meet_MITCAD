@@ -203,6 +203,15 @@ window.LessonHints = (() => {
         result.demo = demonstration(device, device === "trackpad" ? "drag" : "left", [], result.instruction, "drag", 1);
         return result;
       }
+      // MITCAD 0.85 puts Pan (a hand) and Zoom (a magnifier) buttons left of
+      // the orientation cube; dragging Pan pans with any device.
+      if (!gesture && action === "pan") {
+        const drag = device === "trackpad" ? "press the touchpad and drag with one finger" : "drag with the left mouse button held";
+        result.instruction = "Point at the Pan button, the hand to the left of the orientation cube, then " + drag + " to pan the view.";
+        result.keys = [];
+        result.demo = demonstration(device, device === "trackpad" ? "drag" : "left", [], result.instruction, "drag", 1);
+        return result;
+      }
       if (!gesture) {
         result.unavailable = true;
         result.instruction = "MITCAD reports no " + action + " gesture for this " + (device === "trackpad" ? "touchpad" : "mouse") + " in the current navigation scheme.";

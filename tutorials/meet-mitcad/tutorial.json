@@ -3,7 +3,7 @@
   "title": "Intro to CAD 01: Meet MITCAD",
   "language": "en",
   "version": "0.6.0",
-  "min_mitcad": "0.83.0",
+  "min_mitcad": "0.85.0",
   "license": "CC0-1.0",
   "description": "Learn the workspace, sketch a fully defined square, and make a cube with a hole through its side.",
   "level": "beginner",

@@ -66,6 +66,7 @@
         <p class="task-label">Your task</p>
         <p id="instruction"></p>
         <div id="keys" class="key-row"></div>
+        <ul id="setup" class="setup-list" hidden></ul>
       </div>
       <div class="actions">
         <button id="confirm" class="primary" type="button" hidden>Confirm step</button>

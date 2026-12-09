@@ -328,6 +328,8 @@
       panel("task");
       el("resume").hidden = el("confirm").hidden = recovery.hidden = true;
       el("review-countdown").hidden = true;
+      el("setup").hidden = true; el("setup").replaceChildren(); setup = null;
+      void matchTheme();
       el("confirm").onclick = completeStep;
       skippedReason = "";
       status("");
@@ -370,6 +372,9 @@
       }
       const startProblem = step.pollTest ? await check(step.test) : "";
       const watchForEdit = Boolean(startProblem);
+      // A panel setup step lists every value and holds OK until all match;
+      // a demonstration would only point at OK before the panel is ready.
+      if (step.panelSetup) step = {...step,hintKind:"observe"};
       const help = await LessonHints.prepare(cad,step,device);
       if (token !== revision) return;
       if (step.exitSketchTool) {
@@ -392,6 +397,7 @@
       // Leave Undo, Redo and the sketch's Delete free there.
       const allow = [...(step.allow || []), ...(step.pollTest && step.allowEdits !== false ? valueEdits : [])];
       if (allow.length) guide.allow = [...new Set(allow)];
+      if (step.panelSetup) guide.holdCommit = true;
       if (typeof step.navigation === "boolean") guide.navigation = step.navigation;
       if (step.reviewPause) guide.navigation = step.reviewPause.navigation;
       if (step.done && !step.confirmBefore && !help.unavailable) guide.done = step.done;
@@ -452,6 +458,7 @@
       if (course.panelRecovery) void course.panelRecovery.watchPanel(step.id,panelApi,() => token === revision && phase === "task",closedPanel);
       if (step.lostInput) void watchLostInput(step,token);
       if (step.keepsSelection && nativeCompletion) void watchKeptSelection(step,token);
+      if (step.panelSetup) void watchPanelSetup(step,token);
       if (nativeCompletion) void watchHiddenBodies(step,token);
       if (step.guardPick) {
         if (alreadySelected) status("Clear the previous selection in empty space, then select the highlighted kind of geometry.");
@@ -513,6 +520,60 @@
         return;
       }
       await pause(200);
+    }
+  }
+  // MITCAD 0.85 gives the theme its window shows; the page follows it at
+  // load and at each step. An older MITCAD gives none: keep the light look.
+  async function matchTheme() {
+    try {
+      const {theme} = await cad.state();
+      document.documentElement.classList.toggle("dark",theme === "dark");
+    } catch { /* Keep the current look. */ }
+  }
+  // A panel setup step (MITCAD 0.85: state().panel, holdCommit) lists each
+  // value the panel needs, ticks it as the panel takes it, and lets OK
+  // through only once everything matches and the course's test agrees.
+  let setup = null;
+  const amount = value => { const m = /^(-?[\d.]+)\s*([a-z]*)$/i.exec(String(value).trim()); return m ? [Number(m[1]),m[2].toLowerCase()] : null; };
+  function sameValue(actual,expected) {
+    if (actual === expected) return true;
+    if (actual == null) return false;
+    const a = amount(actual), b = amount(expected);
+    if (a && b) return Math.abs(a[0]-b[0]) < 1e-6 && (a[1] === b[1] || !b[1]);
+    return String(actual).toLowerCase() === String(expected).toLowerCase();
+  }
+  function drawSetup(items,inputs) {
+    el("setup").replaceChildren(...items.map(item => {
+      const li = document.createElement("li");
+      const ok = inputs && sameValue(inputs[item.key],item.value);
+      li.className = ok ? "done" : "";
+      li.textContent = item.label + ": " + (item.shows ?? item.value);
+      return li;
+    }));
+    el("setup").hidden = false;
+  }
+  async function watchPanelSetup(step,token) {
+    const want = step.panelSetup;
+    setup = {released:false,missing:want.inputs.map(item => item.label),problem:""};
+    drawSetup(want.inputs,null);
+    while (revision === token && phase === "task") {
+      try {
+        const {panel} = await cad.state();
+        if (revision !== token || phase !== "task") return;
+        const inputs = panel?.command === want.command ? panel.inputs : null;
+        drawSetup(want.inputs,inputs);
+        setup.missing = want.inputs.filter(item => !inputs || !sameValue(inputs[item.key],item.value)).map(item => item.label + ": " + (item.shows ?? item.value));
+        setup.problem = !setup.missing.length && want.test ? await check(want.test) : "";
+        if (revision !== token || phase !== "task") return;
+        if (inputs && !setup.missing.length && !setup.problem && !setup.released) {
+          setup.released = true;
+          await cad.releaseHold();
+          status(want.readyText || "Everything is set. Click OK.");
+        } else if (setup.released && (setup.missing.length || setup.problem)) {
+          status("Put it back before you click OK: " + (setup.problem || setup.missing.join(", ")) + ".");
+        }
+      } catch { /* MITCAD may be computing a preview: ask again. */ }
+      await pause(400);
     }
   }
   // A panel field can be scrolled out of a tall panel (Operation, below
@@ -577,6 +638,12 @@
       void show(indexOf(repairNext));
       return;
     }
+    if (phase === "task" && setup && event.event === "commit_held") {
+      status("OK waits until the panel is set. Still to do: " + (setup.problem || setup.missing.join(", ") || "a moment while MITCAD checks the panel") + ".");
+      correction();
+      return;
+    }
+    if (phase === "task" && setup && event.event === "commit_hold_cleared") { setup.released = false; return; }
     if (phase !== "task" || event.step !== pendingStep) return;
     const step = steps[index];
     if (step.exitSketchTool && (event.event === "held" || event.event === "refused")) {
@@ -684,6 +751,7 @@
   window.TutorialRuntime = Object.freeze({state:() => ({phase,index,clip})});
   if (cad) {
     cad.on("*",eventReceived);
+    void matchTheme();
     cad.place("centre").catch(err => status(String(err)));
     for (const name of ["mouse","trackpad"]) {
       el("start-"+name).onclick = () => begin(name);
