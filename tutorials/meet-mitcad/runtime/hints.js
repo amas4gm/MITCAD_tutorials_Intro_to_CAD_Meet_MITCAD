@@ -180,6 +180,21 @@ window.LessonHints = (() => {
     return { label: label.slice(0, 200), repeat: 1, frames };
   }
 
+  // The orientation cube and its Pan button have no guide target, and a
+  // view-wide demonstration is drawn mid-view, where a drag over the model
+  // makes a selection box. Place it from the view's top-right corner instead
+  // (MITCAD 0.85, cube at 100 %, measured in the Floating layout).
+  const viewControls = {cube:[-103, 300], pan:[-173, 345]};
+  function atViewControl(demo, control) {
+    const [dx, dy] = viewControls[control];
+    for (const frame of demo.frames) {
+      const [ox, oy] = frame.offset || [0, 0];
+      frame.at = [1, 0];
+      frame.offset = [dx + ox, dy + oy];
+    }
+    return demo;
+  }
+
   async function read(cad, name, arg) {
     if (typeof cad[name] === "function") return name === "shortcut" ? cad.shortcut(arg) : cad.navigation();
     return cad.call(name, name === "shortcut" ? {command: arg} : {});
@@ -198,9 +213,9 @@ window.LessonHints = (() => {
       // orientation cube still orbits, and a navigate step counts it.
       if (!gesture && action === "orbit") {
         const drag = device === "trackpad" ? "press the touchpad and drag with one finger" : "drag with the left mouse button held";
-        result.instruction = "Point at the orientation cube in the corner of the view, then " + drag + " to orbit the view.";
+        result.instruction = "Point at the orientation cube in the top right corner of the view, not at the model, then " + drag + " to orbit the view.";
         result.keys = [];
-        result.demo = demonstration(device, device === "trackpad" ? "drag" : "left", [], result.instruction, "drag", 1);
+        result.demo = atViewControl(demonstration(device, device === "trackpad" ? "drag" : "left", [], result.instruction, "drag", 1), "cube");
         return result;
       }
       // MITCAD 0.85 puts Pan (a hand) and Zoom (a magnifier) buttons left of
@@ -209,7 +224,7 @@ window.LessonHints = (() => {
         const drag = device === "trackpad" ? "press the touchpad and drag with one finger" : "drag with the left mouse button held";
         result.instruction = "Point at the Pan button, the hand to the left of the orientation cube, then " + drag + " to pan the view.";
         result.keys = [];
-        result.demo = demonstration(device, device === "trackpad" ? "drag" : "left", [], result.instruction, "drag", 1);
+        result.demo = atViewControl(demonstration(device, device === "trackpad" ? "drag" : "left", [], result.instruction, "drag", 1), "pan");
         return result;
       }
       if (!gesture) {
