@@ -475,7 +475,7 @@
       if (course.panelRecovery) void course.panelRecovery.watchPanel(step.id,panelApi,() => token === revision && phase === "task",closedPanel);
       if (step.lostInput) void watchLostInput(step,token);
       if (step.keepsSelection && nativeCompletion) void watchKeptSelection(step,token);
-      if (step.panelSetup) void watchPanelSetup(step,token);
+      if (step.panelSetup) void watchPanelSetup(step,token,guide);
       if (nativeCompletion) void watchHiddenBodies(step,token);
       if (step.guardPick) {
         if (alreadySelected) status("Clear the previous selection in empty space, then select the highlighted kind of geometry.");
@@ -569,7 +569,7 @@
     }));
     el("setup").hidden = false;
   }
-  async function watchPanelSetup(step,token) {
+  async function watchPanelSetup(step,token,guide) {
     const want = step.panelSetup;
     setup = {released:false,missing:want.inputs.map(item => item.label),problem:""};
     drawSetup(want.inputs,null);
@@ -587,7 +587,14 @@
           await cad.releaseHold();
           status(want.readyText || "Everything is set. Click OK.");
         } else if (setup.released && (setup.missing.length || setup.problem)) {
-          status("Put it back before you click OK: " + (setup.problem || setup.missing.join(", ")) + ".");
+          // A released OK stays released, and MITCAD changes some inputs by
+          // itself (Flip out of the body turns Cut into Join). Starting the
+          // step again holds OK again until the panel matches once more.
+          setup.released = false;
+          await cad.startStep(guide);
+          if (revision !== token || phase !== "task") return;
+          status("OK waits again. Still to do: " + (setup.problem || setup.missing.join(", ")) + ".");
+          correction();
         }
       } catch { /* MITCAD may be computing a preview: ask again. */ }
       await pause(400);

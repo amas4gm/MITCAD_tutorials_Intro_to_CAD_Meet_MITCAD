@@ -161,6 +161,12 @@ window.TutorialCourse = (() => {
     "start-circle":{confirmIfActive:{label:"I found the front face",target:{view:true}}},
     "finish-square":{confirmIfActive:editing}, "finish-circle":{confirmIfActive:editing},
     "open-extrude":{confirmIfActive:extruding}, "open-cut":{confirmIfActive:extruding},
+    // A checklist can't cover the direction, and a quick OK can land between
+    // two checks: undo a wrong Extrude and open the panel again.
+    "make-cube":{undoOnFailure:{id:"undo-wrong-cube",returnTo:"open-extrude",
+      instruction:"Use Undo to remove this Extrude, then open Extrude again."}},
+    "commit-cut":{undoOnFailure:{id:"undo-wrong-cut",returnTo:"open-cut",
+      instruction:"Use Undo to remove this Extrude, then open Extrude again."}},
     "opposite-corner":{undoOnFailure:{id:"undo-misplaced-rectangle",returnTo:"rectangle",
       instruction:"Use Undo to remove this rectangle and try its two corners again."}},
     width:{pollTest:true}, height:{pollTest:true},

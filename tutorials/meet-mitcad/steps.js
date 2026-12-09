@@ -63,7 +63,7 @@ chapter = "Build the cube";
 task("open-extrude", "Open Extrude", "Find Extrude on the Solid toolbar and open it. If its panel is already open, locate the Distance field and confirm in the lesson.", "Extrude gives a flat profile depth. The command panel lets you choose its distance and operation.", {command:"solid.extrude"}, {started:"solid.extrude"});
 // One step for the whole Extrude panel (MITCAD 0.85): the checklist ticks as
 // the panel takes each value, and OK waits until they all match.
-task("make-cube", "Set up and make the cube", "In the Extrude panel, check that Profiles has the square (click inside it if Profiles is empty), set Distance to 30 mm and Operation to New Body. Then click OK.",
+task("make-cube", "Set up and make the cube", "Set up the Extrude panel. Profiles: the square (click inside it if Profiles is empty). Distance: 30 mm. Operation: New Body. OK stays locked until the list below is complete.",
   "The result is one solid cube with thirty-millimeter edges. Extrude gave the square a depth, and New Body made it a new solid.", {panel_button:"ok"}, {command:"solid.extrude"},
   {test:"cube", reviewPause:inspectResult, panelSetup:{command:"solid.extrude", test:"square-profile", inputs:[
     {key:"profiles", value:1, label:"Profiles", shows:"the square"},
@@ -125,7 +125,7 @@ chapter = "Cut the through-hole";
 // flat outline. Turn back to a 3D view first so the learner sees it go in.
 command("cut-view", "Turn the view back to 3D", "Run Home view so you can see the cube at an angle while you cut.", "From this angle you can watch the cut go into the cube.", "view.home");
 task("open-cut", "Open the second Extrude", "Open Extrude for the circular profile. If its panel is already open, locate the Distance field and confirm in the lesson.", "The same Extrude tool can remove material when its operation is Cut.", {command:"solid.extrude"}, {started:"solid.extrude"});
-task("commit-cut", "Set up and cut the hole", "In the Extrude panel, select only the round disk as the profile (click inside the circle; clear other picks with the × beside Profiles), set Extent to All and Operation to Cut. If the preview points away from the cube, click Flip. Then click OK.",
+task("commit-cut", "Set up and cut the hole", "Set up the Extrude panel in this order. Profiles: click inside the circle so only the round disk is picked (the × beside Profiles clears other picks). Extent: All. If the preview points away from the cube, click Flip. Operation: Cut, last, because Flip can change it. OK stays locked until the list below is complete.",
   "Your model has one solid body and a ten-millimeter hole through its side. Cut removed the disk's shape, and All carried it through the whole cube.", {panel_button:"ok"}, {command:"solid.extrude"},
   {test:"cut", reviewPause:inspectResult, panelSetup:{command:"solid.extrude", test:"disk-profile", inputs:[
     {key:"profiles", value:1, label:"Profiles", shows:"the round disk"},

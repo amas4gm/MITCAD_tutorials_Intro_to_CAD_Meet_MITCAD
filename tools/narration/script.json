@@ -222,7 +222,7 @@
     },
     {
       "path": "audio/tasks/make-cube.ogg",
-      "text": "In the Extrude panel, check that Profiles has the square. If it is empty, click inside the square. Set Distance to thirty millimeters and Operation to New Body. Then click OK.",
+      "text": "Set up the Extrude panel. Profiles should have the square. If it is empty, click inside the square. Set Distance to thirty millimeters and Operation to New Body. OK stays locked until the list below is complete.",
       "source": "steps.js · make-cube · text"
     },
     {
@@ -502,7 +502,7 @@
     },
     {
       "path": "audio/tasks/commit-cut.ogg",
-      "text": "In the Extrude panel, select only the round disk as the profile. Click inside the circle, and clear other picks with the cross beside Profiles. Set Extent to All and Operation to Cut. If the preview points away from the cube, click Flip. Then click OK.",
+      "text": "Set up the Extrude panel in this order. For Profiles, click inside the circle so only the round disk is picked. The cross beside Profiles clears other picks. Set Extent to All. If the preview points away from the cube, click Flip. Set Operation to Cut last, because Flip can change it. OK stays locked until the list below is complete.",
       "source": "steps.js · commit-cut · text"
     },
     {

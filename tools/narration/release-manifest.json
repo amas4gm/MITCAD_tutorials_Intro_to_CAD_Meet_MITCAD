@@ -35,7 +35,7 @@
   },
   "provenance": {
     "script": "tools/narration/script.json",
-    "scriptSha256": "0440790b782aafa67e3d5a2706d1dd3d9a8bae5756aeb0a921332a1ab2227db2",
+    "scriptSha256": "507ee438cee2be3cc85fa5696e03047df764038b1cc54ef186ed4ed55e934c1e",
     "modelPage": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231",
     "originalModel": "https://huggingface.co/hexgrad/Kokoro-82M",
     "voiceAsset": "https://unpkg.com/kokoro-js@1.2.1/voices/af_heart.bin",
@@ -611,12 +611,12 @@
     },
     {
       "path": "audio/tasks/make-cube.ogg",
-      "text": "In the Extrude panel, check that Profiles has the square. If it is empty, click inside the square. Set Distance to thirty millimeters and Operation to New Body. Then click OK.",
+      "text": "Set up the Extrude panel. Profiles should have the square. If it is empty, click inside the square. Set Distance to thirty millimeters and Operation to New Body. OK stays locked until the list below is complete.",
       "source": "steps.js · make-cube · text",
-      "sha256": "a698aff9f74dd2adf627b7f5fe919fd9dcccfdeaa5a885dde196f7909e9cb89c",
-      "seconds": 11.925,
+      "sha256": "af4a1ef13e1ac29b518af6bdf32da770f8ca0fe964db857db96be1cf12416cbc",
+      "seconds": 13.95,
       "chunks": 1,
-      "renderKey": "165725662e252b412209bb13fb35c135c6f035273f7573c49ac4532e0612aa3f"
+      "renderKey": "a8a69033317e92d27010ca458be4c0be015ae5da422f98ad89df7aa4ab28bcb3"
     },
     {
       "path": "audio/make-cube.ogg",
@@ -1211,12 +1211,12 @@
     },
     {
       "path": "audio/tasks/commit-cut.ogg",
-      "text": "In the Extrude panel, select only the round disk as the profile. Click inside the circle, and clear other picks with the cross beside Profiles. Set Extent to All and Operation to Cut. If the preview points away from the cube, click Flip. Then click OK.",
+      "text": "Set up the Extrude panel in this order. For Profiles, click inside the circle so only the round disk is picked. The cross beside Profiles clears other picks. Set Extent to All. If the preview points away from the cube, click Flip. Set Operation to Cut last, because Flip can change it. OK stays locked until the list below is complete.",
       "source": "steps.js · commit-cut · text",
-      "sha256": "e8b12e660ac8c10487968cec40557ba00cda45a948c2cd89aac2af45e12d717d",
-      "seconds": 17.35,
+      "sha256": "0781543c141b54146544143bedf0ff3f3efe7d5abb2e520cdd20e06daa294ede",
+      "seconds": 22.15,
       "chunks": 2,
-      "renderKey": "89cb467a5a37700f7b68f1869ae5ca3b9530061dc7fde235f51bb37332cbb849"
+      "renderKey": "4a0ec986f4d23ed5a5f7b34ed63e1884e2c8b5f34db81e368696fc7c5d86e0a6"
     },
     {
       "path": "audio/commit-cut.ogg",
