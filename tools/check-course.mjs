@@ -2,8 +2,8 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
-import {join} from "node:path";
-import {fileURLToPath} from "node:url";
+import {join,resolve} from "node:path";
+import {fileURLToPath,pathToFileURL} from "node:url";
 import vm from "node:vm";
 
 const root = fileURLToPath(new URL("../",import.meta.url));
@@ -21,6 +21,14 @@ context.window = context;
 function load(file) { vm.runInContext(read(dir+file).toString("utf8"),context,{filename:file}); }
 for (const file of ["steps.js","dimension-check.js","runtime/recovery.js","course.js"]) load(file);
 const steps = context.TutorialCourse.steps;
+// Keep the packaged lesson self-contained. Authoring workspaces can also
+// run the toolkit's cross-course checks on the assembled behaviors.
+const tools = process.argv.find(arg => arg.startsWith("--tools-dir="))?.slice("--tools-dir=".length);
+if (tools) {
+  const {recoveryProblems} = await import(pathToFileURL(resolve(tools,"bin/check-recovery.mjs")));
+  assert.deepEqual(recoveryProblems(steps),[]);
+  console.log("Checked recovery destinations and behavior after merging step options.");
+}
 assert.equal(new Set(steps.map(s=>s.id)).size,steps.length,"Step IDs must be unique.");
 const needed = new Set(["welcome.ogg","retry.ogg","undo.ogg"]);
 for (const step of steps) {
@@ -103,13 +111,22 @@ for (const id of ["diameter-tool","center-x-tool"])
   assert.deepEqual(plain((await lesson.prepareStep(stepFor(id),api)).done),{tool_entered:"sketch.dimension"},id);
 // The hole's center is measured 15 mm from two edges of the face, not fixed
 // wherever it was clicked.
-const holeSketch = (center, dims, constrained = true) => ({query:async () => ({solved:true,fully_constrained:constrained,dof:constrained ? 0 : 2,
+const holeSketch = (center, dims, constrained = true, lines = ["left","bottom"]) => ({query:async q => q.query === "feature" ?
+  {def:{entities:[{id:"c3",center:"p10"}],dimensions:lines.map((line,i) => ({id:"k"+i,line,type:"point_line_distance",point:"p10"}))}} :
+  ({uid:"F3",solved:true,fully_constrained:constrained,dof:constrained ? 0 : 2,
   curves:{circle:1},profiles:[{area:Math.PI*25}],
-  dimensions:[{type:"diameter",value:10,driven:false},...dims.map(value => ({type:"distance",value,driven:false}))],
-  entities:[{id:"c3",type:"circle",geometry:{center,radius:5}}]})});
+  dimensions:[{type:"diameter",value:10,driven:false},...dims.map((value,i) => ({id:"k"+i,type:"point_line_distance",value,driven:false}))],
+  entities:[{id:"c3",type:"circle",geometry:{center,radius:5}},
+    {id:"left",type:"line",geometry:{start:[0,0],end:[0,30]}},
+    {id:"bottom",type:"line",geometry:{start:[0,0],end:[30,0]}},
+    {id:"right",type:"line",geometry:{start:[30,0],end:[30,30]}}]})});
 assert.equal(await lesson.check("center-x",holeSketch([15,9],[15],false)),"");
 assert.match(await lesson.check("center-x",holeSketch([9,9],[],false)),/15 mm/);
-assert.equal(await lesson.check("circle",holeSketch([-15,15],[15,15])),"");
+assert.equal(await lesson.check("circle",holeSketch([15,15],[15,15])),"");
+assert.match(await lesson.check("circle",holeSketch([-15,15],[15,15])),/left edge/);
+for (const line of ["right","bottom"])
+  assert.match(await lesson.check("center-x",holeSketch([15,15],[15],false,[line])),/left edge/);
+assert.match(await lesson.check("circle",holeSketch([15,15],[15,15],true,["left","right"])),/bottom edge/);
 assert.match(await lesson.check("circle",holeSketch([15,9],[15],true)),/15 mm from the left edge and 15 mm from the bottom/);
 assert.equal(stepFor("center-y").test,"circle");
 // A wrong number or an extra dimension gets its own instruction.
@@ -122,8 +139,27 @@ for (const id of ["width","height","diameter","center-x","center-y"]) assert.equ
 assert.equal(steps.some(step => step.done?.command === "sketch.constraint.fix"),false,"Locate the hole with dimensions, not Fix.");
 // The circle is drawn by two clicks; one Esc between them leaves no circle.
 const drawn = entities => ({query:async () => ({solved:true,curves:{circle:entities.length},dimensions:[],profiles:[],entities})});
-assert.equal(await lesson.check("circle-drawn",drawn(circle.entities.filter(e => e.type === "circle"))),"");
-assert.match(await lesson.check("circle-drawn",drawn([])),/Click once more/);
+assert.equal(await lesson.check("circle-drawn",drawn([{type:"circle",geometry:{center:[12,14],radius:5}}])),"");
+assert.match(await lesson.check("circle-drawn",drawn([])),/no outline/);
+assert.match(await lesson.check("circle-drawn",drawn(circle.entities.filter(e => e.type === "circle"))),/inside the face/);
+assert.match(await lesson.check("center-x",holeSketch([12,15],[15],false)),/left edge/);
+assert.match(await lesson.check("circle",holeSketch([15,15],[15],true)),/two 15 mm/);
+for (const [id,kind] of [["opposite-corner","line"],["rim","circle"]]) {
+  const {cancelIfEmpty,undoOnFailure} = stepFor(id);
+  const has = n => ({query:async () => ({open:true,curves:{[kind]:n}})});
+  assert.equal(await cancelIfEmpty.detect(has(0)),true);
+  assert.equal(await cancelIfEmpty.detect(has(1)),false);
+  assert.ok(undoOnFailure.returnTo);
+}
+for (const id of ["make-cube","commit-cut"]) {
+  const step = stepFor(id);
+  assert.equal(step.commitsPanel,true);
+  assert.ok(step.undoOnFailure?.returnTo,"The merged step must keep its Undo guide");
+}
+for (const [normal,pass] of [[-1,true],[1,false],[0,false]]) {
+  const query = async () => ({plane:{face:"side"},normal:[0,normal,0],origin:[0,0,0]});
+  assert.equal(!(await lesson.check("side",{query})),pass);
+}
 assert.match(await lesson.check("circle-drawn",drawn([{id:"big",type:"circle",geometry:{center:[0,0],radius:20}}])),/inside the face/);
 assert.equal(stepFor("rim").test,"circle-drawn");
 assert.equal(stepFor("rim").lostInput.toolStep,"circle");
@@ -158,4 +194,34 @@ for (const [id,test,want] of [["make-cube","square-profile",{profiles:1,distance
 }
 assert.equal(steps.some(step => step.done?.command && step.target?.input),false,"An OK step points at OK, not a field.");
 assert.equal(course.min_mitcad,"0.85.0");
+assert.equal(stepFor("base-plane").lostInput.cancelledStep,"start-square");
+assert.equal(stepFor("side").lostInput.cancelledStep,"start-circle");
+for (const [id,expected] of [["end-width",1],["end-diameter",1],["end-center",3]]) {
+  const guard = stepFor(id).undoUnexpected;
+  const count = n => ({query:async () => ({dimensions:Array(n).fill({})})});
+  assert.equal(await guard.detect(count(expected)),"");
+  assert.match(await guard.detect(count(expected+1)),/measurement/);
+  assert.equal(guard.returnTo,id);
+}
+assert.match(stepFor("commit-cut").panelSetup.readyText,/disk/);
+const cutBody = volume => ({query:async q => q.query === "bodies" ?
+  {count:1,solids:1,bodies:[{volume}]} :
+  {status:"ok",operation:"cut",extent:{type:"through_all"}}});
+assert.match(await lesson.check("cut",cutBody(Math.PI * 25 * 30)),/cylinder/);
+assert.equal(await lesson.check("cut",cutBody(27000 - Math.PI * 25 * 30)),"");
+const savedAt = (id,mode="idle") => ({mode,progress:{state:"in_progress",steps:steps.length,step:steps.indexOf(stepFor(id))+1}});
+const opened = [];
+const resumeApi = {
+  cad:{endStep:async () => {},openDesign:async path => {opened.push(path);return {opened:"copy.mitcad"};},
+    state:async () => ({design:"copy",mode:"idle"})},
+  query:async () => ({count:0}),check:async test => test === "cube" ? "" : "no cut",pause:async () => {}
+};
+assert.equal(steps[await lesson.resume(savedAt("width","sketch"),resumeApi)].id,"start-square");
+assert.equal(steps[await lesson.resume(savedAt("center-y","sketch"),resumeApi)].id,"front");
+assert.equal(steps[await lesson.resume(savedAt("orbit"),resumeApi)].id,"orbit");
+assert.equal(steps[await lesson.resume(savedAt("commit-cut"),{...resumeApi,check:async () => ""})].id,"home");
+assert.deepEqual(opened,["designs/blank.mitcad","designs/cube.mitcad"]);
+assert.equal(await lesson.restart.open(9,resumeApi),0);
+assert.equal(steps[await lesson.restart.open(48,resumeApi)].id,"browser");
+assert.deepEqual(opened.slice(2),["designs/blank.mitcad","designs/cube.mitcad"]);
 console.log("Exact guide references, wrong/multiple picks, and native tool-state steps passed.");

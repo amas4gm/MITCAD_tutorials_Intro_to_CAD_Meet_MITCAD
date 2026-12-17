@@ -1,6 +1,6 @@
 {
   "courseId": "meet-mitcad",
-  "courseVersion": "0.6.0",
+  "courseVersion": "0.6.1",
   "engine": {
     "package": "kokoro-js",
     "version": "1.2.1",

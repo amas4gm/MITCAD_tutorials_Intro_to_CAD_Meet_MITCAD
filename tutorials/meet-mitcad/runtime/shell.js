@@ -33,6 +33,7 @@
     <section id="welcome" class="lesson-panel presentation" aria-labelledby="welcome-title">
       <p class="eyebrow">Getting started</p>
       <h1 id="welcome-title">${escape(intro.title || course.title)}</h1>
+      <button id="find-start" class="primary" type="button">Choose a mouse or touchpad to start ↓</button>
       ${intro.image ? `<img class="result-image" src="${escape(intro.image.src)}" alt="${escape(intro.image.alt)}" width="${Number(intro.image.width) || 480}" height="${Number(intro.image.height) || 320}">` : ""}
       ${intro.lead ? `<p class="lead">${rich(intro.lead)}</p>` : ""}
       ${(intro.sections || []).map(section => (section.heading ? `<h2>${escape(section.heading)}</h2>` : "") + `<p>${rich(section.text)}</p>`).join("")}
@@ -58,12 +59,17 @@
     </section>
 
     <section id="task" class="lesson-panel" hidden aria-labelledby="heading">
-      <div class="lesson-progress"><span id="chapter"></span><span id="count"></span></div>
+      <div class="lesson-progress"><span id="chapter"></span>
+        <button id="more-task" class="secondary" type="button" hidden>More ↓</button>
+        <span id="count"></span></div>
       <progress id="progress" max="1" value="0" aria-label="Lesson progress"></progress>
       <h2 id="heading" tabindex="-1"></h2>
       <p id="concept"></p>
       <div id="task-box" class="task-box">
-        <p class="task-label">Your task</p>
+        <div class="task-tools">
+          <p class="task-label">Your task</p>
+          <button id="repeat-input" class="secondary" type="button" hidden>Place the label again</button>
+        </div>
         <p id="instruction"></p>
         <div id="keys" class="key-row"></div>
         <ul id="setup" class="setup-list" hidden></ul>

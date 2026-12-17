@@ -103,6 +103,8 @@ h1, h2 { margin: 0 0 .85rem; line-height: 1.16; letter-spacing: -.025em; }
 h1 { font-size: 1.25rem; }
 h2 { font-size: 1.1rem; }
 #welcome h2 { font-size: 1.15rem; margin-top: 1.4rem; }
+#find-start { margin-bottom: .7rem; }
+#status:not(:empty) { padding: .55rem .75rem; background: var(--surface); border-inline-start: 3px solid var(--blue); }
 p { margin: 0 0 1rem; }
 .lesson-panel > p { color: var(--copy); }
 .lead, .review-explanation { font-size: 1rem; line-height: 1.4; }
@@ -139,7 +141,10 @@ audio { display: block; width: min(100%, 23rem); margin-block: .7rem; }
 .secondary:disabled { color: var(--muted); background: var(--disabled); }
 summary:hover { text-decoration: underline; }
 .full { width: 100%; }
-.lesson-progress { display: flex; justify-content: space-between; gap: .6rem; color: var(--muted); font-size: .95rem; font-weight: 650; }
+.lesson-progress { display: flex; justify-content: space-between; align-items: center; gap: .6rem; color: var(--muted); font-size: .95rem; font-weight: 650; position: sticky; top: 0; z-index: 1; background: var(--surface); }
+.lesson-progress { min-height: 1.65rem; }
+#count, #more-task { flex: none; white-space: nowrap; }
+#more-task, #repeat-input { min-height: 1.65rem; padding: .1rem .42rem; font-size: .95rem; }
 progress { display: block; appearance: none; width: 100%; height: 5px; border: 0; border-radius: 6px; overflow: hidden; margin: .35rem 0 .55rem; background: var(--track); }
 progress::-webkit-progress-bar { background: var(--track); }
 progress::-webkit-progress-value { background: var(--blue); }
@@ -154,7 +159,8 @@ progress::-moz-progress-bar { background: var(--blue); }
 .setup-list li.done { color: var(--ink); }
 .setup-list li.done::before { content: "✓"; color: var(--blue); font-weight: 700; }
 .task-box { margin: .4rem 0; padding: .45rem; background: var(--pale); border-left: 3px solid var(--blue); }
-.task-label { margin: 0 0 .35rem; }
+.task-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem; margin: 0 0 .35rem; }
+.task-label { margin: 0; }
 #instruction { margin: 0; }
 .key-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .65rem; }
 .key-row:empty { display: none; }

@@ -8,7 +8,7 @@
   const indexOf = id => steps.findIndex(step => step.id === id);
   const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
   let index = 0, revision = 0, device, phase = "welcome", hintTimer, demo, busyHint = false;
-  let pendingStep, nativeCompletion, skippedReason, soundContext, repairNext;
+  let pendingStep, nativeCompletion, skippedReason, soundContext, repairNext, repairView, resumeRepair;
   const picked = new Map(); // pick step id -> the exact entity it asked for
   const speech = el("narration");
   const recording = name => window.lessonRecordings?.[name];
@@ -20,15 +20,51 @@
   recovery.textContent = "Restart this section";
   recovery.hidden = true;
   el("resume").after(recovery);
+  el("find-start").onclick = () => {
+    el("start-mouse").scrollIntoView({block:"center"});
+    el("start-mouse").focus({preventScroll:true});
+  };
+  // Small panes can hide every action under the task. Do not assume a
+  // learner knows which pane to scroll, or how to use a wheel.
+  const more = el("more-task");
+  function updateScrollControl() {
+    const page = document.scrollingElement;
+    if (!page) return;
+    const end = page.scrollHeight - page.clientHeight;
+    more.hidden = el("task").hidden || end <= 2;
+    const text = page.scrollTop >= end - 2 ? "Top ↑" : "More ↓";
+    if (more.textContent !== text) more.textContent = text;
+  }
+  more.onclick = () => {
+    const page = document.scrollingElement;
+    if (!page) return;
+    page.scrollTop = page.scrollTop >= page.scrollHeight - page.clientHeight - 2
+      ? 0 : Math.min(page.scrollHeight-page.clientHeight,page.scrollTop + Math.max(1,page.clientHeight * .75));
+    updateScrollControl();
+  };
+  if (window.ResizeObserver) {
+    // Changing the button can change the height we are observing. Make
+    // that change outside the observer's current layout pass.
+    new ResizeObserver(() => requestAnimationFrame(updateScrollControl)).observe(document.body);
+    window.addEventListener("resize",updateScrollControl);
+    window.addEventListener("scroll",updateScrollControl,{passive:true});
+  }
 
   function panel(name) {
     for (const id of ["welcome", "task", "review", "complete"]) el(id).hidden = id !== name;
+    updateScrollControl();
   }
   // Lesson text marks glossary words (runtime/glossary.js) where available.
   function fillText(element, text) {
     if (window.LessonGlossary) window.LessonGlossary.fill(element,text); else element.textContent = text;
   }
-  function status(text) { el("status").textContent = text; }
+  function status(text, reveal = false) {
+    const box = el("status");
+    if (box.textContent === text) return;
+    box.textContent = text;
+    // At 800 px high the correction and its button may both be below the fold.
+    if (text && reveal) box.scrollIntoView?.({block:"nearest"});
+  }
   // Every step with an input demonstration offers it on demand as well.
   function setDemo(value) { demo = value || null; el("show-input").hidden = !demo; }
   function clearHints() { clearTimeout(hintTimer); setDemo(null); }
@@ -108,7 +144,7 @@
     for (let attempt = 0; ; attempt++) {
       try { return await cad.query(request); }
       catch (err) {
-        if (attempt >= 4 || !/comput|busy|recomput/i.test(String(err))) throw err;
+        if (attempt >= 4 || !/comput|busy|recomput|too many calls/i.test(String(err))) throw err;
         await pause(220);
       }
     }
@@ -140,7 +176,7 @@
         const problem = await check(step.test);
         if (token !== revision || phase !== "task") return;
         if (!problem) { await completeStep(); return; }
-        if (problem !== first && el("status").textContent !== problem) status(problem);
+        if (problem !== first && el("status").textContent !== problem) status(problem,true);
       } catch { /* The learner can also use Check to see a verification error. */ }
     }
   }
@@ -179,20 +215,38 @@
     return true;
   }
   async function guideUndo(undo, reason) {
+    return guideRepair(undo,reason,{command:"edit.undo"},{command:"edit.undo"});
+  }
+  // A pending point has no undo record. Wait for the drawing tool to
+  // actually end before asking for a fresh point. Undo would remove the sketch.
+  async function cancelInput(repair, reason) {
+    return guideRepair(repair,reason,{view:true},{tool_entered:"selection"});
+  }
+  async function guideRepair(repair, reason, target, done) {
     const token = ++revision;
     phase = "repair";
     clearHints(); stopSpeech();
-    el("confirm").hidden = el("resume").hidden = true;
+    el("repeat-input").hidden = el("confirm").hidden = el("resume").hidden = true;
     recovery.hidden = !course.restart;
-    status(reason + " " + undo.instruction);
-    correction(true);
-    pendingStep = undo.id;
-    repairNext = undo.returnTo;
+    const isView = Boolean(target.command?.startsWith("view."));
+    let instruction = repair.instruction;
+    if (isView) {
+      try { instruction = (await LessonHints.prepare(cad,{target,text:instruction},device)).instruction; }
+      catch { /* Command search still works without a shortcut. */ }
+      if (token !== revision) return;
+    }
+    status(reason + " " + instruction,true);
+    correction(target.command === "edit.undo");
+    pendingStep = repair.id;
+    repairNext = repair.returnTo;
+    repairView = repair.view;
+    resumeRepair = () => {
+      if (token === revision && phase === "repair-paused") return guideRepair(repair,reason,target,done);
+    };
     try {
-      await cad.startStep({id:undo.id,text:undo.instruction,target:{command:"edit.undo"},
-        done:{command:"edit.undo"},hold:true,navigation:false});
+      await cad.startStep({id:repair.id,text:instruction,target,done,hold:true,navigation:isView});
     } catch (err) {
-      if (revision === token) retry("MITCAD could not start the Undo guide. " + String(err));
+      if (revision === token) retry("MITCAD could not start the repair. " + String(err));
     }
   }
   async function watchUnexpectedEdit(step, token) {
@@ -208,12 +262,12 @@
     clearHints();
     el("review-countdown").hidden = true;
     el("task-box").hidden = !steps[index].review;
-    status(message);
     el("confirm").hidden = true;
     el("resume").textContent = allowCheck ? "Check again" : "Show this step again";
     el("resume").hidden = false;
     recovery.hidden = !course.restart;
     el("resume").onclick = allowCheck ? () => completeStep() : () => show(index);
+    status(message,true);
   }
   async function waitForOverview(duration, token) {
     const timer = el("review-timer"), secondsLeft = el("seconds-left");
@@ -261,7 +315,9 @@
       if (token !== revision) return;
       if (problem) {
         playCue(false);
-        if (step.undoOnFailure) {
+        if (step.cancelIfEmpty && await step.cancelIfEmpty.detect(panelApi)) {
+          if (token === revision) await cancelInput(step.cancelIfEmpty,step.cancelIfEmpty.reason);
+        } else if (step.undoOnFailure) {
           await guideUndo(step.undoOnFailure,problem);
         } else {
           retry(problem + (course.restart ? " If you need to redraw, restart this section." : ""),true);
@@ -301,6 +357,10 @@
     } catch (err) { if (token === revision) retry("MITCAD could not verify this step. " + String(err),true); }
   }
   function closedPanel(result) {
+    if (result.kind === "invalid" && steps[index].undoOnFailure) {
+      void guideUndo(steps[index].undoOnFailure,result.message);
+      return;
+    }
     ++revision;
     stopSpeech();
     retry(result.message);
@@ -325,7 +385,7 @@
       button.onclick = () => show(index);
     }
   }
-  async function show(next) {
+  async function show(next,deviceRefresh = false) {
     const token = ++revision;
     try {
       clearHints(); stopSpeech();
@@ -334,6 +394,9 @@
       phase = "starting";
       recovery.textContent = "Restart this section";
       panel("task");
+      el("repeat-input").hidden = true;
+      el("repeat-input").onclick = null;
+      window.scrollTo?.(0,0);
       el("resume").hidden = el("confirm").hidden = recovery.hidden = true;
       el("review-countdown").hidden = true;
       el("setup").hidden = true; el("setup").replaceChildren(); setup = null;
@@ -349,8 +412,10 @@
       fillText(el("concept"),step.review ? "" : step.text);
       el("task-box").hidden = !step.review;
       drawInstruction(step.text, []);
-      await cad.place(step.place || "left");
-      await cad.setProgress({step:index+1,steps:steps.length});
+      if (!deviceRefresh) {
+        await cad.place(step.place || "left");
+        await cad.setProgress({step:index+1,steps:steps.length});
+      }
       if (token !== revision) return;
       if (!step.review) {
         const {mode} = await cad.state();
@@ -370,6 +435,11 @@
       if (token !== revision) return;
       if (closed) { closedPanel(closed); return; }
       if (course.prepareStep) step = await course.prepareStep(step,panelApi);
+      if (step.requiresTool && (await cad.state()).tool !== step.requiresTool.command) {
+        if (token === revision) await guideRepair({id:"restore-"+step.id,returnTo:step.id,instruction:step.requiresTool.text},
+          "The tool is off.",{command:step.requiresTool.command},{tool_entered:step.requiresTool.command});
+        return;
+      }
       if (step.done?.pick && typeof step.done.pick === "object") picked.set(step.id,step.done.pick);
       if (token !== revision) return;
       if (step.confirmIfActive && step.done) {
@@ -425,7 +495,7 @@
         alreadySelected = (await cad.state()).picked?.includes(step.done.pick) || false;
       }
       if (help.unavailable) skippedReason = help.instruction + " This exercise was skipped.";
-      drawInstruction(help.instruction,help.keys);
+      drawInstruction(step.tip ? step.tip + " " + help.instruction : help.instruction,help.keys);
       setDemo(help.demo);
       pendingStep = step.id;
       nativeCompletion = Boolean(guide.done);
@@ -457,19 +527,38 @@
           pendingStep = verification.id;
           nativeCompletion = true;
           if (step.verifyText) drawInstruction(step.verifyText,[]);
+          status("");
           try { await cad.startStep(verification); }
           catch (err) { if (revision === token) retry("MITCAD could not check this control. " + String(err)); }
         };
       }
       recovery.hidden = !course.restart;
+      if (step.repeatInput) {
+        const button = el("repeat-input");
+        button.hidden = false;
+        button.textContent = step.repeatInput.label;
+        button.onclick = async () => {
+          if (token !== revision || !["task","retry"].includes(phase)) return;
+          let next;
+          try { next = await step.repeatInput.destination(panelApi); }
+          catch (err) {
+            if (token === revision) status("Could not check the measurement. Try again. " + String(err),true);
+            return;
+          }
+          if (token !== revision || !["task","retry"].includes(phase)) return;
+          if (!next) { status("A measurement is already on the sketch. Double-click its number to change it, or press Ctrl+Z to undo it before placing a new label.",true); return; }
+          await cancelInput({id:"reset-"+step.id,returnTo:next,view:step.repeatInput.view,instruction:"Press Esc in the sketch until the tool closes. Your drawing stays in place."},
+            "Start the measurement again.");
+        };
+      }
       hintTimer = setTimeout(showHint,8000);
       narrate(step,false);
       // Typed already, and right: done. Typed already, and wrong: say so now.
       if (step.pollTest && step.test && !startProblem) { await completeStep(); return; }
-      if (watchForEdit && startProblem !== untouched) status(startProblem);
+      if (watchForEdit && startProblem !== untouched) status(startProblem,true);
       if (watchForEdit) void watchDimension(step,token,untouched);
       if (step.undoUnexpected) {
-        status(step.undoUnexpected.hint);
+        if (step.undoUnexpected.hint) status(step.undoUnexpected.hint);
         void watchUnexpectedEdit(step,token);
       }
       if (course.panelRecovery) void course.panelRecovery.watchPanel(step.id,panelApi,() => token === revision && phase === "task",closedPanel);
@@ -496,7 +585,19 @@
       if (revision !== token || phase !== "task") return;
       let state;
       try { state = await cad.state(); } catch { return; }
-      if (revision !== token || phase !== "task" || state.mode !== "sketch") continue;
+      if (revision !== token || phase !== "task") return;
+      // Cancelling Create Sketch drops the native picker but leaves the
+      // plane guide alive. That guide blocks Create Sketch itself.
+      if (lost.cancelledStep) {
+        missing = state.mode === "idle" ? missing + 1 : 0;
+        if (missing >= 2) {
+          await show(indexOf(lost.cancelledStep));
+          status(lost.cancelledText || "Plane selection closed. Choose Create Sketch again.",true);
+          return;
+        }
+        continue;
+      }
+      if (state.mode !== "sketch") continue;
       if (state.tool !== lost.tool && lost.toolStep) {
         await show(indexOf(lost.toolStep));
         status(lost.toolText || "The tool ended, so its unfinished shape is gone. Start the tool again.");
@@ -533,7 +634,7 @@
       wrong = selection.length === 1 && matches(selection[0]) ? 0 : wrong + 1;
       if (wrong === 2) {
         await show(indexOf(pickStep));
-        status(step.selectionLostText || "The selection changed, so the tool would start on the wrong thing. Select it again, then keep it selected.");
+        status(step.selectionLostText || "The selection changed, so the tool would start on the wrong thing. Select it again, then keep it selected.",true);
         return;
       }
       await pause(200);
@@ -593,7 +694,7 @@
           setup.released = false;
           await cad.startStep(guide);
           if (revision !== token || phase !== "task") return;
-          status("OK waits again. Still to do: " + (setup.problem || setup.missing.join(", ")) + ".");
+          status("OK waits again. Still to do: " + (setup.problem || setup.missing.join(", ")) + ".",true);
           correction();
         }
       } catch { /* MITCAD may be computing a preview: ask again. */ }
@@ -637,7 +738,7 @@
     while (revision === token && phase === "task") {
       const names = await hiddenBodies();
       if (revision !== token || phase !== "task") return;
-      if (names?.length) { shown = hiddenText(names); status(shown); }
+      if (names?.length) { shown = hiddenText(names); status(shown,true); }
       else if (names && shown && el("status").textContent === shown) { status(""); shown = ""; }
       await pause(700);
     }
@@ -658,12 +759,24 @@
     }
   }
   function eventReceived(event) {
+    if (phase === "repair" && event.step === pendingStep && event.event === "step_left" && event.reason === "escape") {
+      phase = "repair-paused";
+      el("resume").textContent = "Resume correction";
+      el("resume").onclick = resumeRepair;
+      el("resume").hidden = false;
+      status("Correction paused. Choose Resume correction when you are ready.",true);
+      return;
+    }
     if (phase === "repair" && event.step === pendingStep && event.event === "step_done") {
-      void show(indexOf(repairNext));
+      if (repairView) {
+        const {command,text} = repairView;
+        void guideRepair({id:"face-"+steps[index].id,returnTo:repairNext,instruction:text},
+          "Typing outside a box can turn the view.",{command},{command});
+      } else void show(indexOf(repairNext));
       return;
     }
     if (phase === "task" && setup && event.event === "commit_held") {
-      status("OK waits until the panel is set. Still to do: " + (setup.problem || setup.missing.join(", ") || "a moment while MITCAD checks the panel") + ".");
+      status("OK waits until the panel is set. Still to do: " + (setup.problem || setup.missing.join(", ") || "a moment while MITCAD checks the panel") + ".",true);
       correction();
       return;
     }
@@ -694,7 +807,7 @@
       retry("Guide paused. Show this step again when you are ready.");
     }
     else if (["refused","held","mismatch"].includes(event.event)) {
-      status(steps[index].mismatchText || "Try the highlighted action. " + el("instruction").textContent);
+      status(steps[index].mismatchText || "Try the highlighted action. " + el("instruction").textContent,true);
       correction(); void showHint();
     }
   }
@@ -703,7 +816,7 @@
     if (phase !== "restart-confirm") {
       if (phase === "preparing-restart") return;
       phase = "preparing-restart"; ++revision; clearHints(); stopSpeech();
-      el("confirm").hidden = true;
+      el("repeat-input").hidden = el("confirm").hidden = true;
       try {
         const state = await cad.state();
         if (!state.guide?.holding)
@@ -754,11 +867,28 @@
     el("device-switch").hidden = false;
     for (const name of ["mouse","trackpad"]) el("use-"+name).setAttribute("aria-pressed",String(name === selected));
   }
+  // Opening the checkpoint, demonstrating a gesture and redrawing the guide
+  // twice in one second can exhaust the native bridge's call budget. Refresh
+  // immediately on the first switch and coalesce subsequent changes.
+  let deviceTimer, deviceRevision;
+  async function refreshDevice() {
+    const shown = device;
+    deviceTimer = setTimeout(() => {
+      deviceTimer = undefined;
+      if (device !== shown && phase === "task" && revision === deviceRevision) void refreshDevice();
+    },1050);
+    const drawing = show(index,true);
+    deviceRevision = revision;
+    await drawing;
+  }
   async function switchDevice(selected) {
     if (selected === device || phase === "welcome" || phase === "beginning") return;
     setDevice(selected);
     status(selected === "mouse" ? "Showing mouse inputs." : "Showing touchpad inputs.");
-    if (phase === "task") await show(index);
+    if (phase === "task" && (!deviceTimer || deviceRevision !== revision)) {
+      clearTimeout(deviceTimer);
+      await refreshDevice();
+    }
   }
   async function begin(selected) {
     if (phase !== "welcome") return;

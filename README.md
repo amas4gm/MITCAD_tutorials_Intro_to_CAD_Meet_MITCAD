@@ -2,11 +2,11 @@
 
 Build a 30 mm cube from a fully constrained square. Sketch a Ø10 mm circle on its front face, constrain its position, then use a second Extrude to cut through the part.
 
-This is the first course built with **MitCAD tutorial tools**. Its 49 steps and model checks belong to this repository. The shared toolkit supplies the compact blue UI, preference-aware hints, native guides, review timing, recovery helpers and recording tools. The course includes the runtime and audio for offline playback. [Toolkit](https://github.com/amas4gm/MitCAD-tutorial-tools) · [Pinned revision and runtime checksums](tutorial-tools.json)
+This is the first course built with **MitCAD tutorial tools**. Its 51 steps and model checks belong to this repository. The shared toolkit supplies the compact blue UI, preference-aware hints, native guides, review timing, recovery helpers and recording tools. The course includes the runtime and audio for offline playback. [Toolkit](https://github.com/amas4gm/MitCAD-tutorial-tools) · [Pinned revision and runtime checksums](tutorial-tools.json)
 
 ## Open the lesson
 
-This package requires **MitCad 0.83.0 or newer** for exact geometry picks and native tool-state checks. With the current tutorial browser component installed, open the Start page → **Tutorials → Sources → Add Source** and add:
+This package requires **MITCAD 0.85.0 or newer** for panel checks and guided input. With the current tutorial browser component installed, open the Start page → **Tutorials → Sources → Add Source** and add:
 
 ```text
 https://github.com/amas4gm/MITCAD_tutorials_Intro_to_CAD_Meet_MITCAD.git
@@ -24,13 +24,22 @@ Each task plays its instruction when it opens. Its spoken explanation starts as 
 
 Learners anchor one corner of a rough rectangle at the origin. The lesson reads the sketch coordinates to verify that the opposite corner is above and to the right and the rough rectangle is wider than it is tall. If the learner places it elsewhere, a guided Undo lets them redraw it in the same sketch. Learners then use Sketch Dimension on each side to set the width and height to 30 mm. The sketch must be fully constrained before extrusion.
 
-MitCad highlights the exact top edge, right edge and circle center in the learner’s sketch. A wrong pick does not advance the lesson, and the requested item must be selected on its own. The Browser exercise checks the cube’s actual body reference. These checks use native guide additions [#941](https://github.com/mitcad/Mitcad/issues/941) and [#940](https://github.com/mitcad/Mitcad/issues/940). The three tool-exit steps keep drawing clicks blocked and check that MitCad is back in selection mode with the sketch still open.
+MitCad highlights the exact top edge, right edge and circle outline in the learner’s sketch. A wrong pick does not advance the lesson, and the requested item must be selected on its own. The Browser exercise checks the cube’s actual body reference. These checks use native guide additions [#941](https://github.com/mitcad/Mitcad/issues/941) and [#940](https://github.com/mitcad/Mitcad/issues/940). The five tool-exit steps check for selection mode with the sketch still open. Drawing an extra rectangle or circle prompts Undo. Losing a first point prompts Esc to end the tool without undoing the sketch.
 
 The lesson reads sketches, features and bodies in its own design. It checks the two dimensions, the square area, zero degrees of freedom, the supporting side face, the circle diameter, the extrusion settings and the final solid volume. The learner confirms visual observations and intermediate menu choices. The CAD engine checks the committed result before the lesson credits the feature.
 
 If the learner closes Extrude early, the lesson checks the feature and solid. It can reopen the panel on the existing sketch after cancellation, or offer a review for an already-correct result. To select the cut profile, clear the existing selection and pick the disk inside the circle.
 
 Restart this section opens an empty practice copy for the base exercise or a verified cube for the side-hole exercise. MITCAD handles any unsaved-design prompt. The lesson checks the exact filename of the newly opened copy before resuming. Continue uses the model and saved progress to return to a usable section. The intro render shows the reference geometry.
+
+## If you lose your place
+
+* If the planes disappear, choose Create Sketch again when the lesson highlights it.
+* Choose **More ↓** to read below the task and **Top ↑** to return. If you do not see a box for the number, choose **No box? Try again**. Follow the steps to close the tool and turn the view back. If a number is already on the sketch, press Esc, double-click the number, type the value and press Enter.
+* If a toolbar or palette covers the label position, place the label just inside the sketch, away from its edges and the circle.
+* In Extrude, point into the panel and roll the wheel down to see more settings. Before cutting, look for blue **inside** the circle. If blue surrounds the circle, clear **Profiles** with × and click inside the circle. A cylinder means the surrounding region was cut. Use Undo and reopen Extrude.
+
+Authors can reproduce these cases using [the toolkit checks](https://github.com/amas4gm/MitCAD-tutorial-tools/blob/main/docs/failure-cases.md). Check both references to the circle center even when its starting coordinates happen to be correct.
 
 ## Distribution review
 
@@ -59,12 +68,12 @@ $pin = Get-Content tutorial-tools.json -Raw | ConvertFrom-Json
 git clone $pin.toolkit ../MitCAD-tutorial-tools
 git -C ../MitCAD-tutorial-tools checkout --detach $pin.revision
 node ../MitCAD-tutorial-tools/bin/tutorial.mjs check .
-node tools/check-course.mjs
+node tools/check-course.mjs --tools-dir=../MitCAD-tutorial-tools
 ```
 
 ### Edit the narration
 
-The 100 clips cover the introduction, 49 step instructions, 48 reviews, and retry and Undo feedback. The viewport introduction advances directly with OK. Use device-neutral wording for shortcuts or gestures that depend on the learner’s preferences. [Narration script](tools/narration/script.json)
+The 104 clips cover the introduction, 51 step instructions, 50 reviews, and retry and Undo feedback. The viewport introduction advances directly with OK. Use device-neutral wording for shortcuts or gestures that depend on the learner’s preferences. [Narration script](tools/narration/script.json)
 
 The voice is `af_heart` from Kokoro 82M, model `onnx-community/Kokoro-82M-v1.0-ONNX`, running locally with q8 CPU inference. With the pinned toolkit checkout, Node.js 24 and FFmpeg with Vorbis, run from the course directory:
 

@@ -128,9 +128,10 @@ task("open-cut", "Open the second Extrude", "Open Extrude for the circular profi
 task("commit-cut", "Set up and cut the hole", "Set up the Extrude panel in this order. Profiles: click inside the circle so only the round disk is picked (the × beside Profiles clears other picks). Extent: All. If the preview points away from the cube, click Flip. Operation: Cut, last, because Flip can change it. OK stays locked until the list below is complete.",
   "Your model has one solid body and a ten-millimeter hole through its side. Cut removed the disk's shape, and All carried it through the whole cube.", {panel_button:"ok"}, {command:"solid.extrude"},
   {test:"cut", reviewPause:inspectResult, panelSetup:{command:"solid.extrude", test:"disk-profile", inputs:[
-    {key:"profiles", value:1, label:"Profiles", shows:"the round disk"},
+    {key:"profiles", value:1, label:"Profiles", shows:"1 selected (check the disk)"},
     {key:"extent", value:"through_all", label:"Extent", shows:"All"},
-    {key:"operation", value:"cut", label:"Operation", shows:"Cut"}]}});
+    {key:"operation", value:"cut", label:"Operation", shows:"Cut"}],
+    readyText:"Before OK, check that only the disk is blue. If the square is blue, clear Profiles with × and click inside the circle."}});
 command("home", "Inspect the finished part", "Run Home view to inspect your finished cube.", "You built a part from two fully defined sketches. Orbit around it to see the hole open on both sides.", "view.home", {reviewPause:{duration:3000,navigation:true}});
 
 // Every panel field in this lesson is in the Extrude panel; the runtime names

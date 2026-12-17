@@ -68,26 +68,35 @@ window.TutorialCourse = (() => {
       if (feature.status !== "ok" || feature.suppressed || feature.rolled_back) return "The extrusion must finish successfully.";
       if (test === "cube" && (feature.operation !== "new_body" || !near(feature.extent?.distance,30))) return "Use New Body and a distance of 30 mm.";
       if (test === "cut" && (feature.operation !== "cut" || feature.extent?.type !== "through_all")) return "Use Cut with Extent set to All.";
+      if (test === "cut" && body.count === 1 && near(body.bodies[0]?.volume,Math.PI * 25 * 30,.05))
+        return "Only a cylinder is left. Next time click × beside Profiles, then click inside the circle.";
       if (body.count !== 1 || body.solids !== 1 || !near(body.bodies[0]?.volume, expected, .05))
-        return test === "cube" ? "Check the square profile and the 30 mm depth." : "Select only the disk and direct the cut into the cube.";
+        return test === "cube" ? "Check the square, the 30 mm depth and a taper of 0 degrees." : "Select only the disk and direct the cut into the cube.";
       return "";
     }
     const s = await query({query:"sketch"});
-    const drives = (value, type) => s.dimensions.filter(d => !d.driven && (!type || d.type === type) && near(d.value,value));
+    const drives = (value, type) => s.dimensions.filter(d => !d.driven && d.active !== false && (!type || d.type === type) && near(d.value,value));
     if (test === "circle-drawn") {
       const circles = (s.entities ?? []).filter(e => e.type === "circle" && !e.construction);
-      if (!circles.length) return "The circle isn’t drawn yet: Esc took back its center. Click once more on the face for the circle’s edge, then choose Check again.";
+      if (!circles.length) return "The circle has no outline yet. Start again with its center.";
       if (circles.length > 1) return "There is more than one circle. Use Undo until only one is left.";
       const r = circles[0].geometry?.radius;
-      return s.solved && !s.error && r > .5 && r < 14 ? "" : "Draw one circle that stays inside the face.";
+      const center = circles[0].geometry?.center ?? [];
+      // The front face is 30 mm square. Reserve room for the final radius
+      // as well as the draft, and leave two distances free to dimension.
+      const margin = Math.max(r,5);
+      const fits = center.length === 2 && center.every(n => n > margin && n < 30-margin);
+      return s.solved && !s.error && r > .5 && fits && (s.dof == null || s.dof === 3) ? "" :
+        "Keep the circle inside the face. Click near the middle, away from the axes, then a short distance away.";
     }
-    if (test === "side") return s.plane?.face && near(Math.abs(s.normal?.[1]),1) ? "" : "Choose the vertical face seen in Front View.";
+    if (test === "side") return s.plane?.face && near(s.normal?.[1],-1) && near(s.origin?.[1],0)
+      ? "" : "The sketch opened on another face.";
     // Enter closes the value box, so a wrong number leaves a placed dimension
     // the instruction no longer matches. Say how to change it instead.
     const mm = value => Math.round(value * 100) / 100 + " mm";
-    const driving = s.dimensions.filter(d => !d.driven);
+    const driving = s.dimensions.filter(d => !d.driven && d.active !== false);
     const diameters = driving.filter(d => d.type === "diameter"), distances = driving.filter(d => d.type !== "diameter");
-    if (diameters.length > 1 || distances.length > 2)
+    if (diameters.length > 1 || distances.length > (test === "diameter" ? 0 : test === "center-x" ? 1 : 2))
       return "The sketch has an extra dimension. Press Undo (Ctrl+Z) until only the ones the lesson asked for are left.";
     const putDown = "Press Esc to put down Sketch Dimension, then double-click the ";
     const wrongDiameter = diameters.find(d => !near(d.value,10));
@@ -102,13 +111,26 @@ window.TutorialCourse = (() => {
     if (!s.solved || s.error) return "The sketch solver reports a problem.";
     // The face's sketch origin is a corner of the 30 mm face, so its middle
     // is 15 mm from it along both sketch axes.
-    const center = (s.entities ?? []).find(e => e.type === "circle" && !e.construction)?.geometry?.center ?? [];
-    const placed = center.map(v => near(Math.abs(v),15,.01));
-    if (test === "center-x") return drives(15).length && placed.some(Boolean) ? "" :
-      "Measure from the circle’s center point to the left edge of the face, and enter 15 mm.";
     if (test === "diameter") return "";
+    const circle = (s.entities ?? []).find(e => e.type === "circle" && !e.construction);
+    const placed = (circle?.geometry?.center ?? []).map(v => near(v,15,.01));
+    // A center drawn at x=15 already passes a coordinate test even if the
+    // learner measures to the bottom first. Check the actual references.
+    const def = distances.length ? (await query({query:"feature",name:s.uid})).def : null;
+    function measuredFrom(axis) {
+      const point = def?.entities?.find(e => e.id === circle?.id)?.center;
+      return !!point && distances.some(d => {
+        const dim = def.dimensions?.find(item => item.id === d.id && item.type === "point_line_distance" && item.point === point);
+        const line = dim && s.entities.find(e => e.type === "line" && e.id === dim.line)?.geometry;
+        return line && near(line.start?.[axis],0) && near(line.end?.[axis],0);
+      });
+    }
+    if (test === "center-x") return distances.length === 1 && placed[0] && measuredFrom(0) ? "" :
+      distances.length ? "Press Ctrl+Z to remove that distance. Measure across from the left edge to the center and enter 15 mm." :
+      "Measure from the circle's center point to the left edge of the face, and enter 15 mm.";
     if (!placed.every(Boolean) || placed.length !== 2) return "Put the circle’s center 15 mm from the left edge and 15 mm from the bottom edge of the face.";
-    if (test !== "diameter" && !s.fully_constrained) return "The sketch can still move (" + s.dof + " degrees of freedom).";
+    if (distances.length !== 2 || !s.fully_constrained || s.dof !== 0) return "Use the two 15 mm distances to locate the center. The sketch must have no degrees of freedom left.";
+    if (!measuredFrom(0) || !measuredFrom(1)) return "Press Ctrl+Z to remove the last distance. Measure from the center to the bottom edge.";
     return "";
   }
 
@@ -155,22 +177,77 @@ window.TutorialCourse = (() => {
   const workspaceFallback = "Find the workspace names in the title bar. Design contains the tools for building a part.";
   const editing = {label:"I found the finished profile",target:{view:true}};
   const extruding = {label:"I found Distance",target:{input:"distance"}};
+  const rectangleEnded = {tool:"sketch.rectangle",toolStep:"rectangle",
+    toolText:"The Rectangle tool closed. Choose 2-Point Rectangle again."};
+  function pendingPoint(tool,kind,shape) {
+    return {id:"cancel-"+tool,returnTo:tool,
+      reason:"That click set a new first point. There is no "+shape+" to undo.",
+      instruction:"Press Esc in the sketch until the tool closes. Then choose the tool again.",
+      async detect({query}) {
+        const s = await query({query:"sketch"});
+        return s.open && !s.curves?.[kind] && !(s.entities ?? []).some(e => e.type === kind && !e.construction);
+      }};
+  }
+  function extraShape(kind,count,returnTo) {
+    return {id:"undo-extra-"+kind,returnTo,
+      instruction:"Click Undo once, or press Ctrl+Z, to remove the extra shape.",
+      async detect({query}) {
+        const s = await query({query:"sketch"});
+        return s.curves?.[kind] > count ? "Another shape was drawn while the tool was still on." : "";
+      }};
+  }
+  function extraMeasurement(returnTo,count) {
+    return {id:"undo-extra-"+returnTo,returnTo,
+      instruction:"Use Undo once to remove the new measurement. Then press Esc to put down Dimension.",
+      async detect({query}) {
+        const s = await query({query:"sketch"});
+        return s.dimensions.length > count ? "Another measurement was added while Dimension was still on." : "";
+      }};
+  }
+  // A label confirmation is not evidence of an open value editor. This
+  // local reset works before and after the confirmation without losing the part.
+  function measure(returnTo,count) {
+    const view = ["width-edge","height-edge"].includes(returnTo)
+      ? {command:"view.top",text:"Run Top View from command search to see the rectangle again."}
+      : {command:"view.front",text:"Run Front View from command search to see the face again."};
+    return {repeatInput:{view,label:"No box? Try again",async destination({query}) {
+      const s = await query({query:"sketch"});
+      const n = s.dimensions.filter(d => !d.driven && d.active !== false).length;
+      return n === count ? returnTo : null;
+    }}};
+  }
+  const panelTip = "Point inside Extrude on the right. Roll the wheel down or slide two fingers up to see more settings.";
+  const labelTip = "If the toolbar covers the space below the face, place the label just inside the square, away from the circle.";
   const behaviors = {
     workspaces:{workspaceFallback}, design:{workspaceFallback},
+    solid:{tip:"If the workspace menu is still open, press Esc once to close it."},
     "start-square":{confirmIfActive:{label:"I found the planes",target:{view:true}}},
     "start-circle":{confirmIfActive:{label:"I found the front face",target:{view:true}}},
     "finish-square":{confirmIfActive:editing}, "finish-circle":{confirmIfActive:editing},
     "open-extrude":{confirmIfActive:extruding}, "open-cut":{confirmIfActive:extruding},
     // A checklist can't cover the direction, and a quick OK can land between
     // two checks: undo a wrong Extrude and open the panel again.
-    "make-cube":{undoOnFailure:{id:"undo-wrong-cube",returnTo:"open-extrude",
+    "make-cube":{commitsPanel:true,tip:panelTip,undoOnFailure:{id:"undo-wrong-cube",returnTo:"open-extrude",
       instruction:"Use Undo to remove this Extrude, then open Extrude again."}},
-    "commit-cut":{undoOnFailure:{id:"undo-wrong-cut",returnTo:"open-cut",
+    "commit-cut":{commitsPanel:true,tip:"Look at the blue area. If it surrounds the circle, click × beside Profiles, then click inside the circle. Only the disk should turn blue. "+panelTip,undoOnFailure:{id:"undo-wrong-cut",returnTo:"open-cut",
       instruction:"Use Undo to remove this Extrude, then open Extrude again."}},
-    "opposite-corner":{undoOnFailure:{id:"undo-misplaced-rectangle",returnTo:"rectangle",
+    browser:{watchBrowser:true},
+    "base-plane":{lostInput:{cancelledStep:"start-square"}},
+    side:{lostInput:{cancelledStep:"start-circle"},undoOnFailure:{id:"undo-wrong-plane",returnTo:"front",
+      instruction:"Use Undo to remove this sketch. Return to Front View before starting another sketch."}},
+    corner:{lostInput:rectangleEnded},
+    "opposite-corner":{lostInput:rectangleEnded,cancelIfEmpty:pendingPoint("rectangle","line","rectangle"),
+      undoOnFailure:{id:"undo-misplaced-rectangle",returnTo:"rectangle",
       instruction:"Use Undo to remove this rectangle and try its two corners again."}},
-    width:{pollTest:true}, height:{pollTest:true},
-    "end-rectangle":{exitSketchTool:true}, "end-width":{exitSketchTool:true}, "end-tool":{exitSketchTool:true},
+    rim:{cancelIfEmpty:pendingPoint("circle","circle","circle"),
+      undoOnFailure:{id:"undo-wrong-circle",returnTo:"circle",
+        instruction:"Use Undo to remove this circle. Choose a center with room on every side."}},
+    "width-label":measure("width-edge",0),
+    width:{pollTest:true,...measure("width-edge",0),tip:"If the number stays the same, click it once in the box and press Ctrl+A to select it."},
+    "height-label":{...measure("height-edge",1),tip:"If the Sketch Palette is in the way, place the label just inside the rectangle."}, height:{pollTest:true,...measure("height-edge",1)},
+    "end-rectangle":{exitSketchTool:true,undoUnexpected:extraShape("line",4,"end-rectangle")},
+    "end-width":{exitSketchTool:true,undoUnexpected:extraMeasurement("end-width",1)},
+    "end-tool":{exitSketchTool:true,undoUnexpected:extraShape("circle",1,"end-tool")},
 
     "height-edge":{undoUnexpected:{
       id:"undo-premature-height",returnTo:"end-width",instruction:"Use Undo to remove the extra dimension.",
@@ -180,9 +257,15 @@ window.TutorialCourse = (() => {
         return sketch.dimensions.length > 1 ? "An extra dimension was added while selecting the side." : "";
       }
     }},
-    "make-cube":{commitsPanel:true}, "commit-cut":{commitsPanel:true},
-    diameter:{pollTest:true}, "end-diameter":{exitSketchTool:true},
-    "center-x":{pollTest:true}, "center-y":{pollTest:true}, "end-center":{exitSketchTool:true}
+    "diameter-label":measure("circle-edge",0),
+    diameter:{pollTest:true,...measure("circle-edge",0)},
+    "end-diameter":{exitSketchTool:true,undoUnexpected:extraMeasurement("end-diameter",1)},
+    "center-x-picks":{...measure("center-x-tool",1),tip:labelTip},
+    "center-x":{pollTest:true,...measure("center-x-tool",1)},
+    "center-y-picks":{...measure("center-y-picks",2),
+      requiresTool:{command:"sketch.dimension",text:"Choose Sketch Dimension again so you can measure from the bottom edge."}},
+    "center-y":{pollTest:true,...measure("center-y-picks",2)},
+    "end-center":{exitSketchTool:true,undoUnexpected:extraMeasurement("end-center",3)}
   };
   const drawingTools = {
     rectangle:"sketch.rectangle", circle:"sketch.circle",
